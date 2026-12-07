@@ -18,8 +18,19 @@ Fixed by PREREGISTRATION.md, not by this file:
 * **`v5` IS INJECTED, NOT ACTIVATED.** It is read from `f14_v5/v5.yaml` (never
   `prompts/extraction/`), its sha256 is checked against the reviewed fingerprint
   before use, and `registry.yaml` is not touched.
-* **An HTTP 400/429-exhausted run is §6.1's "unobtainable"**: it is reported, the
-  segment's remaining runs are not attempted, and NO request parameter changes.
+* **Status errors (rule (a), NARROWED by reviewer ruling M1, 2026-12-08, before
+  any call).** ONLY an HTTP 400 isolates a segment as §6.1 "unobtainable": it is
+  reported, that segment's remaining runs are not attempted, the probe continues,
+  and NO request parameter changes. (On `C03-192` this leaves fewer than 3 runs,
+  so the negative control is INCOMPLETE and the probe halts.) ANY OTHER status
+  error -- 401, 402, 403, 5xx, or a 429 that survives the harness's own retries
+  (which the harness returns as a `FAILED` outcome, not an exception) -- HALTS
+  the probe immediately. In every case the errored call is charged, and the
+  ledger and all recorded cassettes persist. As first built, every non-429
+  status error isolated the segment; that was wider than the ruling.
+* **The cap is enforced PER REQUEST as well as per run.** `record.Budget` checks
+  exhaustion only at the start of a run, so 429 retries inside the last run could
+  have carried spend past 45. `CallCap` refuses to send request 46.
 
 Reused from `temporal_v4/run_probe.py` BY IMPORT (that file is not modified):
 the structural mock guard `is_mock` (`responses[0].json.id == "dry"`), the TPM
@@ -103,6 +114,34 @@ _CANNED = {
 }
 
 PROVIDER_HOSTS = ("api.groq.com", "groq.com", "api.openai.com", "openai.com")
+
+
+class CapExceeded(RuntimeError):
+    """Raised BEFORE a request that would exceed the cap is sent."""
+
+
+class CallCap:
+    """Counts every request sent through `wrap()`ed transports, across runs AND
+    across the harness's 429 retry attempts, and refuses the one that would make
+    the cumulative count exceed `cap`. `start` is spend already charged."""
+
+    def __init__(self, cap: int, start: int = 0) -> None:
+        self.cap, self.sent = cap, start
+
+    def wrap(self, factory: Callable[[], httpx.BaseTransport]) -> Callable[[], httpx.BaseTransport]:
+        cap = self
+
+        class _Guarded(httpx.BaseTransport):
+            def __init__(self) -> None:
+                self._inner = factory()
+
+            def handle_request(self, request: httpx.Request) -> httpx.Response:
+                if cap.sent >= cap.cap:
+                    raise CapExceeded(f"request {cap.sent + 1} would exceed the cap of {cap.cap}")
+                cap.sent += 1
+                return self._inner.handle_request(request)
+
+        return _Guarded
 
 
 def mock_transport_factory():
@@ -289,11 +328,18 @@ def execute(*, budget: record.Budget, root: pathlib.Path, segments: dict[str, st
                     state["halted"] = f"cap: {exc}"
                     break
                 except httpx.HTTPStatusError as exc:
-                    body = ""
-                    with contextlib.suppress(Exception):
-                        body = exc.response.text[:300]
-                    # §6.1: unobtainable, reported, no parameter changed.
-                    state["unobtainable"][seg] = f"HTTP {exc.response.status_code} run{run}: {body}"
+                    code = exc.response.status_code
+                    if code == 400:
+                        # M1 / rule (a): ONLY a 400 isolates (§6.1 unobtainable,
+                        # no parameter changed); the probe continues.
+                        body = ""
+                        with contextlib.suppress(Exception):
+                            body = exc.response.text[:300]
+                        state["unobtainable"][seg] = f"HTTP 400 run{run}: {body}"
+                        break
+                    # M1: any other status error HALTS. Status code only -- the
+                    # body is not recorded, so nothing auth-related is echoed.
+                    state["halted"] = f"HTTP {code} on {seg} run{run} (M1: non-400 status error halts)"
                     break
                 state["attempted"].append((seg, run, out.status, out.calls))
                 if out.status == "RECORDED":
@@ -304,7 +350,10 @@ def execute(*, budget: record.Budget, root: pathlib.Path, segments: dict[str, st
                 elif out.status == "SKIPPED":
                     state["skipped"] += 1
                 elif out.status == "FAILED":
-                    state["unobtainable"][seg] = f"run{run}: {out.detail}"
+                    # The harness returns FAILED only when a 429 survives its own
+                    # retries (record.py). M1: that HALTS, it does not isolate.
+                    state["halted"] = f"HTTP 429 survived the harness's retries on {seg} run{run}: {out.detail}"
+                    break
             if state["halted"]:
                 break
             if role == "negative_control":
@@ -364,6 +413,8 @@ def main(argv: list[str] | None = None) -> int:
 
     budget = record.Budget(max_calls=CONFIRMED_CAP)
     window = ratelimit.TokenWindow()
+    call_cap = CallCap(CONFIRMED_CAP, start=budget.used)
+    transport_factory = call_cap.wrap(transport_factory)
     print(f"mode: {'LIVE' if live else 'MOCK'}; cap {CONFIRMED_CAP}; root {root}")
     with fixtures.document_fixtures(per_doc) as fx, injected_v5() as p:
         print(f"prompt injected: extraction {p.version} (hash {p.prompt_hash[:12]})")
