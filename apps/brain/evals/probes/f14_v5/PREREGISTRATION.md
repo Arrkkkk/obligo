@@ -348,3 +348,36 @@ is 0.2495 tokens/char. So `v5` adds ~195 prompt tokens per extraction call over 
   restamped, and no tag is minted. The guideline stays v0.68.
 - **No published figure moves.** In-force criterion 2 stays `6/18 = 33.3%`, and all-items
   `9/33 = 27.3%`.
+
+---
+
+## Amendment A (dated 2026-12-08, BEFORE ANY CALL)
+
+**Appended, not edited.** Nothing above this line changes: not the wording diff, the prediction or
+its threshold, n, the cap, the ceiling, the order, or the halts. **The reviewer ratified the four
+procedural rules below on 2026-12-08, before any model call was made.**
+
+- **(a) Status errors (ruling M1).** **Only an HTTP 400** isolates a segment as §6.1
+  "unobtainable". The errored call still counts against the cap, that segment's remaining runs are
+  not attempted, and the probe continues with the other segments. On `C03-192` a 400 leaves fewer
+  than 3 runs, so the negative control is INCOMPLETE and the probe halts. **Any other HTTP status
+  error HALTS the probe immediately**: 401, 402, 403, 5xx, and a 429 that survives the harness's own
+  retries. The errored call counts against the cap, and the ledger and all recorded cassettes
+  persist. **As first built, rule (a) was wider than HTTP 400**: every non-429 status error isolated
+  the segment. The reviewer narrowed it before any call, in recorder commit
+  `b3eb697b0ddf1596786b16480d7773940dd2241b`. As built: `run_probe.py:330-343` and `:352-356`, with
+  the charge at `evals/harness/record.py:158-161`.
+- **(b) Negative-control INCOMPLETE (ruling M2, ratified as built).** The negative control is
+  INCOMPLETE, and the probe halts, if fewer than 3 runs were recorded, or if any single run has no
+  candidate carrying an `obligor_alias` field. As built: `score_probe.py:126-127` and `:140-141`,
+  with the halt at `run_probe.py:360-363`.
+- **(c) What each verdict reads (ruling M3, ratified as built).** The F14 verdict reads the first
+  (extraction) response only (`score_probe.py:96-103`, used at `:156`). The negative control checks
+  every response, including repairs (`score_probe.py:131-134`).
+- **(d) Per-item staleness (ruling M3, ratified as built).** It checks `segment_sha256`, `model_id`
+  and `prompt_version` (`score_probe.py:106-116`, applied at `:214` and `:258`).
+
+**Disclosed, not a rule change:** the same recorder commit also enforces §6's existing 45-call cap
+**per request** (`CallCap`, `run_probe.py:123-145` and `:416-417`). `record.Budget` checks
+exhaustion only at the start of a run, so the harness's in-run 429 retries could otherwise have
+carried spend past 45. The cap value is unchanged.
