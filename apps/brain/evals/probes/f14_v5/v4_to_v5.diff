@@ -1,0 +1,58 @@
+--- src/obligo_brain/prompts/extraction/v4.yaml	2026-10-06 17:00:34
++++ evals/probes/f14_v5_DRAFT_uncommitted/v5.yaml	2026-12-07 23:29:04
+@@ -1,3 +1,13 @@
++# v5 -- DRAFT, UNCOMMITTED, FOR REVIEWER RULING. F14 CHANGE ONLY (guideline
++# section 10.1 F14, ruled B on 2026-12-07). v5 = v4 + (i) an explicit rule
++# that an empty alias is permitted for EITHER party slot when span_text does
++# not name that party, and (ii) an obligor-empty worked example mirroring the
++# existing obligee-empty one. Everything else, including v4's header comment
++# below and v4's user_template, is byte-identical to v4. model_id,
++# temperature and response_format are unchanged. NOT activated: registry.yaml
++# is untouched and this file does not live in prompts/extraction/.
++#
++# --- v4's header comment, retained verbatim: ---
+ # v4 -- CONDITION-ENTRY-COUNT WORDING ONLY (guideline section 3.8.2 Rule B).
+ # model_id, temperature and response_format are BYTE-IDENTICAL to v3; the sole
+ # difference is the condition_raws field description and one added paragraph.
+@@ -26,8 +36,8 @@
+ # byte-unchanged. The probe injects this file directly, so no gold cassette goes
+ # stale. A registry flip is Tier C and waits for the section 10 freeze pass.
+ id: extraction
+-version: v4
+-created: "2026-10-06"
++version: v5
++created: "2026-12-07"
+ 
+ # blueprint §13.2's primary extraction model. Unchanged from v1 -- this
+ # version changes instruction wording only, not model_id/temperature. See
+@@ -132,6 +142,11 @@
+     Company", "Acme Corp")
+   - obligee_alias: the party the obligation is owed to, exactly as it
+     literally appears within span_text
++
++    Either alias may be the empty string "". An empty alias is permitted
++    for EITHER party slot, obligor_alias or obligee_alias, whenever
++    span_text does not name that party.
++
+   - action: your best guess at the governing verb, in upper case (for
+     example NOTIFY, DELIVER, PAY, RETAIN, INDEMNIFY)
+   - object_class: a short lowercase snake_case label for what the
+@@ -205,6 +220,18 @@
+   not narrowed to just "Vendor shall maintain the Software in accordance
+   with the SLA."
+ 
++  A third illustrative example, showing a span that does not name the
++  party who owes the obligation:
++  {"obligations": [{"span_text": "Written notice of each scheduled outage
++  shall be posted to Licensee.", "modality": "MUST", "obligor_alias": "",
++  "obligee_alias": "Licensee", "action": "POST", "object_class":
++  "outage_notice", "object_raw_text": "Written notice of each scheduled
++  outage", "temporal_raw": null, "condition_raws": [], "confidence":
++  0.85}]}
++  Notice obligor_alias is "" because span_text does not name who must post
++  the notice, while obligee_alias is "Licensee" because span_text does
++  name it.
++
+   If the segment contains no obligation-bearing clauses, respond with
+   exactly {"obligations": []}. Respond with nothing else -- no markdown
+   code fences, no commentary, no text before or after the JSON object.
