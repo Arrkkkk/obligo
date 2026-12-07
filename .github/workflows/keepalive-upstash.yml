@@ -1,0 +1,59 @@
+name: keepalive-upstash
+
+# Upstash deletes a free-tier database after ~14 days of inactivity. ci-brain
+# only runs on workflow_dispatch on feature branches, so nothing else keeps
+# the CELERY_BROKER_URL database alive (it was deleted on 2026-12-07 and had
+# to be replaced). This job touches it once a day.
+#
+# NOTE: `schedule` triggers run ONLY from the workflow file on the default
+# branch. Until this file exists on `main`, the cron below is inert.
+#
+# Fails loudly on any error, so a deleted or unreachable database shows up
+# as a red scheduled run. The URL is never echoed.
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      CELERY_BROKER_URL: ${{ secrets.CELERY_BROKER_URL }}
+    steps:
+      - name: Install redis client (version pinned in uv.lock)
+        run: |
+          python3 -m venv /tmp/kv
+          /tmp/kv/bin/pip install --quiet redis==6.4.0
+
+      - name: PING and refresh keep-alive key
+        shell: bash
+        run: |
+          set -euo pipefail
+          /tmp/kv/bin/python - <<'PY'
+          import datetime
+          import os
+
+          import redis
+
+          url = os.environ.get("CELERY_BROKER_URL")
+          if not url:
+              raise SystemExit("CELERY_BROKER_URL is not set")
+          # Same construction as tests/tasks/test_celery_broker_integration.py.
+          r = redis.Redis.from_url(url)
+          assert r.ping() is True
+          # Namespaced key; no test under apps/brain/tests flushes the DB or
+          # inspects the keyspace (flushall/flushdb/dbsize/keys), and the
+          # broker tests only delete "ocr", "unacked" and "unacked_index".
+          r.set(
+              "obligo:keepalive",
+              datetime.datetime.now(datetime.timezone.utc).isoformat(),
+              ex=7 * 24 * 3600,
+          )
+          print("PONG")
+          PY
