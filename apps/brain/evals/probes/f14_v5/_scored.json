@@ -64,8 +64,8 @@
   }
  ],
  "temporal_control_verdict": [
-  "CONTROL FAILS",
-  "0/0 v4 runs retain temporal_raw AND match the v3 clause-6 outcome (v3 clause6 passes on >=2 of 3: True)"
+  "NOT MEASURED",
+  "no runs"
  ],
  "temporal_arms": [
   {
@@ -113,7 +113,7 @@
    "label": "baseline v3 x C04-017",
    "segment": "C04-017",
    "modal": "QUARANTINED_SAME",
-   "note": "2/3 UNSTABLE {'QUARANTINED_SAME': 2, 'SPAN_NOT_FOUND': 1}",
+   "note": "2/3 UNSTABLE {'SPAN_NOT_FOUND': 1, 'QUARANTINED_SAME': 2}",
    "runs": [
     {
      "run": 1,
@@ -249,13 +249,15 @@
   },
   {
    "label": "TARGET   v5 x C17-006",
-   "modal": "NO RUNS",
-   "runs": []
+   "modal": "NOT MEASURED",
+   "runs": [],
+   "note": "no runs"
   },
   {
    "label": "TARGET   v5 x C04-017",
-   "modal": "NO RUNS",
-   "runs": []
+   "modal": "NOT MEASURED",
+   "runs": [],
+   "note": "no runs"
   }
  ],
  "temporal_hazard_verdict": "NOT YET MEASURED (targets unrecorded)"

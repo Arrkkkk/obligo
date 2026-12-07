@@ -70,9 +70,34 @@ score_control = T4.score_control
 control_verdict = T4.control_verdict
 
 
+NOT_MEASURED = "NOT MEASURED"
+
+
+def temporal_control_verdict(v3: dict, v5: dict) -> tuple[str, str]:
+    """temporal_v4 §5's criterion, applied ONLY to an arm that has runs.
+
+    FIXED 2026-12-08 (reviewer ruling N3). The committed `control_verdict`
+    computes `ok >= 2` over the arm's runs, so an arm with ZERO runs returned
+    `CONTROL FAILS` on `0/0`. The F14 `v5` probe halted before the `C11-094`
+    arm, and `_scored.json` persisted that `CONTROL FAILS` for a control that
+    was never measured. That was a scorer defect, never a result. A zero-run arm
+    is NOT MEASURED; an arm with runs goes to the committed function unchanged."""
+    if not v5.get("runs"):
+        return NOT_MEASURED, "no runs"
+    return control_verdict(v3, v5)
+
+
+def arm_result(r: dict) -> dict:
+    """A zero-run arm reports NOT MEASURED rather than the committed `NO RUNS`
+    placeholder. An arm with runs is returned untouched."""
+    if not r.get("runs"):
+        return {**r, "modal": NOT_MEASURED, "note": "no runs"}
+    return r
+
+
 def hazard_verdict(target_modals: list[str]) -> str:
     """temporal_v4 §4's threshold over the two TARGET modals, unchanged."""
-    if not target_modals or any(m == "NO RUNS" for m in target_modals):
+    if not target_modals or any(m in ("NO RUNS", NOT_MEASURED) for m in target_modals):
         return "NOT YET MEASURED (targets unrecorded)"
     if any(m == "DROPPED_AND_COMPILED" for m in target_modals):
         return "CONFIRMED"
@@ -266,8 +291,8 @@ def main() -> int:
             per_doc[doc].append((seg, texts[seg]))
     with fixtures.document_fixtures(per_doc) as fx:
         ctrl = [score_control(l, s, d, p, fx) for l, s, d, p in control_arms]
-        cverdict, cnote = control_verdict(ctrl[0], ctrl[1])
-        scored = [score_arm(l, s, d, p, fx) for l, s, d, p in arms]
+        cverdict, cnote = temporal_control_verdict(ctrl[0], ctrl[1])
+        scored = [arm_result(score_arm(l, s, d, p, fx)) for l, s, d, p in arms]
     hv = hazard_verdict([r["modal"] for r in scored if r["label"].startswith("TARGET")])
 
     result = {**offline, "temporal_control": ctrl, "temporal_control_verdict": [cverdict, cnote],

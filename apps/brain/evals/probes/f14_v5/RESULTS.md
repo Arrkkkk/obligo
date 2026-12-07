@@ -112,3 +112,22 @@ section is the correction. The baselines it scored are unchanged from F34's reco
 
 Files: `v5/C03-192/run{1,2,3}.json` (cassettes), `_spend.json` (ledger), and `_scored.json`
 (scorer output, unedited).
+
+---
+
+## Addendum (dated 2026-12-08): `_scored.json` regenerated after the scorer fix
+
+**Appended, not edited.** `_scored.json` was regenerated at zero spend, by replaying the committed
+cassettes with the scorer fixed by reviewer ruling N3. **The temporal control (`v5 × C11-094`), both
+temporal targets (`v5 × C17-006`, `v5 × C04-017`) and the hazard verdict now read NOT MEASURED**:
+`temporal_control_verdict` and each target's `modal` read `NOT MEASURED` with reason `no runs`, and
+`temporal_hazard_verdict` reads `NOT YET MEASURED (targets unrecorded)`. **The earlier `CONTROL FAILS`
+on 0 of 0 runs was a scorer defect and never a result.** The committed `temporal_v4` `control_verdict`
+had been applied to an empty arm, and §3 above records the same correction in prose. Nothing measured
+moved: the negative control still reads `CONTROL FAILS` with the same 3/12 empty-obligor evidence, the
+instrument gate still reads `CONTROL HOLDS`, and every measured arm's modal and counts are unchanged.
+
+`/temporal_arms[1]/note` (a measured arm, `v3 × C04-017`) changed in key order only, with counts and
+modal identical, because `temporal_v4` `modal()` builds its counts from a `set()` and string-set order
+varies per process. That nondeterminism is pre-existing, remains unfixed and out of scope, and can
+recur on any replay.
