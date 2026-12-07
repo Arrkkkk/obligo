@@ -1,0 +1,131 @@
+{
+  "segment_id": "C03-192",
+  "run": 1,
+  "recorded_at": "2026-12-07T19:59:30+00:00",
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_version": "v5",
+  "segment_sha256": "d115354809ef0f04f33f13e84100c6cabf9495e3eeca8ce3744bc527712562be",
+  "guideline_version": "v0.68",
+  "responses": [
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-8e716db1-3216-45ca-b314-5fef3e570f92",
+        "object": "chat.completion",
+        "created": 1796673475,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"obligations\":[{\"span_text\":\"Vendor will provide, at no additional cost to AT&T, full and complete technical assistance to AT&T for the Material and Services provisioned under this Agreement, including ongoing technical support and field service and assistance, and telephone assistance to assist with installation, operation, maintenance and problem resolution as set forth in the terms of the Maintenance Addendum.\",\"modality\":\"MUST\",\"obligor_alias\":\"Vendor\",\"obligee_alias\":\"AT&T\",\"action\":\"PROVIDE\",\"object_class\":\"technical_assistance\",\"object_raw_text\":\"full and complete technical assistance\",\"temporal_raw\":null,\"condition_raws\":[],\"confidence\":0.9},{\"span_text\":\"Field Service and technical support, including emergency support (service affecting), will be available on call twenty-four (24) hours a day.\",\"modality\":\"MUST\",\"obligor_alias\":\"\",\"obligee_alias\":\"\",\"action\":\"AVAIL\",\"object_class\":\"technical_support\",\"object_raw_text\":\"Field Service and technical support, including emergency support (service affecting)\",\"temporal_raw\":\"on call twenty-four (24) hours a day\",\"condition_raws\":[],\"confidence\":0.9},{\"span_text\":\"Vendor will provide to AT&T, and keep current, an escalation document that includes names, titles and telephone numbers, including after-hours telephone numbers, of Vendor personnel responsible for providing technical support to AT&T.\",\"modality\":\"MUST\",\"obligor_alias\":\"Vendor\",\"obligee_alias\":\"AT&T\",\"action\":\"PROVIDE\",\"object_class\":\"escalation_document\",\"object_raw_text\":\"an escalation document that includes names, titles and telephone numbers, including after-hours telephone numbers, of Vendor personnel responsible for providing technical support to AT&T\",\"temporal_raw\":null,\"condition_raws\":[],\"confidence\":0.9},{\"span_text\":\"Vendor will maintain a streamlined escalation process to speed resolution of reported problems.\",\"modality\":\"MUST\",\"obligor_alias\":\"Vendor\",\"obligee_alias\":\"\",\"action\":\"MAINTAIN\",\"object_class\":\"escalation_process\",\"object_raw_text\":\"a streamlined escalation process\",\"temporal_raw\":null,\"condition_raws\":[],\"confidence\":0.9}]}",
+              "reasoning": "We need to extract obligations from the segment. Let's read the segment:\n\n\"4.23 Technical Support. Vendor will provide, at no additional cost to AT&T, full and complete technical assistance to AT&T for the Material and Services provisioned under this Agreement, including ongoing technical support and field service and assistance, and telephone assistance to assist with installation, operation, maintenance and problem resolution as set forth in the terms of the Maintenance Addendum. The availability or performance of this technical support will not be construed as altering or affecting Vendor's obligations as set forth in the \"Warranty\" Section or as provided elsewhere in this Agreement. Field Service and technical support, including emergency support (service affecting), will be available on call twenty-four (24) hours a day. Vendor will provide to AT&T, and keep current, an escalation document that includes names, titles and telephone numbers, including after-hours telephone numbers, of Vendor personnel responsible for providing technical support to AT&T. Vendor will maintain a streamlined escalation process to speed resolution of reported problems.\"\n\nWe need to find obligations (duty, prohibition, permission, expectation). Let's identify sentences:\n\n1. \"Vendor will provide, at no additional cost to AT&T, full and complete technical assistance to AT&T for the Material and Services provisioned under this Agreement, including ongoing technical support and field service and assistance, and telephone assistance to assist with installation, operation, maintenance and problem resolution as set forth in the terms of the Maintenance Addendum.\"\n\nObligation: Vendor will provide technical assistance to AT&T. Modality: \"will provide\" is a future, but not \"must\". According to mapping, \"will\" is generally a promise, considered MUST? Usually \"shall\" is MUST, \"will\" maybe SHOULD? The guidelines: modality must be one of MUST, MUST_NOT, SHOULD, MAY. \"Will provide\" is a commitment, likely MUST. We'll treat as MUST.\n\nObligor: Vendor. Obligee: AT&T. Action: PROVIDE. Object_class: technical_assistance? Could be \"technical assistance\". object_raw_text: \"full and complete technical assistance\". Temporal: none. Condition: none.\n\nBut there is a phrase \"at no additional cost to AT&T\" which is a condition? It's a phrase describing cost, not a condition. Not a conditional phrase per rule. So condition_raws empty.\n\n2. \"The availability or performance of this technical support will not be construed as altering or affecting Vendor's obligations as set forth in the \"Warranty\" Section or as provided elsewhere in this Agreement.\"\n\nThis is a statement about interpretation, not an obligation. No.\n\n3. \"Field Service and technical support, including emergency support (service affecting), will be available on call twenty-four (24) hours a day.\"\n\nObligation? It says will be available. That's a promise by presumably Vendor? Not explicitly naming Vendor, but context suggests Vendor. However the clause does not name the obligor. The phrase \"Field Service and technical support ... will be available ...\" The subject is \"Field Service and technical support\". Not a party. So obligor_alias empty. Obligee maybe none. It's a promise that service will be available. Could be considered an obligation to make available. We can treat as MUST? \"will be available\" is a promise, so MUST. Obligor empty. Obligee empty. Action: AVAIL? maybe \"PROVIDE\"? But object is \"Field Service and technical support, including emergency support (service affecting)\". object_class: technical_support? object_raw_text: \"Field Service and technical support, including emergency support (service affecting)\". Temporal: \"on call twenty-four (24) hours a day\". That's a temporal phrase. Condition none.\n\nBut the phrase \"on call twenty-four (24) hours a day\" is a temporal phrase. Include as temporal_raw.\n\n4. \"Vendor will provide to AT&T, and keep current, an escalation document that includes names, titles and telephone numbers, including after-hours telephone numbers, of Vendor personnel responsible for providing technical support to AT&T.\"\n\nObligation: Vendor will provide to AT&T an escalation document ... and keep it current. So two obligations maybe: provide escalation document, keep it current. Could be combined. We'll capture as one: \"Vendor will provide to AT&T, and keep current, an escalation document that includes names, titles and telephone numbers, including after-hours telephone numbers, of Vendor personnel responsible for providing technical support to AT&T.\"\n\nModality: MUST. Obligor: Vendor. Obligee: AT&T. Action: PROVIDE (or maybe PROVIDE and KEEP). We'll choose PROVIDE as primary verb. object_class: escalation_document. object_raw_text: \"an escalation document that includes names, titles and telephone numbers, including after-hours telephone numbers, of Vendor personnel responsible for providing technical support to AT&T\". Temporal none. Condition none.\n\n5. \"Vendor will maintain a streamlined escalation process to speed resolution of reported problems.\"\n\nObligation: Vendor will maintain a streamlined escalation process. Modality: MUST. Obligor: Vendor. Obligee: none. Action: MAINTAIN. object_class: escalation_process. object_raw_text: \"a streamlined escalation process\". Temporal none. Condition none.\n\nNow we need to ensure each span_text includes any leading clause for temporal or condition. For #3, temporal phrase \"on call twenty-four (24) hours a day\" appears after the clause. The span_text currently: \"Field Service and technical support, including emergency support (service affecting), will be available on call twenty-four (24) hours a day.\" That includes temporal phrase. Good.\n\nCheck condition_raws: none.\n\nNow produce JSON with obligations list. Need confidence values; we can assign 0.9 each.\n\nMake sure each field is literal substring of span_text.\n\nLet's craft each.\n\nObligation 1 span_text: \"Vendor will provide, at no additional cost to AT&T, full and complete technical assistance to AT&T for the Material and Services provisioned under this Agreement, including ongoing technical support and field service and assistance, and telephone assistance to assist with installation, operation, maintenance and problem resolution as set forth in the terms of the Maintenance Addendum.\"\n\nCheck object_raw_text: \"full and complete technical assistance\". That's substring. Yes.\n\nTemporal_raw: null.\n\nCondition_raws: [].\n\nObligation 2 (field service availability) span_text: \"Field Service and technical support, including emergency support (service affecting), will be available on call twenty-four (24) hours a day.\"\n\nAction: \"AVAIL\"? maybe \"PROVIDE\"? The verb is \"will be available\". The governing verb could be \"BE\". But we need uppercase verb. Could use \"AVAIL\". Might be okay. Use \"AVAIL\". object_class: \"technical_support\". object_raw_text: \"Field Service and technical support, including emergency support (service affecting)\". Temporal_raw: \"on call twenty-four (24) hours a day\". Condition_raws: [].\n\nObligation 3 (escalation document) span_text: \"Vendor will provide to AT&T, and keep current, an escalation document that includes names, titles and telephone numbers, including after-hours telephone numbers, of Vendor personnel responsible for providing technical support to AT&T.\"\n\nAction: PROVIDE. object_raw_text: \"an escalation document that includes names, titles and telephone numbers, including after-hours telephone numbers, of Vendor personnel responsible for providing technical support to AT&T\". object_class: \"escalation_document\". Temporal null.\n\nObligation 4 (maintain escalation process) span_text: \"Vendor will maintain a streamlined escalation process to speed resolution of reported problems.\"\n\nAction: MAINTAIN. object_raw_text: \"a streamlined escalation process\". object_class: \"escalation_process\". Temporal null.\n\nNow produce JSON.\n\nCheck each field is literal substring.\n\nFor obligation 1, \"Vendor\" appears, \"AT&T\" appears. Good.\n\nNow produce final JSON compact."
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.158200398,
+          "prompt_tokens": 2147,
+          "prompt_time": 0.109407332,
+          "completion_tokens": 2074,
+          "completion_time": 4.351796468,
+          "total_tokens": 4221,
+          "total_time": 4.4612038,
+          "completion_tokens_details": {
+            "reasoning_tokens": 1621
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_4a7bb72c24",
+        "x_groq": {
+          "id": "req_01m991b0w6e9r9g8j8286gs95t",
+          "seed": 80026747
+        },
+        "service_tier": "on_demand"
+      }
+    },
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-cc1f2b9d-c9f8-442c-9cff-0c2008231cfa",
+        "object": "chat.completion",
+        "created": 1796673532,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"repairs\":[{\"index\":0,\"temporal_raw\":\"twenty-four (24) hours a day\"}]}",
+              "reasoning": "We need to produce JSON with repairs array. Only one candidate index 0, field to correct: temporal_raw. Need to provide a shorter contiguous substring of span_text that is the timing phrase on its own. Span_text: \"Field Service and technical support, including emergency support (service affecting), will be available on call twenty-four (24) hours a day.\"\n\nWe need a timing phrase that matches supported shapes? Actually they say we must return a contiguous substring that is the timing phrase itself, not rewrite. The phrase \"twenty-four (24) hours a day\" maybe is the timing phrase. But need to be a substring that is the timing phrase on its own. Could be \"twenty-four (24) hours a day\". That's a contiguous substring. Does it match any of the five shapes? Not required; they just need a shorter substring. The diagnostic says UNMAPPABLE_TEMPORAL because the phrase does not match shapes. But we can provide a shorter substring that is the timing phrase. However the phrase still may not match shapes, but they only require a shorter substring; they didn't say it must match shapes after shortening. The rule: \"If a SHORTER contiguous substring of span_text is the timing phrase on its own, return exactly that substring\". So we can return \"twenty-four (24) hours a day\". That's a contiguous substring. It is the timing phrase. So set temporal_raw to that string.\n\nWe must output JSON with index 0, temporal_raw field. Only include corrected fields. So:\n\n{\n \"repairs\": [\n   {\n     \"index\": 0,\n     \"temporal_raw\": \"twenty-four (24) hours a day\"\n   }\n ]\n}\n\nMake sure JSON compact, no extra spaces? It's okay.\n\n"
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.159370979,
+          "prompt_tokens": 1821,
+          "prompt_time": 0.091030389,
+          "completion_tokens": 393,
+          "completion_time": 0.820708818,
+          "total_tokens": 2214,
+          "total_time": 0.911739207,
+          "completion_tokens_details": {
+            "reasoning_tokens": 360
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_27194a498a",
+        "x_groq": {
+          "id": "req_01m991cvfbeyv9tp2003bj04zk",
+          "seed": 1679511454
+        },
+        "service_tier": "on_demand"
+      }
+    },
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-1191d43f-da43-4523-ac28-25197f54dd6a",
+        "object": "chat.completion",
+        "created": 1796673568,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"repairs\":[{\"index\":0,\"temporal_raw\":\"twenty-four (24) hours\"}]}",
+              "reasoning": "We need to produce JSON repairs for index 0, correcting temporal_raw. The failure says UNMAPPABLE_TEMPORAL: the provided temporal_raw \"twenty-four (24) hours a day\" does not match supported shapes. We need to find a shorter contiguous substring of span_text that is the timing phrase on its own. The span_text: \"Field Service and technical support, including emergency support (service affecting), will be available on call twenty-four (24) hours a day.\"\n\nWe need a substring that is a timing phrase. The phrase \"twenty-four (24) hours a day\" is the timing phrase, but it's not in supported shapes. However we can maybe extract \"twenty-four (24) hours a day\" is the phrase; but they said must be a shorter contiguous substring of span_text that is the timing phrase on its own. The phrase itself is already that substring. But they say it doesn't match shapes, but we still need to return a substring that is the timing phrase. The rule: \"If a SHORTER contiguous substring of span_text is the timing phrase on its own, return exactly that substring\". The phrase \"twenty-four (24) hours a day\" is already the timing phrase, but maybe we can shorten further to \"twenty-four (24) hours\". That's still a timing phrase? Not sure. The shape requirement is not enforced for the output; they just want a substring that is the timing phrase. The failure is about shape, but we cannot rewrite; we must give a substring that is the timing phrase. The phrase \"twenty-four (24) hours a day\" is the timing phrase; it's already the shortest? Could we give \"twenty-four (24) hours a day\"? That's same as original, which they said is not acceptable because shape not supported. But the instruction says we must return a shorter substring if possible; if not, omit candidate. However we can try to find a substring like \"twenty-four (24) hours\". That's still a timing phrase but maybe still not matching shape. The shape requirement is only for validation; they want a substring that is the timing phrase on its own. The phrase \"twenty-four (24) hours a day\" is the timing phrase; but it's not in supported shapes, but they didn't say we must make it match shape; they said we must return a shorter substring if possible. If no shorter substring is a clean timing phrase on its own, omit candidate. So we need to see if there is a shorter substring that qualifies as a timing phrase. Could be \"twenty-four (24) hours\". That's still a timing phrase but maybe still not matching shape. But they didn't require shape now; they just want a substring that is the timing phrase. The phrase \"twenty-four (24) hours\" is a timing phrase. It's shorter than original. So we can return that.\n\nThus we produce repair: index 0, temporal_raw: \"twenty-four (24) hours\". The other fields unchanged, we only include corrected field.\n\nWe must output JSON with repairs array containing object with index and temporal_raw. No other fields.\n\nThus:\n\n{\n \"repairs\": [\n   {\"index\":0, \"temporal_raw\":\"twenty-four (24) hours\"}\n ]\n}\n\nCheck JSON compact: no spaces? It's okay.\n\nReturn exactly that."
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.159129626,
+          "prompt_tokens": 1819,
+          "prompt_time": 0.07989045,
+          "completion_tokens": 716,
+          "completion_time": 1.486984898,
+          "total_tokens": 2535,
+          "total_time": 1.566875348,
+          "completion_tokens_details": {
+            "reasoning_tokens": 685
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_c3da0d4bb9",
+        "x_groq": {
+          "id": "req_01m991dy8ye1y9m4506qv0h9ab",
+          "seed": 1240501761
+        },
+        "service_tier": "on_demand"
+      }
+    }
+  ]
+}

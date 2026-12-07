@@ -1,0 +1,37 @@
+{
+  "live_calls_total": 9,
+  "attempts": {
+    "attempt1": {
+      "calls": 9,
+      "cap": 45,
+      "dry_run": false,
+      "prompt_version": "v5",
+      "guideline_version": "v0.68",
+      "recorded": 3,
+      "skipped": 0,
+      "unobtainable": {},
+      "halted": "negative control did not HOLD -- CONTROL FAILS: 3/12 candidates with an EMPTY obligor: [(1, 'Field Service and technical support, including emergency support (service affect'), (2, 'Field Service and technical support, including emergency support (service affect'), (3, 'Field Service and technical support, including emergency support (service affect')]",
+      "exit": "halted",
+      "attempted": [
+        [
+          "C03-192",
+          1,
+          "RECORDED",
+          3
+        ],
+        [
+          "C03-192",
+          2,
+          "RECORDED",
+          3
+        ],
+        [
+          "C03-192",
+          3,
+          "RECORDED",
+          3
+        ]
+      ]
+    }
+  }
+}
