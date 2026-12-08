@@ -392,7 +392,10 @@ def test_the_legacy_denominator_is_still_computable_and_differs(gold_items):
     # the both-ABSENT S3 item, whose `known_gaps` is EMPTY. Its siblings C14-07
     # (temporal_composition) and C14-08 (relative_trigger_preposition) each carry an
     # excluding tag, so neither moves either denominator.
-    assert live.legacy_no_known_gaps_denominator == 28
+    # v0.68 (batch 7 lock, 2026-12-08): 30. The +2 is EXACTLY C04-20 and C14-10, the only
+    # two of batch 7's eight items with an EMPTY `known_gaps`; the other six carry
+    # action_not_in_taxonomy or mutual_obligation (both REPRESENTATIONAL).
+    assert live.legacy_no_known_gaps_denominator == 30
     # v0.65+ (batch 5, 2026-09-25): 27. BOTH scopes move by exactly +1 and the
     # +1 is `C10-03` in both -- it carries no tag at all, so nothing excludes it
     # from either. THE OTHER THREE ARE THE INTERESTING HALF, and they are the
@@ -428,7 +431,9 @@ def test_the_legacy_denominator_is_still_computable_and_differs(gold_items):
     # C14-09. AND C14-07 IS NOW THE FIRST ITEM EXCLUDED FROM THIS DENOMINATOR BY
     # `temporal_composition` ALONE, which falsifies the UNSCOPED reading of v0.63's
     # exclusion-neutrality claim -- see test_harness_temporal_composition.py.
-    assert live.criterion2_no_known_gaps[1] == 34
+    # v0.68 (batch 7 lock, 2026-12-08): 36 -- BOTH scopes move +2 by the SAME two items,
+    # C04-20 and C14-10, which carry no tag at all.
+    assert live.criterion2_no_known_gaps[1] == 36
     assert live.criterion2_no_known_gaps[1] > live.legacy_no_known_gaps_denominator, (
         "the two scopes must still differ -- that difference IS F17"
     )

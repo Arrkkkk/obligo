@@ -1,0 +1,35 @@
+{
+  "segment_id": "C04-055",
+  "doc_id": "C04",
+  "schema": "§2.7 (v0.50) -- complete per-sentence segment disposition, against split_sentences() fragments located by execution.",
+  "reconciliation": {
+    "sentences_total": 2,
+    "obligation_bearing_clauses": 1,
+    "items_annotated": 1,
+    "status": "PASS",
+    "note": "1 annotated fragment(s) carrying 1 item(s). Batch 7, locked 2026-12-08 on the reviewer's rulings. NO CASSETTE (recording deferred to the freeze-pass re-record by ruling)."
+  },
+  "dispositions": [
+    {
+      "span_char_start": 0,
+      "span_char_end": 24,
+      "disposition": "NOT_OBLIGATION_BEARING",
+      "rule": "§2.6 / §2.7",
+      "reason": "Section heading -- no modal, no clause.",
+      "span_text": "(b) Miltenyi Product(s)."
+    },
+    {
+      "span_char_start": 25,
+      "span_char_end": 377,
+      "disposition": "ANNOTATED",
+      "rule": "see each item's rules_cited",
+      "reason": "Obligation-bearing; reviewer-ruled lock 2026-12-08.",
+      "span_text": "Subject to responsibilities pertaining to Bellicum Product(s) that are solely reserved by Bellicum under this Agreement, and subject to the provisions in this Article 4 (including Section 4.7), Miltenyi will be solely responsible for all regulatory activities with respect to any Miltenyi Product, including the manufacture and quality control thereof.",
+      "items": [
+        "C04-17"
+      ]
+    }
+  ],
+  "not_annotatable": [],
+  "logged_at": "2026-12-08T12:00:00+00:00"
+}

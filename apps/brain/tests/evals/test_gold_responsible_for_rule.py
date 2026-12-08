@@ -197,8 +197,11 @@ def test_the_set_is_48_items_over_28_segments():
     # expenses, and obligations associated therewith') is NOT_OBLIGATION_BEARING in the
     # segment file. C04-13/C04-033 is the precedent for that split. §8.8.4's measured
     # cost is unaffected: no locked item it names is touched.
-    assert len(items) == 69
-    assert len(rs.segments_from_items(items)) == 41
+    # v0.68 (batch 7 lock, 2026-12-08): 77 items over 47 segments (+8 items, +6 segments).
+    # C04-17 (C04-055) and C05-02 (C05-032) are §8.8.4 RENDER items, locked as PROCESS +
+    # action_not_in_taxonomy on the C06-02 precedent; no locked item §8.8.4 names is touched.
+    assert len(items) == 77
+    assert len(rs.segments_from_items(items)) == 47
 
 
 # --- (3) the evidence the rule rests on --------------------------------------

@@ -1,0 +1,35 @@
+{
+  "segment_id": "C05-032",
+  "doc_id": "C05",
+  "schema": "§2.7 (v0.50) -- complete per-sentence segment disposition, against split_sentences() fragments located by execution.",
+  "reconciliation": {
+    "sentences_total": 2,
+    "obligation_bearing_clauses": 1,
+    "items_annotated": 1,
+    "status": "PASS",
+    "note": "1 annotated fragment(s) carrying 1 item(s). Batch 7, locked 2026-12-08 on the reviewer's rulings. NO CASSETTE (recording deferred to the freeze-pass re-record by ruling)."
+  },
+  "dispositions": [
+    {
+      "span_char_start": 0,
+      "span_char_end": 26,
+      "disposition": "NOT_OBLIGATION_BEARING",
+      "rule": "§2.6 / §2.7",
+      "reason": "Section heading -- no modal, no clause.",
+      "span_text": "(d) Samples and Logistics."
+    },
+    {
+      "span_char_start": 27,
+      "span_char_end": 315,
+      "disposition": "ANNOTATED",
+      "rule": "see each item's rules_cited",
+      "reason": "Obligation-bearing; reviewer-ruled lock 2026-12-08.",
+      "span_text": "Biocept will be responsible for the logistics associated with its own marketing efforts and performance of the Technical Component of the Assay, including distribution of shipping materials and sample collection systems by its sales representatives, patient referral and customer service.",
+      "items": [
+        "C05-02"
+      ]
+    }
+  ],
+  "not_annotatable": [],
+  "logged_at": "2026-12-08T12:00:00+00:00"
+}

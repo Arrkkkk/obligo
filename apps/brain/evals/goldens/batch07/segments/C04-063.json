@@ -1,0 +1,65 @@
+{
+  "segment_id": "C04-063",
+  "doc_id": "C04",
+  "schema": "§2.7 (v0.50) -- complete per-sentence segment disposition, against split_sentences() fragments located by execution.",
+  "reconciliation": {
+    "sentences_total": 5,
+    "obligation_bearing_clauses": 3,
+    "items_annotated": 3,
+    "status": "PASS",
+    "note": "3 annotated fragment(s) carrying 3 item(s). Batch 7, locked 2026-12-08 on the reviewer's rulings. NO CASSETTE (recording deferred to the freeze-pass re-record by ruling)."
+  },
+  "dispositions": [
+    {
+      "span_char_start": 0,
+      "span_char_end": 46,
+      "disposition": "NOT_OBLIGATION_BEARING",
+      "rule": "§2.6 / §2.7",
+      "reason": "Section heading -- no modal, no clause.",
+      "span_text": "(a) Communication from Regulatory Authorities."
+    },
+    {
+      "span_char_start": 47,
+      "span_char_end": 815,
+      "disposition": "ANNOTATED",
+      "rule": "see each item's rules_cited",
+      "reason": "Obligation-bearing; reviewer-ruled lock 2026-12-08.",
+      "span_text": "Each Party will promptly notify the other Party in writing of any material communication from any Regulatory Authority that is related specifically to (i) the safety and/or functionality of any Miltenyi Product(s) and/or the use thereof for the manufacture of Bellicum Product or (ii) the safety and/or functionality of any Bellicum Product(s) as the same relate or could relate to a Miltenyi Product and/or the use of Miltenyi Product(s) in the manufacture of Bellicum Product(s), and that would, in each case of (i) and (ii), reasonably be expected to have a material adverse effect on either Party's products that are the subject matter of this Agreement, or ability of a Party to comply with its obligations under this Agreement (collectively, \"Communication(s)\").",
+      "items": [
+        "C04-18"
+      ]
+    },
+    {
+      "span_char_start": 816,
+      "span_char_end": 1004,
+      "disposition": "ANNOTATED",
+      "rule": "see each item's rules_cited",
+      "reason": "Obligation-bearing; reviewer-ruled lock 2026-12-08.",
+      "span_text": "Each Party shall, as soon as practicable after any contact with or receipt of any Communication, forward a copy or description of the same (to the extent it so relates) to the other Party.",
+      "items": [
+        "C04-19"
+      ]
+    },
+    {
+      "span_char_start": 1005,
+      "span_char_end": 1140,
+      "disposition": "NOT_OBLIGATION_BEARING",
+      "rule": "§2 right-only row read through §2.5 (REVIEWER-RULED, ruling A)",
+      "reason": "'Each Party reserves the right to redact its Confidential Information ...' -- a right scoped to a party's own information with no correlative duty; NOT counted, so the segment carries 3 items.",
+      "span_text": "Each Party reserves the right to redact its Confidential Information and confidential Third Party information from such Communications."
+    },
+    {
+      "span_char_start": 1141,
+      "span_char_end": 1213,
+      "disposition": "ANNOTATED",
+      "rule": "see each item's rules_cited",
+      "reason": "Obligation-bearing; reviewer-ruled lock 2026-12-08.",
+      "span_text": "Each Party shall obligate its Affiliates and Subcontractors accordingly.",
+      "items": [
+        "C04-20"
+      ]
+    }
+  ],
+  "not_annotatable": [],
+  "logged_at": "2026-12-08T12:00:00+00:00"
+}

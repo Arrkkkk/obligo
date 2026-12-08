@@ -158,8 +158,10 @@ def test_the_real_gold_set_has_consistent_segments_and_a_refused_mixed_stamp():
     # scoring registry, so C06-02 joins C06-01 in registry_backed_items()' disclosed
     # unscoreable half -- removed from the scored population BEFORE any denominator is
     # computed, which is a different exclusion route from F16's cassette check.
-    assert len(items) == 69
-    assert len(rs.segments_from_items(items)) == 41
+    # v0.68 (batch 7 lock, 2026-12-08): 77 items over 47 segments. No batch-7 segment has a
+    # cassette (recording deferred by ruling), and C20/C05/C06 have no registry either.
+    assert len(items) == 77
+    assert len(rs.segments_from_items(items)) == 47
     with pytest.raises(ValueError, match="conforming pass"):
         rs.guideline_version_from_items(items)
 

@@ -1,0 +1,56 @@
+{
+  "item_id": "C04-20",
+  "segment_id": "C04-063",
+  "doc_id": "C04",
+  "stratum": "hard",
+  "span_char_start": 1141,
+  "span_char_end": 1213,
+  "span_text": "Each Party shall obligate its Affiliates and Subcontractors accordingly.",
+  "segment_text": "(a) Communication from Regulatory Authorities. Each Party will promptly notify the other Party in writing of any material communication from any Regulatory Authority that is related specifically to (i) the safety and/or functionality of any Miltenyi Product(s) and/or the use thereof for the manufacture of Bellicum Product or (ii) the safety and/or functionality of any Bellicum Product(s) as the same relate or could relate to a Miltenyi Product and/or the use of Miltenyi Product(s) in the manufacture of Bellicum Product(s), and that would, in each case of (i) and (ii), reasonably be expected to have a material adverse effect on either Party's products that are the subject matter of this Agreement, or ability of a Party to comply with its obligations under this Agreement (collectively, \"Communication(s)\"). Each Party shall, as soon as practicable after any contact with or receipt of any Communication, forward a copy or description of the same (to the extent it so relates) to the other Party. Each Party reserves the right to redact its Confidential Information and confidential Third Party information from such Communications. Each Party shall obligate its Affiliates and Subcontractors accordingly.",
+  "modality": "MUST",
+  "action": "ENSURE",
+  "action_accept_set": [
+    "ENSURE",
+    "PROCURE"
+  ],
+  "object_class": "affiliate_obligations",
+  "object_class_accept_set": [
+    "affiliate_obligations",
+    "obligations",
+    "subcontractor_obligations",
+    "flow_down_obligations"
+  ],
+  "obligor": "Each Party",
+  "obligor_accept_set": [],
+  "obligee": "ABSENT",
+  "temporal": null,
+  "vague_temporal_phrase": null,
+  "redacted_phrase": null,
+  "conditions": [],
+  "known_gaps": [],
+  "underspecified": true,
+  "missing_fields": [
+    "obligor",
+    "obligee"
+  ],
+  "rules_cited": [
+    "2",
+    "2.6",
+    "2.7",
+    "3.1",
+    "3.2",
+    "3.4",
+    "3.5",
+    "3.6",
+    "3.6.1",
+    "3.8.4",
+    "3.9",
+    "4.3.2"
+  ],
+  "annotator_confidence": "CONFIDENT",
+  "reviewer_status": "APPROVED",
+  "adjudicated_by": "reviewer",
+  "guideline_version": "v0.68",
+  "annotated_at": "2026-12-08T12:00:00+00:00",
+  "annotator_notes": "Batch 7, seed 8122026 (reviewer seed 08122026), hard-queue position 5; C04-063 item 3 of 3. OPENED BY batch 7's draw; locked 2026-12-08 on the reviewer's batch-7 rulings applied to evals/goldens/batch07/PROPOSALS.md, whose span, offsets and stated field values are used VERBATIM. FIELDS NOT STATED IN PROPOSALS.md OR THE RULINGS WERE FILLED BY THE ANNOTATOR AT LOCK UNDER EXISTING RULES AND ARE NOT INDIVIDUALLY REVIEWER-RULED: action_accept_set; object_class and object_class_accept_set; missing_fields; underspecified; rules_cited; annotator_confidence. CASSETTE-UNSCOREABLE BY RULING: no cassette is recorded for this segment; recording is deferred to the freeze-pass re-record. PROPOSALS.md fields used verbatim: MUST, ENSURE (accept set PROCURE), obligor 'Each Party', obligee ABSENT; a §4.3.2 flow-down; 'accordingly' is in-segment anaphora (§3.8.4), so the sentence is self-contained at sentence granularity (§2.6). No tag (none proposed)."
+}

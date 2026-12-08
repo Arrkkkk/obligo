@@ -308,7 +308,9 @@ def test_the_forward_head_only_rule_is_satisfied_by_every_batch_4_item(items):
     # head-only member. The largest single-segment addition in batch 6.
     # v0.68 (C06-051, 2026-10-08): 46/69, +1/+1 in LOCKSTEP -- C06-02 carries 'goods'
     # and 'good', both head-only.
-    assert (carried, total) == (46, 69)
+    # v0.68 (batch 7 lock, 2026-12-08): 54/77, +8/+8 in LOCKSTEP -- all eight batch-7
+    # items (C04-17..C04-20, C20-01, C14-10, C05-02, C06-03) carry a head-only member.
+    assert (carried, total) == (54, 77)
 
 
 def test_the_head_only_rule_is_forward_only_and_restamped_nothing(items):

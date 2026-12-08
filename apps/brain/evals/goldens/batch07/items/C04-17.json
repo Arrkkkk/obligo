@@ -1,0 +1,61 @@
+{
+  "item_id": "C04-17",
+  "segment_id": "C04-055",
+  "doc_id": "C04",
+  "stratum": "hard",
+  "span_char_start": 25,
+  "span_char_end": 377,
+  "span_text": "Subject to responsibilities pertaining to Bellicum Product(s) that are solely reserved by Bellicum under this Agreement, and subject to the provisions in this Article 4 (including Section 4.7), Miltenyi will be solely responsible for all regulatory activities with respect to any Miltenyi Product, including the manufacture and quality control thereof.",
+  "segment_text": "(b) Miltenyi Product(s). Subject to responsibilities pertaining to Bellicum Product(s) that are solely reserved by Bellicum under this Agreement, and subject to the provisions in this Article 4 (including Section 4.7), Miltenyi will be solely responsible for all regulatory activities with respect to any Miltenyi Product, including the manufacture and quality control thereof.",
+  "modality": "MUST",
+  "action": "PROCESS",
+  "action_accept_set": [
+    "PROCESS"
+  ],
+  "object_class": "regulatory_activities",
+  "object_class_accept_set": [
+    "regulatory_activities",
+    "activities",
+    "regulatory_activity",
+    "regulatory_matters"
+  ],
+  "obligor": "Miltenyi",
+  "obligor_accept_set": [],
+  "obligee": "ABSENT",
+  "temporal": null,
+  "vague_temporal_phrase": null,
+  "redacted_phrase": null,
+  "conditions": [
+    "Subject to responsibilities pertaining to Bellicum Product(s) that are solely reserved by Bellicum under this Agreement",
+    "subject to the provisions in this Article 4 (including Section 4.7)"
+  ],
+  "known_gaps": [
+    "action_not_in_taxonomy"
+  ],
+  "underspecified": true,
+  "missing_fields": [
+    "obligee"
+  ],
+  "rules_cited": [
+    "2",
+    "2.7",
+    "3.1",
+    "3.2",
+    "3.4",
+    "3.5",
+    "3.6",
+    "3.6.1",
+    "3.8",
+    "3.8.2",
+    "3.9",
+    "8.8",
+    "8.8.4",
+    "8.8.5"
+  ],
+  "annotator_confidence": "CONFIDENT",
+  "reviewer_status": "APPROVED",
+  "adjudicated_by": "reviewer",
+  "guideline_version": "v0.68",
+  "annotated_at": "2026-12-08T12:00:00+00:00",
+  "annotator_notes": "Batch 7, seed 8122026 (reviewer seed 08122026), hard-queue position 3; C04-055's only item. OPENED BY batch 7's draw; locked 2026-12-08 on the reviewer's batch-7 rulings applied to evals/goldens/batch07/PROPOSALS.md, whose span, offsets and stated field values are used VERBATIM. FIELDS NOT STATED IN PROPOSALS.md OR THE RULINGS WERE FILLED BY THE ANNOTATOR AT LOCK UNDER EXISTING RULES AND ARE NOT INDIVIDUALLY REVIEWER-RULED: action_accept_set; object_class and object_class_accept_set; missing_fields; underspecified; rules_cited; annotator_confidence. CASSETTE-UNSCOREABLE BY RULING: no cassette is recorded for this segment; recording is deferred to the freeze-pass re-record. REVIEWER-RULED: one item; MUST; obligor Miltenyi; obligee ABSENT; obligation-bearing under §8.8.4 (copular 'will be solely responsible for' + complement head 'regulatory activities', a functional domain the obligor must run -> RENDER); action PROCESS + action_not_in_taxonomy (ruling B, following locked C06-02). REAL VERB, VERBATIM per §8.8: 'will be solely responsible for'. CONDITIONS are PROPOSALS.md's 'the two subject to phrases, quoted verbatim', as two entries (§3.8.2); the Section 4.7 cross-reference sits inside a verbatim condition quote, so §2's scored-field test does not exclude (C10-01 precedent). Bellicum appears only inside a condition, so obligee is ABSENT (§3.5)."
+}
