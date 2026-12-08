@@ -1,0 +1,131 @@
+{
+  "segment_id": "C14-080",
+  "run": 3,
+  "recorded_at": "2026-12-08T14:59:46+00:00",
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_version": "v3",
+  "segment_sha256": "403d5c7a8fc2cbe9701168af9742106dbbbb4859defb3b7d3562660dbc352999",
+  "guideline_version": "v0.68",
+  "responses": [
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-517aac2d-2ff6-4b56-8a8b-6af645fa1fc8",
+        "object": "chat.completion",
+        "created": 1796741892,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"obligations\":[{\"span_text\":\"Contractor warrants to NICE that each of the Products manufactured, configured or tested by Contractor will have been manufactured, configured and tested in conformance with the Specifications therefor as provided by NICE and be free from defects in workmanship or material for the Warranty Period.\",\"modality\":\"MUST\",\"obligor_alias\":\"Contractor\",\"obligee_alias\":\"NICE\",\"action\":\"WARRANT\",\"object_class\":\"product_warranty\",\"object_raw_text\":\"each of the Products manufactured, configured or tested by Contractor\",\"temporal_raw\":\"for the Warranty Period\",\"condition_raws\":[],\"confidence\":0.9},{\"span_text\":\"if Contractor cannot obtain warranty service for same from the supplier (and Contractor shall notify NICE accordingly)\",\"modality\":\"MUST\",\"obligor_alias\":\"Contractor\",\"obligee_alias\":\"NICE\",\"action\":\"NOTIFY\",\"object_class\":\"notification\",\"object_raw_text\":\"NICE\",\"temporal_raw\":null,\"condition_raws\":[\"if Contractor cannot obtain warranty service for same from the supplier\"],\"confidence\":0.9}]}",
+              "reasoning": "We need to parse the segment and find obligations.\n\nSegment text:\n\n\"9.4. PRODUCT WARRANTY. Contractor warrants to NICE that each of the Products manufactured, configured or tested by Contractor will have been manufactured, configured and tested in conformance with the Specifications therefor as provided by NICE and be free from defects in workmanship or material for the Warranty Period. It is clarified for the avoidance of doubt, that the aforesaid warranty of Contractor for the Products applies to the entire Product, including components and workmanship, except when the defect or malfunction results from the design, NICE Software or the Nice Components supplied by NICE under this Agreement if Contractor cannot obtain warranty service for same from the supplier (and Contractor shall notify NICE accordingly), for which NICE shall be responsible.\"\n\nWe need to extract obligations. Let's identify sentences with obligations.\n\nFirst sentence: \"Contractor warrants to NICE that each of the Products manufactured, configured or tested by Contractor will have been manufactured, configured and tested in conformance with the Specifications therefor as provided by NICE and be free from defects in workmanship or material for the Warranty Period.\"\n\nObligation: Contractor warrants to NICE that ... This is a warranty, a promise. Modality: MUST? \"warrants\" is a present guarantee, but it's a statement of fact, not a duty to do something. However it's an obligation: Contractor warrants (i.e., must warrant). The modality likely \"MUST\". The obligor: Contractor. Obligee: NICE. Action: WARRANT. Object: \"each of the Products manufactured, configured or tested by Contractor will have been manufactured, configured and tested in conformance with the Specifications therefor as provided by NICE and be free from defects in workmanship or material for the Warranty Period\". That's long. object_class maybe \"product_warranty\". object_raw_text: maybe \"each of the Products manufactured, configured or tested by Contractor ...\". Temporal: \"for the Warranty Period\". That's a phrase. Condition: none.\n\nBut need to ensure object_raw_text is a literal substring of span_text. Could be \"each of the Products manufactured, configured or tested by Contractor\". That is a substring. Or maybe \"be free from defects in workmanship or material\". Could choose a concise object. Let's pick \"each of the Products manufactured, configured or tested by Contractor\". That's literal.\n\nTemporal_raw: \"for the Warranty Period\". That's literal.\n\nNow second clause: \"Contractor shall notify NICE accordingly\". This is within parentheses: \"(and Contractor shall notify NICE accordingly)\". That's an obligation: Contractor shall notify NICE accordingly. Modality: MUST (shall). Obligor: Contractor. Obligee: NICE. Action: NOTIFY. Object_raw_text: \"NICE accordingly\"? Actually object is \"NICE\". The phrase \"notify NICE accordingly\". So object_raw_text: \"NICE\". object_class maybe \"notification\". Temporal: none. Condition: The clause is within a larger conditional: \"if Contractor cannot obtain warranty service for same from the supplier (and Contractor shall notify NICE accordingly)\". So condition: \"if Contractor cannot obtain warranty service for same from the supplier\". That's a literal substring. Also there is preceding \"except when the defect or malfunction results from the design, NICE Software or the Nice Components supplied by NICE under this Agreement if Contractor cannot obtain warranty service for same from the supplier (and Contractor shall notify NICE accordingly)\". So condition phrase includes \"if Contractor cannot obtain warranty service for same from the supplier\". We'll capture that.\n\nThird possible obligation: \"for which NICE shall be responsible.\" That's an obligation for NICE to be responsible. The phrase \"NICE shall be responsible\". That's a duty. Modality: MUST. Obligor: NICE. Obligee: maybe none? It says \"for which NICE shall be responsible.\" The object is the warranty? The antecedent is the warranty of Contractor for the Products applies ... except when defect results ... if Contractor cannot obtain warranty service ... for which NICE shall be responsible. So obligation: NICE shall be responsible (for the warranty service). Obligee maybe Contractor? Not explicit. Could be \"NICE shall be responsible\" (responsible to whom?). Might be to the Contractor or to the customer. But we need obligee alias exactly as appears. The phrase doesn't include a direct obligee. So we could set obligee_alias as \"\" (empty string). The object_raw_text maybe \"for which\". That's not good. Might skip this because ambiguous.\n\nBetter to include only clear obligations.\n\nThus we have two obligations.\n\nNow need to construct JSON with confidence values. Provide confidence maybe 0.9 each.\n\nCheck each field must be literal substring of span_text.\n\nFirst obligation span_text: need to include the whole sentence. Must include leading clause if any. The sentence is: \"Contractor warrants to NICE that each of the Products manufactured, configured or tested by Contractor will have been manufactured, configured and tested in conformance with the Specifications therefor as provided by NICE and be free from defects in workmanship or material for the Warranty Period.\"\n\nMake sure includes period at end. That's the span_text.\n\nNow object_raw_text: choose \"each of the Products manufactured, configured or tested by Contractor\". That's substring.\n\nTemporal_raw: \"for the Warranty Period\". That's substring.\n\nCondition_raws: [].\n\nSecond obligation span_text: need to include the conditional clause maybe: \"if Contractor cannot obtain warranty service for same from the supplier (and Contractor shall notify NICE accordingly)\". But the obligation phrase is within parentheses. The span_text should include the whole clause that contains the obligation, including condition. The leading clause is the condition \"if Contractor cannot obtain warranty service for same from the supplier\". The obligation is \"Contractor shall notify NICE accordingly\". According to rule, if there is a leading condition clause, span_text must include it. So we need to include the whole \"if Contractor cannot obtain warranty service for same from the supplier (and Contractor shall notify NICE accordingly)\". However the \"and Contractor shall notify NICE accordingly\" is inside parentheses after the condition. The condition phrase is \"if Contractor cannot obtain warranty service for same from the supplier\". The obligation phrase is inside parentheses after \"and\". So we should set span_text to include the whole \"if Contractor cannot obtain warranty service for same from the supplier (and Contractor shall notify NICE accordingly)\". That includes both condition and obligation. Ensure that object_raw_text \"NICE\" is substring. Temporal none. Condition_raws list includes \"if Contractor cannot obtain warranty service for same from the supplier\". That's substring.\n\nBut note that the phrase includes parentheses. The span_text includes parentheses. That's fine.\n\nNow produce JSON.\n\nCheck that \"Contractor shall notify NICE accordingly\" includes \"shall\". Modality MUST.\n\nNow produce final JSON.\n\n"
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.317124089,
+          "prompt_tokens": 1546,
+          "prompt_time": 0.078160599,
+          "completion_tokens": 1594,
+          "completion_time": 3.337219808,
+          "total_tokens": 3140,
+          "total_time": 3.415380407,
+          "completion_tokens_details": {
+            "reasoning_tokens": 1363
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_8ea50c0161",
+        "x_groq": {
+          "id": "req_01m9b2jyddew7bajxrdyqgm007",
+          "seed": 206412030
+        },
+        "service_tier": "on_demand"
+      }
+    },
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-6e0b8201-4d7e-4574-bd25-28a166a40edb",
+        "object": "chat.completion",
+        "created": 1796741950,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"repairs\":[{\"index\":0,\"temporal_raw\":\"Warranty Period\"}]}",
+              "reasoning": "We need to produce JSON with repairs array. Only one candidate index 0, field temporal_raw needs correction. The diagnostic says UNMAPPABLE_TEMPORAL: need a shorter contiguous substring of span_text that is the timing phrase on its own. The span_text: \"Contractor warrants to NICE that each of the Products manufactured, configured or tested by Contractor will have been manufactured, configured and tested in conformance with the Specifications therefor as provided by NICE and be free from defects in workmanship or material for the Warranty Period.\"\n\nWe need a substring that is just the timing phrase. The phrase \"for the Warranty Period\" is currently the temporal_raw. Is that a contiguous substring? Yes, it's at the end. But the problem says it does not match supported shapes. However we can still return a shorter substring that is the timing phrase on its own. Could we return \"Warranty Period\"? That is a substring but not exactly the phrase? The phrase \"for the Warranty Period\" includes preposition \"for\". The timing phrase maybe \"Warranty Period\". But is that a timing phrase on its own? Possibly. The rule: return a contiguous substring of span_text containing just the timing phrase itself and nothing else. So we need to extract the phrase that indicates timing. \"Warranty Period\" is the period. The phrase \"for the Warranty Period\" includes \"for\". The timing phrase could be \"Warranty Period\". That is a substring. It appears in span_text as \"Warranty Period\". Yes. So we can set temporal_raw to \"Warranty Period\". That is a contiguous substring. It is shorter than original. Should we include \"the\"? The phrase \"the Warranty Period\" appears as \"the Warranty Period\". The substring \"the Warranty Period\" includes article. That might be okay. The phrase \"the Warranty Period\" is contiguous. That is the timing phrase? Possibly. The original phrase \"for the Warranty Period\" includes preposition. The timing phrase itself is \"the Warranty Period\". So we can return that.\n\nThus output JSON with index 0, temporal_raw \"the Warranty Period\" or \"Warranty Period\". Which is better? The phrase \"the Warranty Period\" is contiguous and includes article. The timing phrase itself maybe \"Warranty Period\". The rule: \"containing just the timing phrase itself and nothing else.\" The phrase \"the Warranty Period\" includes article, but still part of phrase. I'd choose \"Warranty Period\". That's the core phrase.\n\nReturn:\n\n{\n \"repairs\": [\n   {\"index\":0, \"temporal_raw\":\"Warranty Period\"}\n ]\n}\n\nMake sure JSON compact."
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.316730745,
+          "prompt_tokens": 1781,
+          "prompt_time": 0.086503161,
+          "completion_tokens": 549,
+          "completion_time": 1.157300407,
+          "total_tokens": 2330,
+          "total_time": 1.243803568,
+          "completion_tokens_details": {
+            "reasoning_tokens": 523
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_4200b3f836",
+        "x_groq": {
+          "id": "req_01m9b2ms0wettrfdqrnvqf281h",
+          "seed": 107430330
+        },
+        "service_tier": "on_demand"
+      }
+    },
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-08256aae-3a8f-4d61-a207-1bccd8743c90",
+        "object": "chat.completion",
+        "created": 1796741985,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"repairs\": []}",
+              "reasoning": "We need to produce JSON with repairs array. Only one candidate index 0, field to correct temporal_raw. Need to find a shorter contiguous substring of span_text that is the timing phrase on its own. Span_text: \"Contractor warrants to NICE that each of the Products manufactured, configured or tested by Contractor will have been manufactured, configured and tested in conformance with the Specifications therefor as provided by NICE and be free from defects in workmanship or material for the Warranty Period.\"\n\nWe need a substring that is a timing phrase. The phrase \"Warranty Period\" appears at end. Is that a timing phrase? It is a noun phrase, not matching supported shapes. The rule: must be a shorter contiguous substring of span_text that is the timing phrase on its own. But \"Warranty Period\" is already the phrase; but it's not one of the supported shapes. The diagnostic says UNMAPPABLE_TEMPORAL because not matching shapes. We need to provide a shorter substring that is the timing phrase on its own. However, the phrase \"Warranty Period\" is the timing phrase but not in supported shape. The rule says we must return a contiguous substring of span_text that is the timing phrase on its own. It doesn't require it to match shapes? The failure reason says it does not match any of the five supported shapes. The instruction for temporal_raw: you may return this ONLY when a candidate's diagnostic asks you to, and then you may ONLY SHORTEN it -- return a contiguous substring of the span_text you were given, copied character for character, containing just the timing phrase itself and nothing else. Do not rewrite it into a standard form. So we can return \"Warranty Period\" as is, even though it's not in supported shapes? The failure reason says it's unmappable because not matching shapes, but we cannot change the phrase to match shapes; we can only shorten. There's no shorter substring within \"Warranty Period\" that is a timing phrase on its own. Could we return \"the Warranty Period\"? That adds \"the\". Not shorter. Could we return \"Period\"? Not a timing phrase. The rule: must be a contiguous substring containing just the timing phrase itself. The phrase is \"Warranty Period\". That's already the timing phrase. But it's not in supported shapes, but we cannot rewrite. So maybe we cannot fix; we must omit candidate. However, maybe we can return null for temporal_raw? The field is required to be corrected; we could set temporal_raw to null? The spec: you may return this ONLY when a candidate's diagnostic asks you to, and then you may ONLY SHORTEN it ... If no shorter verbatim substring of span_text is a clean timing phrase on its own, omit that candidate from your response entirely. So we should omit candidate because we cannot provide a suitable temporal_raw. Indeed, there is no shorter substring that is a clean timing phrase. \"Warranty Period\" is the phrase but not matching shapes; but the rule about shapes is for mapping, but the requirement for temporal_raw is just to provide a substring; the shape validation may be later. However, the failure reason is UNMAPPABLE_TEMPORAL because not matching shapes. The fix is to provide a substring that matches shapes? The instruction says \"If a SHORTER contiguous substring of span_text is the timing phrase on its own, return exactly that substring\". It doesn't say it must match shapes. But the system later may still reject because shape not supported. The diagnostic expects us to correct by providing a shorter substring that matches shapes? The phrase \"Warranty Period\" cannot be shortened to match shapes. So we cannot fix; we must omit candidate.\n\nThus output {\"repairs\": []}."
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.155057195,
+          "prompt_tokens": 1789,
+          "prompt_time": 0.079799523,
+          "completion_tokens": 758,
+          "completion_time": 1.5875119739999999,
+          "total_tokens": 2547,
+          "total_time": 1.667311497,
+          "completion_tokens_details": {
+            "reasoning_tokens": 743
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_69334c0be3",
+        "x_groq": {
+          "id": "req_01m9b2nvsve3hb0m9fxvnbcq7c",
+          "seed": 181036419
+        },
+        "service_tier": "on_demand"
+      }
+    }
+  ]
+}

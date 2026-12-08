@@ -1,0 +1,137 @@
+{
+  "segment_id": "C04-063",
+  "run": 3,
+  "recorded_at": "2026-12-08T14:56:01+00:00",
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_version": "v3",
+  "segment_sha256": "34c003d3b6c6a2b98334a4ba39a7543c344579da7e5b889927684bb252d2721c",
+  "guideline_version": "v0.68",
+  "responses": [
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-415ebeca-1c01-423a-a1b3-75570784c20f",
+        "object": "chat.completion",
+        "created": 1796741643,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"obligations\":[{\"span_text\":\"Each Party will promptly notify the other Party in writing of any material communication from any Regulatory Authority that is related specifically to (i) the safety and/or functionality of any Miltenyi Product(s) and/or the use thereof for the manufacture of Bellicum Product or (ii) the safety and/or functionality of any Bellicum Product(s) as the same relate or could relate to a Miltenyi Product and/or the use of Miltenyi Product(s) in the manufacture of Bellicum Product(s), and that would, in each case of (i) and (ii), reasonably be expected to have a material adverse effect on either Party's products that are the subject matter of this Agreement, or ability of a Party to comply with its obligations under this Agreement (collectively, \\\"Communication(s)\\\").\",\"modality\":\"MUST\",\"obligor_alias\":\"Each Party\",\"obligee_alias\":\"the other Party\",\"action\":\"NOTIFY\",\"object_class\":\"communication\",\"object_raw_text\":\"any material communication from any Regulatory Authority that is related specifically to (i) the safety and/or functionality of any Miltenyi Product(s) and/or the use thereof for the manufacture of Bellicum Product or (ii) the safety and/or functionality of any Bellicum Product(s) as the same relate or could relate to a Miltenyi Product and/or the use of Miltenyi Product(s) in the manufacture of Bellicum Product(s), and that would, in each case of (i) and (ii), reasonably be expected to have a material adverse effect on either Party's products that are the subject matter of this Agreement, or ability of a Party to comply with its obligations under this Agreement\",\"temporal_raw\":\"promptly\",\"condition_raws\":[],\"confidence\":0.9},{\"span_text\":\"Each Party shall, as soon as practicable after any contact with or receipt of any Communication, forward a copy or description of the same (to the extent it so relates) to the other Party.\",\"modality\":\"MUST\",\"obligor_alias\":\"Each Party\",\"obligee_alias\":\"the other Party\",\"action\":\"FORWARD\",\"object_class\":\"copy_or_description\",\"object_raw_text\":\"a copy or description of the same (to the extent it so relates)\",\"temporal_raw\":\"as soon as practicable after any contact with or receipt of any Communication\",\"condition_raws\":[],\"confidence\":0.9},{\"span_text\":\"Each Party reserves the right to redact its Confidential Information and confidential Third Party information from such Communications.\",\"modality\":\"MAY\",\"obligor_alias\":\"Each Party\",\"obligee_alias\":\"\",\"action\":\"REDACT\",\"object_class\":\"confidential_information\",\"object_raw_text\":\"its Confidential Information and confidential Third Party information from such Communications\",\"temporal_raw\":null,\"condition_raws\":[],\"confidence\":0.9},{\"span_text\":\"Each Party shall obligate its Affiliates and Subcontractors accordingly.\",\"modality\":\"MUST\",\"obligor_alias\":\"Each Party\",\"obligee_alias\":\"\",\"action\":\"OBLIGATE\",\"object_class\":\"affiliates_and_subcontractors\",\"object_raw_text\":\"its Affiliates and Subcontractors\",\"temporal_raw\":null,\"condition_raws\":[],\"confidence\":0.9}]}",
+              "reasoning": "We need to extract obligations. Let's read segment.\n\n\"(a) Communication from Regulatory Authorities. Each Party will promptly notify the other Party in writing of any material communication from any Regulatory Authority that is related specifically to (i) the safety and/or functionality ... and that would, in each case of (i) and (ii), reasonably be expected to have a material adverse effect on either Party's products that are the subject matter of this Agreement, or ability of a Party to comply with its obligations under this Agreement (collectively, \"Communication(s)\"). Each Party shall, as soon as practicable after any contact ... forward a copy or description of the same (to the extent it so relates) to the other Party. Each Party reserves the right to redact its Confidential Information and confidential Third Party information from such Communications. Each Party shall obligate its Affiliates and Subcontractors accordingly.\"\n\nWe need candidate obligations: sentences/clauses imposing duty, prohibition, permission, expectation.\n\nIdentify obligations:\n\n1. \"Each Party will promptly notify the other Party in writing of any material communication from any Regulatory Authority that is related specifically to ... and that would ... be expected to have a material adverse effect ... (collectively, \"Communication(s)\").\"\n\nObligation: must notify. Modality: WILL = should? \"will promptly notify\" is a duty, likely MUST. Use modality MUST. Obligor: Each Party. Obligee: the other Party. Action: NOTIFY. Object: \"any material communication from any Regulatory Authority that is related specifically to ...\". That's long. object_class maybe \"communication\". object_raw_text: that phrase. Temporal: \"promptly\". Also \"in writing\". Could include \"promptly\". Temporal_raw: \"promptly\". It's a literal substring. Condition: none? Could be condition \"of any material communication ... that is related specifically to ... and that would ...\". That's not an \"if\" clause. So condition_raws empty.\n\nBut need to ensure span_text includes leading clause if any. The clause is the whole sentence: \"Each Party will promptly notify the other Party in writing of any material communication from any Regulatory Authority that is related specifically to (i) ... and (ii) ..., and that would, in each case of (i) and (ii), reasonably be expected to have a material adverse effect on either Party's products that are the subject matter of this Agreement, or ability of a Party to comply with its obligations under this Agreement (collectively, \"Communication(s)\").\"\n\nWe need to capture exactly as in segment. Let's copy verbatim.\n\nSegment includes line breaks? It's one paragraph. We'll copy exactly as appears, preserving spaces. Need to include the leading \"(a) Communication from Regulatory Authorities.\"? That's a heading, not part of obligation. The obligation starts after that heading. The sentence begins \"Each Party will promptly notify the other Party in writing of any material communication ...\". So span_text should be that sentence up to the closing parenthesis and period. Let's capture.\n\nExact text: \n\"Each Party will promptly notify the other Party in writing of any material communication from any Regulatory Authority that is related specifically to (i) the safety and/or functionality of any Miltenyi Product(s) and/or the use thereof for the manufacture of Bellicum Product or (ii) the safety and/or functionality of any Bellicum Product(s) as the same relate or could relate to a Miltenyi Product and/or the use of Miltenyi Product(s) in the manufacture of Bellicum Product(s), and that would, in each case of (i) and (ii), reasonably be expected to have a material adverse effect on either Party's products that are the subject matter of this Agreement, or ability of a Party to comply with its obligations under this Agreement (collectively, \"Communication(s)\").\"\n\nCheck punctuation: In segment, after \"(collectively, \"Communication(s)\").\" yes.\n\nNow second obligation: \"Each Party shall, as soon as practicable after any contact with or receipt of any Communication, forward a copy or description of the same (to the extent it so relates) to the other Party.\"\n\nObligation: shall forward. Modality MUST (shall). Obligor: Each Party. Obligee: the other Party. Action: FORWARD. Object: \"a copy or description of the same (to the extent it so relates)\". object_class maybe \"copy_or_description\". Temporal_raw: \"as soon as practicable after any contact with or receipt of any Communication\". That's a phrase. Must be literal substring. Condition: none.\n\nSpan_text must include leading clause \"as soon as practicable after any contact with or receipt of any Communication\". That's part of sentence after \"shall,\". So include whole sentence.\n\nExact text: \"Each Party shall, as soon as practicable after any contact with or receipt of any Communication, forward a copy or description of the same (to the extent it so relates) to the other Party.\"\n\nThird: \"Each Party reserves the right to redact its Confidential Information and confidential Third Party information from such Communications.\"\n\nObligation? It's a permission: reserves the right to redact. That's a permission (MAY). Modality: MAY (or SHOULD? It's a right, so may). Obligor: Each Party. Obligee: none? It's about its own action, not to another party. Obligee maybe empty string. The instruction says obligee_alias must be exactly as appears within span_text. If none, maybe empty string. In example they left empty string. So we can set \"\".\n\nAction: REDACT. Object: \"its Confidential Information and confidential Third Party information from such Communications\". object_class: \"confidential_information\". Temporal_raw: none. Condition: none.\n\nSpan_text: \"Each Party reserves the right to redact its Confidential Information and confidential Third Party information from such Communications.\"\n\nFourth: \"Each Party shall obligate its Affiliates and Subcontractors accordingly.\"\n\nObligation: shall obligate. Modality MUST. Obligor: Each Party. Obligee: none? It's about its affiliates. Could be \"its Affiliates and Subcontractors\". Obligee maybe empty. Action: OBLIGATE. Object: \"its Affiliates and Subcontractors\". object_class: \"affiliates_and_subcontractors\". Temporal: none.\n\nSpan_text: \"Each Party shall obligate its Affiliates and Subcontractors accordingly.\"\n\nNow ensure each field literal substrings.\n\nCheck temporal_raw for first: \"promptly\". It's in span_text: \"will promptly notify\". Yes.\n\nSecond: temporal_raw phrase \"as soon as practicable after any contact with or receipt of any Communication\". That's literal substring after \"shall,\" includes commas. In span_text we have that phrase exactly. Good.\n\nThird: no temporal.\n\nFourth: none.\n\nCondition_raws: none.\n\nNow produce JSON with list of obligations. Include confidence maybe 0.9 each. Not required but example includes confidence. The spec didn't mention confidence field? In example they included confidence. The instruction didn't specify but example includes. Probably we should include confidence field. Not required but okay. We'll include confidence 0.9.\n\nMake sure JSON compact.\n\nLet's craft.\n\n"
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.319051699,
+          "prompt_tokens": 1649,
+          "prompt_time": 0.175483809,
+          "completion_tokens": 2145,
+          "completion_time": 5.840413329,
+          "total_tokens": 3794,
+          "total_time": 6.015897138,
+          "prompt_tokens_details": {
+            "cached_tokens": 1280
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 1465
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_02b0d31eca",
+        "x_groq": {
+          "id": "req_01m9b2b90ne4x99jm98swgmeaz",
+          "seed": 880571532
+        },
+        "service_tier": "on_demand"
+      }
+    },
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-76084850-8818-4234-9389-564d365b48e8",
+        "object": "chat.completion",
+        "created": 1796741699,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"repairs\":[{\"index\":1,\"temporal_raw\":\"after any contact with or receipt of any Communication\"},{\"index\":2,\"action\":\"DELETE\"},{\"index\":3,\"action\":\"ENSURE\"}]}",
+              "reasoning": "We need to produce JSON repairs for each candidate where we can correct the specified fields.\n\nWe have 4 candidates.\n\nWe must correct only the fields listed in fields_to_correct.\n\nCandidate 0: field temporal_raw. Need to provide a shorter contiguous substring of span_text that is the timing phrase on its own. The span_text includes \"Each Party will promptly notify the other Party in writing of any material communication ...\". The temporal phrase is \"promptly\". But \"promptly\" alone is not one of the supported shapes. The rule: we need a shorter contiguous substring that is the timing phrase on its own, matching one of the five supported shapes. The supported shapes: 'within <N> <unit> of <trigger>', 'by <YYYY-MM-DD>', 'every <N> <unit>', 'during <YYYY-MM-DD>..<YYYY-MM-DD>', or 'before <trigger>' / 'after <trigger>'. \"promptly\" does not match any. Is there any other substring in span_text that is a timing phrase? The clause says \"will promptly notify\". No other timing phrase. So we cannot find a matching phrase. If no shorter contiguous substring is a clean timing phrase on its own, we must omit that candidate from response entirely. So we should not include a repair for index 0.\n\nCandidate 1: temporal_raw \"as soon as practicable after any contact with or receipt of any Communication\". Need a shorter substring that matches supported shapes. The phrase \"as soon as practicable after any contact with or receipt of any Communication\" is not matching. Could we extract \"after any contact with or receipt of any Communication\"? That still not matching shapes. The shapes require \"after <trigger>\" maybe? Actually \"after <trigger>\" is allowed: 'before <trigger>' / 'after <trigger>'. So \"after any contact with or receipt of any Communication\" could be considered a phrase \"after any contact with or receipt of any Communication\". That's a contiguous substring? The original phrase: \"as soon as practicable after any contact with or receipt of any Communication\". The substring \"after any contact with or receipt of any Communication\" is contiguous and starts after \"as soon as practicable \". That matches shape 'after <trigger>' where trigger is \"any contact with or receipt of any Communication\". That seems acceptable. The shape expects \"after <trigger>\" exactly. So we can set temporal_raw to \"after any contact with or receipt of any Communication\". That is a contiguous substring of span_text. Good.\n\nCandidate 2: action REDACT not allowed. Need to map to allowed verb. The clause: \"Each Party reserves the right to redact its Confidential Information and confidential Third Party information from such Communications.\" The verb \"redact\" is akin to \"DELETE\" maybe? Or \"WITHHOLD\"? Redact means to remove or obscure. Among allowed verbs, DELETE is about removing data, WITHHOLD is about not providing. Could also be \"RETAIN\"? No. Probably \"DELETE\" is closest. So we set action to \"DELETE\". Also modality is \"MAY\" which is okay. No other fields to correct.\n\nCandidate 3: action OBLIGATE not allowed. Clause: \"Each Party shall obligate its Affiliates and Subcontractors accordingly.\" The verb \"obligate\" meaning to require. Could map to \"COMPLY\"? Not exactly. Maybe \"ENSURE\" (ensure that affiliates comply). Among allowed verbs, \"ENSURE\" is about making sure. Could also be \"COMPLY\" but that's about the party complying, not obligating others. \"ENSURE\" seems appropriate: each party shall ensure its affiliates and subcontractors accordingly (i.e., ensure they comply). So set action to \"ENSURE\". Also modality is MUST, fine.\n\nWe must output repairs array with entries for indices 1,2,3 (since 0 omitted). For each, include only corrected fields.\n\nFor index 1: field temporal_raw corrected to \"after any contact with or receipt of any Communication\". Also need to include index, temporal_raw. No other fields.\n\nFor index 2: field action corrected to \"DELETE\". Provide index and action.\n\nFor index 3: field action corrected to \"ENSURE\". Provide index and action.\n\nMake sure JSON compact, null values omitted (we only include corrected fields). The schema: each repair object includes index and the corrected fields. So for index 1: {\"index\":1,\"temporal_raw\":\"after any contact with or receipt of any Communication\"}.\n\nFor index 2: {\"index\":2,\"action\":\"DELETE\"}.\n\nFor index 3: {\"index\":3,\"action\":\"ENSURE\"}.\n\nReturn {\"repairs\":[...]}.\n\nCheck that temporal_raw is a string, not null.\n\nAll good."
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.367783599,
+          "prompt_tokens": 3206,
+          "prompt_time": 0.168533854,
+          "completion_tokens": 1026,
+          "completion_time": 2.191769469,
+          "total_tokens": 4232,
+          "total_time": 2.360303323,
+          "completion_tokens_details": {
+            "reasoning_tokens": 976
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_803c0ba83d",
+        "x_groq": {
+          "id": "req_01m9b2d3kzej19svt1e04194gr",
+          "seed": 1697428063
+        },
+        "service_tier": "on_demand"
+      }
+    },
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-ce70587e-ec66-44a2-82d3-1f7e3992abb7",
+        "object": "chat.completion",
+        "created": 1796741759,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"repairs\":[{\"index\":1,\"action\":\"DELIVER\"}]}",
+              "reasoning": "We need to produce JSON with repairs for each candidate where we can correct the specified fields.\n\nTwo candidates:\n\nIndex 0: need to correct temporal_raw. The original temporal_raw is \"promptly\". The diagnostic says UNMAPPABLE_TEMPORAL: need a shorter contiguous substring of span_text that is the timing phrase on its own, matching one of the supported shapes? Actually they say must be a timing phrase on its own, but not rewrite. The allowed shapes are specific patterns, but we just need to return a substring that is the timing phrase. The phrase \"promptly\" is not acceptable. Is there any other timing phrase in span_text? The clause: \"Each Party will promptly notify the other Party in writing of any material communication...\" So \"promptly\" is the only timing phrase. No other phrase like \"as soon as practicable\" appears later but that's in candidate 1. For candidate 0, we need a shorter contiguous substring that is the timing phrase on its own. Could we use \"promptly\"? But it's not acceptable shape. The allowed shapes: 'within <N> <unit> of <trigger>', 'by <YYYY-MM-DD>', 'every <N> <unit>', 'during <YYYY-MM-DD>..<YYYY-MM-DD>', or 'before <trigger>' / 'after <trigger>'. \"promptly\" doesn't match any. Is there any phrase like \"as soon as practicable\" in this span? No. So we cannot find a suitable substring. The instruction: If no shorter contiguous substring of span_text is a clean timing phrase on its own, omit that candidate from your response entirely. So we should omit index 0 entirely.\n\nIndex 1: need to correct action. The action \"FORWARD\" not in taxonomy. Need to map to closest verb from list. The clause: \"forward a copy or description of the same ... to the other Party.\" The closest verb among allowed list: maybe \"PROVIDE\" or \"DELIVER\". \"Forward\" is akin to \"DELIVER\" or \"PROVIDE\". Choose one. The list includes DELIVER, PROVIDE, REPORT, etc. I'd pick \"PROVIDE\" as providing a copy/description. Or \"DELIVER\". Which is closer? \"Forward\" is to send onward, similar to \"DELIVER\". I'd choose DELIVER. Must be uppercase one word. So action: \"DELIVER\". Also need to ensure other fields are unchanged; we only correct action.\n\nThus we output repairs array with one entry for index 1, with action corrected.\n\nJSON format: {\"repairs\": [{\"index\": 1, \"action\": \"DELIVER\"}]}\n\nCheck: include only fields we are correcting. Yes.\n\nReturn that."
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.370078091,
+          "prompt_tokens": 2528,
+          "prompt_time": 0.073858865,
+          "completion_tokens": 584,
+          "completion_time": 1.9603950719999998,
+          "total_tokens": 3112,
+          "total_time": 2.034253937,
+          "prompt_tokens_details": {
+            "cached_tokens": 1024
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 560
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_b1dd3e7a63",
+        "x_groq": {
+          "id": "req_01m9b2ey74ejrvrg36wds7dkra",
+          "seed": 1944459222
+        },
+        "service_tier": "on_demand"
+      }
+    }
+  ]
+}

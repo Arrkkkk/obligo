@@ -1,0 +1,91 @@
+{
+  "segment_id": "C14-040",
+  "run": 2,
+  "recorded_at": "2026-12-08T14:49:12+00:00",
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_version": "v3",
+  "segment_sha256": "2effa5883aade31c6730c90618fe1a17528a80ec5bf694fa1cd758d3e0c2f1ca",
+  "guideline_version": "v0.68",
+  "responses": [
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-ac359a2f-11f4-47e4-99f8-605f8930ca17",
+        "object": "chat.completion",
+        "created": 1796741293,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"obligations\":[{\"span_text\":\"NICE will purchase from Contractor inventory of Permitted Components not required (in whole or in part) according to the Forecast for the Quarter immediately following the time at which such inventory is reviewed as detailed below (hereinafter: the \\\"FIRST QUARTER\\\") as detailed below.\",\"modality\":\"MUST\",\"obligor_alias\":\"NICE\",\"obligee_alias\":\"Contractor\",\"action\":\"PURCHASE\",\"object_class\":\"inventory\",\"object_raw_text\":\"inventory of Permitted Components not required (in whole or in part)\",\"temporal_raw\":\"for the Quarter immediately following the time at which such inventory is reviewed as detailed below (hereinafter: the \\\"FIRST QUARTER\\\")\",\"condition_raws\":[],\"confidence\":0.9}]}",
+              "reasoning": "We need to extract obligations. The segment:\n\n\"NICE will purchase from Contractor inventory of Permitted Components not required (in whole or in part) according to the Forecast for the Quarter immediately following the time at which such inventory is reviewed as detailed below (hereinafter: the \"FIRST QUARTER\") as detailed ... The following terms shall have the definitions ascribed thereto:\"\n\nWe need to find sentences that impose duty, prohibition, permission, expectation.\n\nFirst sentence: \"NICE will purchase from Contractor inventory of Permitted Components not required (in whole or in part) according to the Forecast for the Quarter immediately following the time at which such inventory is reviewed as detailed below (hereinafter: the \"FIRST QUARTER\") as detailed below.\"\n\nThis is an obligation: NICE will purchase ... So modality: MUST? The phrase \"will purchase\" indicates a future intention, but in legal contracts \"shall\" is typical for mandatory. \"will\" could be considered a commitment, but we need to map to modality categories: MUST, MUST_NOT, SHOULD, MAY. \"will purchase\" is a mandatory obligation, so we can map to MUST.\n\nObligor_alias: \"NICE\". Obligee_alias: \"Contractor\"? The phrase \"NICE will purchase from Contractor inventory...\" So the obligation is to purchase from Contractor, so the obligee is Contractor (the party receiving purchase). So obligee_alias: \"Contractor\".\n\nAction: \"PURCHASE\". Object_class: maybe \"inventory_of_permitted_components\". object_raw_text: \"inventory of Permitted Components not required (in whole or in part)\". Need to capture literal phrase. The phrase \"inventory of Permitted Components not required (in whole or in part)\" appears. Could also include \"inventory of Permitted Components not required (in whole or in part) according to the Forecast for the Quarter immediately following the time at which such inventory is reviewed as detailed below (hereinafter: the \"FIRST QUARTER\")\". The object is the inventory. We'll set object_raw_text as \"inventory of Permitted Components not required (in whole or in part)\". That's a substring.\n\nTemporal_raw: there is timing phrase: \"for the Quarter immediately following the time at which such inventory is reviewed as detailed below (hereinafter: the \"FIRST QUARTER\")\". That's a timing phrase. It is a literal substring. So temporal_raw = \"for the Quarter immediately following the time at which such inventory is reviewed as detailed below (hereinafter: the \\\"FIRST QUARTER\\\")\". Must be exact substring. Let's verify: In the text: \"... according to the Forecast for the Quarter immediately following the time at which such inventory is reviewed as detailed below (hereinafter: the \"FIRST QUARTER\") as detailed below.\" The phrase includes \"for the Quarter immediately following the time at which such inventory is reviewed as detailed below (hereinafter: the \"FIRST QUARTER\")\". Yes.\n\nCondition_raws: any \"if\" clauses? Not present. So empty list.\n\nNow need to ensure span_text includes the leading clause if any. The whole sentence is the clause. It ends with \"as detailed below.\" So span_text should be the entire sentence: \"NICE will purchase from Contractor inventory of Permitted Components not required (in whole or in part) according to the Forecast for the Quarter immediately following the time at which such inventory is reviewed as detailed below (hereinafter: the \\\"FIRST QUARTER\\\") as detailed below.\"\n\nMake sure we include the period? The segment ends with a period? The text: \"... as detailed below.\" Yes period after. So include period.\n\nNow check that temporal_raw is substring of span_text. Yes.\n\nNow check that object_raw_text is substring. Yes.\n\nNow check that obligor_alias and obligee_alias appear exactly as substrings. \"NICE\" appears, \"Contractor\" appears.\n\nNow modality: \"will purchase\" -> we map to MUST. That's acceptable.\n\nNow confidence: we need to include confidence field. Not required but example includes. The spec didn't mention confidence but examples have it. The shape includes confidence. The instruction says \"extract candidate obligations ...\". The example includes confidence. Probably we should include confidence. The spec didn't explicitly require but examples have it. Safer to include confidence numeric like 0.9.\n\nNow any other obligations? Second sentence: \"The following terms shall have the definitions ascribed thereto:\" That's a definition clause, not an obligation. It's a statement of definition, not a duty. Could be considered an obligation to define terms, but it's more of a statement. Probably not an obligation. So only one.\n\nReturn JSON with obligations list.\n\nMake sure JSON compact, no extra spaces beyond needed.\n\nLet's craft:\n\n{\n\"obligations\":[\n{\n\"span_text\":\"NICE will purchase from Contractor inventory of Permitted Components not required (in whole or in part) according to the Forecast for the Quarter immediately following the time at which such inventory is reviewed as detailed below (hereinafter: the \\\"FIRST QUARTER\\\") as detailed below.\",\n\"modality\":\"MUST\",\n\"obligor_alias\":\"NICE\",\n\"obligee_alias\":\"Contractor\",\n\"action\":\"PURCHASE\",\n\"object_class\":\"inventory\",\n\"object_raw_text\":\"inventory of Permitted Components not required (in whole or in part)\",\n\"temporal_raw\":\"for the Quarter immediately following the time at which such inventory is reviewed as detailed below (hereinafter: the \\\"FIRST QUARTER\\\")\",\n\"condition_raws\":[],\n\"confidence\":0.9\n}\n]\n}\n\nCheck object_class: \"inventory\". Acceptable.\n\nMake sure all strings are properly escaped. The double quotes inside the phrase need escaping. Already escaped.\n\nReturn exactly JSON."
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.318860132,
+          "prompt_tokens": 1478,
+          "prompt_time": 0.06611166,
+          "completion_tokens": 1347,
+          "completion_time": 2.821609876,
+          "total_tokens": 2825,
+          "total_time": 2.887721536,
+          "completion_tokens_details": {
+            "reasoning_tokens": 1177
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_4200b3f836",
+        "x_groq": {
+          "id": "req_01m9b20p6yebyat4akz8y0hvt2",
+          "seed": 981636366
+        },
+        "service_tier": "on_demand"
+      }
+    },
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-4e0aacbb-acd8-421f-b03c-ba63f895159e",
+        "object": "chat.completion",
+        "created": 1796741351,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"repairs\": []}",
+              "reasoning": "We need to correct the temporal_raw field for candidate index 0. The failure says UNMAPPABLE_TEMPORAL: the provided temporal_raw does not match supported shapes. We need to find a shorter contiguous substring of span_text that is the timing phrase on its own. The span_text is:\n\n\"NICE will purchase from Contractor inventory of Permitted Components not required (in whole or in part) according to the Forecast for the Quarter immediately following the time at which such inventory is reviewed as detailed below (hereinafter: the \\\"FIRST QUARTER\\\") as detailed below.\"\n\nWe need a timing phrase. The phrase \"for the Quarter immediately following the time at which such inventory is reviewed as detailed below (hereinafter: the \\\"FIRST QUARTER\\\")\" is the original temporal_raw. We need a shorter contiguous substring that is a timing phrase on its own. Could we extract \"for the Quarter immediately following the time at which such inventory is reviewed\"? That's still long. The supported shapes: 'within <N> <unit> of <trigger>', 'by <YYYY-MM-DD>', 'every <N> <unit>', 'during <YYYY-MM-DD>..<YYYY-MM-DD>', or 'before <trigger>' / 'after <trigger>'. The phrase \"for the Quarter immediately following the time at which such inventory is reviewed\" does not match any shape. Maybe we can extract \"immediately following the time at which such inventory is reviewed\". That's a phrase \"immediately following the time at which such inventory is reviewed\". Does that match 'after <trigger>'? The shape 'after <trigger>' expects \"after\" followed by a trigger. Here we have \"immediately following the time at which such inventory is reviewed\". That's not \"after\". Could we extract \"after the time at which such inventory is reviewed\"? The original text does not contain \"after\". It says \"immediately following\". So not matching.\n\nMaybe we can extract \"for the Quarter\". That's \"for the Quarter\". Does that match any shape? No.\n\nMaybe we can extract \"the Quarter\". No.\n\nThe supported shapes are limited. If we cannot find a substring that matches, we must omit the candidate entirely. But we can also consider that maybe \"immediately following\" could be considered \"after\". But the shape requires the literal word \"after\". The instruction says \"must match any of the five supported shapes\". It doesn't say we can reinterpret synonyms. So we need a substring that exactly matches one of those shapes. The text does not contain \"by\", \"within\", \"every\", \"during\", \"before\", \"after\". It contains \"immediately following\". So no match.\n\nThus we cannot produce a valid temporal_raw. The instruction: \"If no shorter contiguous substring of span_text is a clean timing phrase on its own, omit that candidate from your response entirely.\" So we should omit this candidate entirely, i.e., return {\"repairs\": []}.\n\nBut we need to check: The failure only asks to correct temporal_raw. If we cannot correct, we must omit the candidate. So output empty repairs.\n\nThus final answer: {\"repairs\": []}."
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.155677402,
+          "prompt_tokens": 1764,
+          "prompt_time": 0.081132555,
+          "completion_tokens": 653,
+          "completion_time": 1.363833871,
+          "total_tokens": 2417,
+          "total_time": 1.4449664260000001,
+          "completion_tokens_details": {
+            "reasoning_tokens": 638
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_5a93aea882",
+        "x_groq": {
+          "id": "req_01m9b22gtpec99kdjnjd7kyrq7",
+          "seed": 850703823
+        },
+        "service_tier": "on_demand"
+      }
+    }
+  ]
+}
