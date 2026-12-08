@@ -1,0 +1,51 @@
+{
+  "segment_id": "C04-139",
+  "run": 2,
+  "recorded_at": "2026-12-08T18:32:50+00:00",
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_version": "v3",
+  "segment_sha256": "d1a345da0c431502399e4ce82d9aa58ed2d36da9e667c6f50e27410013ca2b46",
+  "guideline_version": "v0.48",
+  "responses": [
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-e065a7f7-d045-4aa3-a04d-b467b3f4d661",
+        "object": "chat.completion",
+        "created": 1796754769,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"obligations\":[{\"span_text\":\"(5) Bellicum shall use, and will cause its Subcontractors and Licensees to use, Miltenyi Products in accordance with all Applicable Laws and all requirements of Regulatory Authorities applicable to such use.\",\"modality\":\"MUST\",\"obligor_alias\":\"Bellicum\",\"obligee_alias\":\"\",\"action\":\"USE\",\"object_class\":\"miltenyi_products\",\"object_raw_text\":\"Miltenyi Products\",\"temporal_raw\":null,\"condition_raws\":[],\"confidence\":0.95}]}",
+              "reasoning": "We need to extract obligations. The segment: \"(5) Bellicum shall use, and will cause its Subcontractors and Licensees to use, Miltenyi Products in accordance with all Applicable Laws and all requirements of Regulatory Authorities applicable to such use.\"\n\nWe need to identify obligations: Bellicum shall use Miltenyi Products in accordance with all Applicable Laws and all requirements of Regulatory Authorities applicable to such use. Also \"will cause its Subcontractors and Licensees to use\" - that's also an obligation: Bellicum will cause its Subcontractors and Licensees to use Miltenyi Products in accordance with ... So the whole clause includes both.\n\nWe need to produce a candidate with span_text exactly the clause. Must include leading clause if any. The clause starts with \"(5)\". Should we include \"(5)\"? It's part of the text. The clause is \"(5) Bellicum shall use, and will cause its Subcontractors and Licensees to use, Miltenyi Products in accordance with all Applicable Laws and all requirements of Regulatory Authorities applicable to such use.\"\n\nWe need modality: \"shall\" indicates MUST. So modality \"MUST\". Obligor_alias: \"Bellicum\". Obligee_alias: Not explicitly mentioned; it's an internal duty, no obligee. Could be blank string. The instructions: obligee_alias must be exactly as appears within span_text. If none, maybe empty string. In example they used \"\" for no obligee. So we can set \"\".\n\nAction: governing verb: \"USE\". Upper case. Object_class: maybe \"miltenyi_products\". object_raw_text: \"Miltenyi Products\". Temporal_raw: none. Condition_raws: none.\n\nCheck that object_raw_text is substring: \"Miltenyi Products\" appears. Good.\n\nSpan_text must include the entire clause. Include leading \"(5)\". That's fine.\n\nNow produce JSON with confidence maybe 0.95.\n\nReturn {\"obligations\": [ { ... } ] }.\n\nMake sure fields: span_text, modality, obligor_alias, obligee_alias, action, object_class, object_raw_text, temporal_raw, condition_raws, confidence.\n\nTemporal_raw null. Condition_raws [].\n\nLet's craft.\n\n"
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.368552241,
+          "prompt_tokens": 1450,
+          "prompt_time": 0.066350663,
+          "completion_tokens": 575,
+          "completion_time": 1.212398018,
+          "total_tokens": 2025,
+          "total_time": 1.278748681,
+          "completion_tokens_details": {
+            "reasoning_tokens": 455
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_c868cf1eaa",
+        "x_groq": {
+          "id": "req_01m9bevzphep38mamq23qdzevk",
+          "seed": 1816866135
+        },
+        "service_tier": "on_demand"
+      }
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "segment_id": "C04-139",
+  "run": 1,
+  "recorded_at": "2026-12-08T18:32:15+00:00",
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_version": "v3",
+  "segment_sha256": "d1a345da0c431502399e4ce82d9aa58ed2d36da9e667c6f50e27410013ca2b46",
+  "guideline_version": "v0.48",
+  "responses": [
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-21d8be24-0eb4-4abc-b226-a76d4e83cdb8",
+        "object": "chat.completion",
+        "created": 1796754734,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"obligations\":[{\"span_text\":\"(5) Bellicum shall use, and will cause its Subcontractors and Licensees to use, Miltenyi Products in accordance with all Applicable Laws and all requirements of Regulatory Authorities applicable to such use.\",\"modality\":\"MUST\",\"obligor_alias\":\"Bellicum\",\"obligee_alias\":\"\",\"action\":\"USE\",\"object_class\":\"miltenyi_products\",\"object_raw_text\":\"Miltenyi Products\",\"temporal_raw\":null,\"condition_raws\":[],\"confidence\":0.95}]}",
+              "reasoning": "We need to extract obligations. The segment: \"(5) Bellicum shall use, and will cause its Subcontractors and Licensees to use, Milly...\". Let's read exactly:\n\n\"(5) Bellicum shall use, and will cause its Subcontractors and Licensees to use, Miltenyi Products in accordance with all Applicable Laws and all requirements of Regulatory Authorities applicable to such use.\"\n\nWe need to capture the whole clause as span_text. It includes leading \"(5)\" maybe part of clause. The obligation: Bellicum shall use, and will cause its Subcontractors and Licensees to use, Miltenyi Products ... So obligor: Bellicum. Obligee? Not explicit; maybe no obligee. Could be blank. The action: USE. object_class: miltenyi_products. object_raw_text: \"Miltenyi Products\". temporal_raw: none. condition_raws: none.\n\nModality: MUST? The clause uses \"shall\" and \"will cause\". \"shall\" indicates MUST. So modality \"MUST\". The phrase \"shall use, and will cause its Subcontractors and Licensees to use, Miltenyi Products\". The object is \"Miltenyi Products\". The phrase \"in accordance with all Applicable Laws and all requirements of Regulatory Authorities applicable to such use.\" That's a condition? It's more like a compliance requirement, not a conditional \"if\". So condition_raws empty.\n\nWe must ensure span_text includes entire clause. Should we include leading \"(5)\"? It's part of the clause. The rule: span_text is the exact substring that states the obligation. Including \"(5)\" is okay. It is part of the clause. So span_text: \"(5) Bellicum shall use, and will cause its Subcontractors and Licensees to use, Miltenyi Products in accordance with all Applicable Laws and all requirements of Regulatory Authorities applicable to such use.\"\n\nCheck that object_raw_text \"Miltenyi Products\" appears exactly. Yes.\n\nTemporal_raw null.\n\nNow produce JSON with confidence maybe 0.95.\n\nMake sure no extra fields besides those required plus confidence. The spec includes confidence field. Provide.\n\nReturn {\"obligations\": [ { ... } ] }.\n\nLet's craft.\n\n"
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.374193766,
+          "prompt_tokens": 1448,
+          "prompt_time": 0.137400984,
+          "completion_tokens": 578,
+          "completion_time": 1.958968861,
+          "total_tokens": 2026,
+          "total_time": 2.096369845,
+          "prompt_tokens_details": {
+            "cached_tokens": 1280
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 458
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_9241e9962b",
+        "x_groq": {
+          "id": "req_01m9betx0sek98nekqd99m3fm9",
+          "seed": 1644306178
+        },
+        "service_tier": "on_demand"
+      }
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "pass": "rec13",
   "pass_cap": 92,
-  "pass_calls_used": 62,
+  "pass_calls_used": 65,
   "sessions": {
     "session1-attempt1": {
       "guideline_version": "v0.68",
@@ -16,6 +16,14 @@
       "recording_calls": 31,
       "catalogue_calls_charged": 0,
       "invocations": 15,
+      "isolated": {},
+      "halted": null
+    },
+    "session3-attempt1": {
+      "guideline_version": "v0.48",
+      "recording_calls": 3,
+      "catalogue_calls_charged": 0,
+      "invocations": 3,
       "isolated": {},
       "halted": null
     }

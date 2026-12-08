@@ -212,3 +212,131 @@ runs (sessions 3-5: 3 + 6 + 3) have **30** calls left under the pass cap
 
 This is arithmetic on observed means, not a forecast. Sub-caps also bind
 per session (10 / 17 / 10).
+
+---
+
+## 2026-12-09 — gate on session 2's token-ceiling responses (read-only, no call)
+
+Four session-2 responses ended with `finish_reason` `length` at 3072. Before
+session 3 they were checked against the pre-registration's own words and the
+code:
+
+- **Text.** §4 (`PREREGISTRATION.md:87-90`) handles short runs as *"A segment
+  that ends with fewer than 3 runs is reported on the runs it has"*. A short
+  run is therefore a run not obtained. §8 (`:158`) reads: *"Complete session:
+  every segment in it has 3 runs whose cassettes exist and verify at the
+  session's stamp, and the session did not halt."* No sentence names a
+  length-terminated HTTP-200 response as short, partial or failed.
+- **Code.** Nothing reads `finish_reason`:
+  - `models/providers/groq.py` calls `raise_for_status()` and reads only the
+    message content;
+  - `graphs/extraction.py` rejects only invalid JSON or a missing
+    `obligations` array;
+  - `harness/record.py` marks a run FAILED only after 3 rate-limited attempts;
+  - the recorder isolates a segment only on an HTTP error.
+- **Result.** Session 2 is complete under §8: all 15 cassettes pass
+  `cassette.verify` at v0.62 / v3 / model. The pre-registration was not
+  broken.
+- **The four responses.** Each is call 1, the extraction call. Each is HTTP 200
+  and a complete, parseable `obligations` array:
+
+  | run | obligations | reasoning tokens | what followed |
+  |---|---|---|---|
+  | `C04-051` run 2 | 2 | 2674 | 1 rejected `SPAN_NOT_FOUND`, then 1 repair call |
+  | `E01-042` run 2 | 1 | 2858 | the run's only call; it ended with 1 typechecked obligation, `[29:263]` |
+  | `E01-042` run 3 | 3 | 2647 | 1 repair call |
+  | `E03-057` run 3 | 3 | 2688 | 1 repair call |
+
+- **What this does and does not show (fact, not ruling).**
+  - `E01-03` is `MISSED` only on run 2, the run whose single response lacks a
+    candidate at its span.
+  - `E03-02`'s run-3 `PARTIAL` is also on a truncated response.
+  - In both cases the cassette shows co-occurrence only. Each JSON is complete,
+    so the cassette does not show that the ceiling removed anything.
+  - `C04-07` is `MISSED` on all three runs, including the two runs that were
+    not truncated.
+- **Session 1.** All 31 responses ended `stop`, with a maximum of 2712
+  completion tokens. None reached 3072.
+
+---
+
+## 2026-12-09 — session 3 (stamp v0.48)
+
+Authorized by ruling S5: session 3 only, sub-cap 10, effective cap
+`min(10 - 0, 92 - 62) = 10`. The plan-only dry run showed 3 runs, calls 3/6/9
+(min/mean/max) and 62 already spent.
+
+### Run
+
+| | |
+|---|---|
+| segment | `C04-139` |
+| runs | **3/3**, 0 skipped, 0 failed, no halt |
+| recording calls | **3 of the effective cap 10**, 1 per run: each run's single extraction compiled without a repair |
+| responses | all HTTP 200, `finish_reason` `stop`; `completion_tokens` 578, 575 and 752, none at 3072 |
+| catalogue check | 11 models, `openai/gpt-oss-120b` present |
+| TPM | 8,000 |
+| cassettes | 3, each v0.48 / v3 / `openai/gpt-oss-120b` |
+| ledger | session 3 = 3 == the cassettes |
+| pass spend | **65/92** |
+
+No quarantine and no rejection. On every run the single typechecked candidate
+was `[0:207]`, `MUST USE`.
+
+### Figures (real `run_scoring.run()`, as measured)
+
+| | after session 2 | after session 3 |
+|---|---|---|
+| criterion 2, in force | 8/25 | **9/27 = 33.3%** |
+| all items (NOT the criterion) | 11/49 | **12/51 = 23.5%** |
+| cassette-unscoreable | 30/79 | **28/79** |
+
+**Denominators.** §7 lists `C04-04` and `C04-05` among the in-force items.
+Its mechanics give +2 in force, +2 all items and −2 unscoreable for this
+segment, and that is what was observed. **The numerator moved +1**, from
+`C04-04`.
+
+| item | outcome, runs 1/2/3 | failed clauses | known gaps |
+|---|---|---|---|
+| `C04-04` | FULLY_CORRECT ×3 | none | none |
+| `C04-05` | MISSED ×3 | none (left unaligned by the pairing) | none |
+
+### F37's forcing function, classified by the pre-registration's own terms
+
+Definitions (`PREREGISTRATION.md:121-125`):
+
+- *Exercised:* "at least one typechecked candidate aligns (IoU ≥ 0.5) to `[4:207]`."
+- *Exercised harmfully:* "the candidate paired to `C04-04` has an action in
+  `C04-05`'s accept set and not in `C04-04`'s (`ENSURE` or `PROCURE`). `C04-04`
+  then fails on the pairing and `C04-05` is reported `MISSED`."
+- *Exercised benignly:* "every candidate paired to `C04-04` has `USE` or
+  `COMPLY`, so the IoU pairing happens to be content-correct."
+- *Not exercised:* "no candidate reaches `align()` at the segment … or none
+  reaches IoU 0.5."
+
+This was observed with an in-memory wrapper around `align()`; no repo code was
+changed. On each of runs 1, 2 and 3:
+
+- one candidate reached `align()`: `[0:207]`, action `USE`;
+- its IoU is 0.9807 against both `C04-04` and `C04-05`;
+- the pairing went to `C04-04` (the tie broken on `gold_id`);
+- `C04-05` was left unaligned and is `MISSED`.
+
+**Classification: EXERCISED BENIGNLY on 3 of 3 runs.** `C04-05` is still
+`MISSED` on every run: one candidate can pair with only one item of the
+byte-identical group. Facts only; F37 is not ruled on here, and no row is
+edited.
+
+### Calls per run
+
+- Session 3: 3 / 3 = **1.00** calls per run.
+- Cumulative: 65 / 30 = **2.17** calls per run.
+
+The remaining 9 runs (sessions 4-5: 6 + 3) have **27** calls left
+(92 − 65):
+
+- at the cumulative 2.17: 9 × 65/30 = **19.5** calls, within 27 (7.5 to spare);
+- at session 3's 1.00: **9** calls, within 27.
+
+This is arithmetic on observed means, not a forecast. Sub-caps also bind:
+17 for session 4 and 10 for session 5.
