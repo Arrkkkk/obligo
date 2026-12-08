@@ -11,6 +11,8 @@ from __future__ import annotations
 import importlib.util
 import json
 import pathlib
+import re
+import sys
 
 import httpx
 import pytest
@@ -55,8 +57,25 @@ def test_every_session_stamp_matches_its_items_and_scope_is_unrecorded(rr):
     # a planted wrong stamp is refused
     with pytest.raises(AssertionError, match="stamped"):
         rr.verify_stamps([("v0.68", 10, ["C04-139"])])
-    # R3: none of the 13 has a gold cassette today
-    assert not [s for _, _, ss in rr.SESSIONS for s in ss if (rr.GOLD / s).exists()]
+    # R3, re-scoped by T1 (2026-12-08): "recorded" is DERIVED from the gold
+    # cassettes, never from a literal list. A session counts as recorded only when
+    # every one of its segments has all RUNS cassettes, each carrying the session's
+    # stamp, prompt and model; every other session must have NO cassette at all.
+    recorded, unrecorded = [], []
+    for n, (ver, _, ss) in enumerate(rr.SESSIONS, 1):
+        runs = {s: sorted((rr.GOLD / s).glob("run*.json")) for s in ss}
+        whole = all(
+            len(ps) == rr.RUNS and all(
+                (c["guideline_version"], c["prompt_version"], c["model_id"])
+                == (ver, rr.PROMPT_VERSION, rr.MODEL_ID)
+                for c in (json.loads(p.read_text()) for p in ps))
+            for ps in runs.values())
+        (recorded if whole else unrecorded).append(n)
+    stray = [s for n in unrecorded for s in rr.SESSIONS[n - 1][2] if (rr.GOLD / s).exists()]
+    assert not stray, f"UNRECORDED SESSION HAS GOLD CASSETTES: {stray}"
+    # the pass's own ledger names exactly the sessions the cassettes show recorded
+    led = {int(k.split("-")[0].removeprefix("session")) for k in rr.load_ledger()["sessions"]}
+    assert led == set(recorded), f"LEDGER {sorted(led)} != CASSETTES {recorded}"
 
 
 @pytest.mark.parametrize("sub,prior,spent,want", [
@@ -112,6 +131,7 @@ def test_default_is_plan_only_no_network_no_write(rr, monkeypatch, capsys):
     monkeypatch.setattr(httpx.Client, "send", boom)
     monkeypatch.setattr(httpx.HTTPTransport, "handle_request", boom)
     monkeypatch.setattr(rr, "record_session", boom)
+    mods_before = set(sys.modules)
     before = sorted(p for p in (ROOT / "apps/brain/evals").rglob("*") if p.is_file())
     stamp = {p: p.stat().st_mtime_ns for p in before}
     assert rr.main([]) == 0
@@ -121,7 +141,24 @@ def test_default_is_plan_only_no_network_no_write(rr, monkeypatch, capsys):
     assert [p for p in after if p not in stamp] == []
     assert [p for p in after if p.stat().st_mtime_ns != stamp[p]] == []
     out = capsys.readouterr().out
-    assert "TOTAL runs 39; calls 39/78/117; sub-caps sum 108; pass cap 92 binds" in out
-    assert "PLAN ONLY" in out
+    # T1 (2026-12-08): structure, not the literal mean-calls string -- the mean is
+    # drawn from every gold cassette and moves as sessions are recorded.
+    row = re.compile(r"^session (\d) {2}(v0\.\d+) {2}runs (\d+) {2}calls (\d+)/(\d+)/(\d+) "
+                     r"\(min/mean/max\) {2}sub-cap (\d+) {2}effective cap now (-?\d+)$", re.M)
+    rows = [tuple(int(x) if x.lstrip("-").isdigit() else x for x in m) for m in row.findall(out)]
+    assert [r[0] for r in rows] == [1, 2, 3, 4, 5, 3]          # main([]) then --session 3
+    cpr, _ = rr.recorded_basis()
+    spent = rr.load_spend()
+    for n, ver, runs, lo, mid, hi, sub, eff in rows:
+        v, s, ss = rr.SESSIONS[n - 1]
+        assert (ver, sub, runs) == (v, s, rr.RUNS * len(ss))
+        assert (lo, hi) == (runs * min(cpr), runs * max(cpr)) and lo <= mid <= hi
+        assert eff == rr.effective_cap(s, rr.prior_spend_this_session(n), spent)
+    assert [r[2] for r in rows[:5]] == [12, 15, 3, 6, 3]
+    tot = re.findall(r"^TOTAL runs (\d+); calls \d+/\d+/\d+; sub-caps sum (\d+); "
+                     r"pass cap (\d+) binds; spent so far (\d+) {2}\[PLAN ONLY", out, re.M)
+    assert tot == [("39", "108", "92", str(spent))] * 2
+    assert not [m for m in sys.modules if m not in mods_before and m.split(".")[0] in
+                ("obligo_brain", "evals", "psycopg", "psycopg2", "sqlalchemy", "groq", "openai")]
     with pytest.raises(SystemExit, match="requires --approval-token"):
         rr.main(["--live", "--session", "1"])
