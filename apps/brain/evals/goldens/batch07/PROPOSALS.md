@@ -354,3 +354,5 @@ outside the span, so it is not a scored-field dependence.
   relative clause. Only if the reviewer chooses `E03-052` option (C).
 - **No row for `C14-080`:** it falls under the existing **F39**, which would gain this segment as an
   instance of its warranting-stem class (`OPENED BY` stays `C03-131`).
+
+**2026-12-08 (later) — `C14-080` LOCKED on the reviewer's F39 ruling (count it, case-law only; not a §2 amendment), as option A with two amendments:** `C14-11` (the warranty, `MUST`/`REPRESENT`) and `C14-12` (the parenthetical `NOTIFY`). **B1:** `C14-11`'s temporal is `null`, untagged, on the `C04-14`/`C04-15`/`C17-03` precedent, because §3.7's `DURING` needs two bounds and *"the Warranty Period"* is one named period with no faithful encoding. **B2:** `C14-12` keeps span [705:749] with `conditions: []`, because its if-clause (offset 632) lies outside the span and §3.8 requires a condition to be quoted from within it; the clause is recorded in the item's notes. Batch 7 closes at ten items.

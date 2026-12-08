@@ -1,0 +1,50 @@
+{
+  "item_id": "C14-12",
+  "segment_id": "C14-080",
+  "doc_id": "C14",
+  "stratum": "standard",
+  "span_char_start": 705,
+  "span_char_end": 749,
+  "span_text": "and Contractor shall notify NICE accordingly",
+  "segment_text": "9.4. PRODUCT WARRANTY. Contractor warrants to NICE that each of the Products manufactured, configured or tested by Contractor will have been manufactured, configured and tested in conformance with the Specifications therefor as provided by NICE and be free from defects in workmanship or material for the Warranty Period. It is clarified for the avoidance of doubt, that the aforesaid warranty of Contractor for the Products applies to the entire Product, including components and workmanship, except when the defect or malfunction results from the design, NICE Software or the Nice Components supplied by NICE under this Agreement if Contractor cannot obtain warranty service for same from the supplier (and Contractor shall notify NICE accordingly), for which NICE shall be responsible.",
+  "modality": "MUST",
+  "action": "NOTIFY",
+  "action_accept_set": [
+    "NOTIFY"
+  ],
+  "object_class": "warranty_service_unavailability",
+  "object_class_accept_set": [
+    "warranty_service_unavailability",
+    "warranty_service_status",
+    "notice"
+  ],
+  "obligor": "Contractor",
+  "obligor_accept_set": [],
+  "obligee": "NICE",
+  "temporal": null,
+  "vague_temporal_phrase": null,
+  "redacted_phrase": null,
+  "conditions": [],
+  "known_gaps": [],
+  "underspecified": false,
+  "missing_fields": [],
+  "rules_cited": [
+    "2",
+    "2.7",
+    "3.1",
+    "3.2",
+    "3.4",
+    "3.5",
+    "3.6",
+    "3.6.1",
+    "3.8",
+    "3.8.4",
+    "3.9"
+  ],
+  "annotator_confidence": "CONFIDENT",
+  "reviewer_status": "APPROVED",
+  "adjudicated_by": "reviewer",
+  "guideline_version": "v0.68",
+  "annotated_at": "2026-12-08T12:00:00+00:00",
+  "annotator_notes": "Batch 7, seed 8122026 (reviewer seed 08122026), standard-queue position 3; C14-080 item 2 of 2 (the parenthetical NOTIFY). OPENED BY batch 7's draw; HELD at the batch-7 lock (ruling C, escalation 2 of 2) and RELEASED 2026-12-08 on the reviewer's F39 ruling (COUNT IT, CASE-LAW ONLY: the warranty in THIS span, whose own span carries the warranting verb with obligor Contractor and obligee NICE inside it, is an obligation-bearing clause; NOT a §2 amendment, no rule text changed, guideline stays v0.68, no new row; the other promissory-stem matches in the pool are NOT decided; to be reopened as a §2 amendment if a second warranty segment is drawn, or at the freeze pass, whichever comes first). Locked on evals/goldens/batch07/PROPOSALS.md option A, whose span, offsets and stated field values are used VERBATIM except where the reviewer's amendments B1/B2 replace them. FIELDS NOT STATED IN PROPOSALS.md OR THE RULINGS WERE FILLED BY THE ANNOTATOR AT LOCK UNDER EXISTING RULES AND ARE NOT INDIVIDUALLY REVIEWER-RULED: action_accept_set (NOTIFY alone, following same-document C14-05); object_class and object_class_accept_set; temporal and vague_temporal_phrase (no timing phrase); known_gaps (empty); underspecified; missing_fields; rules_cited; annotator_confidence. CASSETTE-UNSCOREABLE BY RULING: no cassette is recorded for this segment; recording is deferred to the freeze-pass re-record. PROPOSALS.md fields used verbatim: MUST, NOTIFY, obligor Contractor, obligee NICE, span [705:749] 'and Contractor shall notify NICE accordingly'. CONDITIONS -- AMENDMENT B2: conditions is []. The circumstance PROPOSALS.md stated, 'if Contractor cannot obtain warranty service for same from the supplier', lies at offset 632, OUTSIDE the span; §3.8 requires a condition to be a verbatim phrase from within span_text, so it is RECORDED HERE ONLY, the span is NOT widened, and no condition is placed outside the span. 'accordingly' is in-segment anaphora (§3.8.4, as C04-20), resolving to that same circumstance, which supplies object_class. No temporal phrase. CONFIDENT: every field is ruled or follows a locked precedent (C14-05 accept set, C04-20 anaphora)."
+}

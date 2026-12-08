@@ -200,8 +200,11 @@ def test_the_set_is_48_items_over_28_segments():
     # v0.68 (batch 7 lock, 2026-12-08): 77 items over 47 segments (+8 items, +6 segments).
     # C04-17 (C04-055) and C05-02 (C05-032) are §8.8.4 RENDER items, locked as PROCESS +
     # action_not_in_taxonomy on the C06-02 precedent; no locked item §8.8.4 names is touched.
-    assert len(items) == 77
-    assert len(rs.segments_from_items(items)) == 47
+    # v0.68 (C14-080 released on the F39 ruling, 2026-12-08): 79 items over 48 segments (+2 items,
+    # +1 segment). C14-080's 'for which NICE shall be responsible' is ABSORB under §8.8.4 and
+    # is recorded NOT_OBLIGATION_BEARING in the segment file; no locked item §8.8.4 names is touched.
+    assert len(items) == 79
+    assert len(rs.segments_from_items(items)) == 48
 
 
 # --- (3) the evidence the rule rests on --------------------------------------

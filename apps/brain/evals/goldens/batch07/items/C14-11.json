@@ -1,0 +1,51 @@
+{
+  "item_id": "C14-11",
+  "segment_id": "C14-080",
+  "doc_id": "C14",
+  "stratum": "standard",
+  "span_char_start": 23,
+  "span_char_end": 321,
+  "span_text": "Contractor warrants to NICE that each of the Products manufactured, configured or tested by Contractor will have been manufactured, configured and tested in conformance with the Specifications therefor as provided by NICE and be free from defects in workmanship or material for the Warranty Period.",
+  "segment_text": "9.4. PRODUCT WARRANTY. Contractor warrants to NICE that each of the Products manufactured, configured or tested by Contractor will have been manufactured, configured and tested in conformance with the Specifications therefor as provided by NICE and be free from defects in workmanship or material for the Warranty Period. It is clarified for the avoidance of doubt, that the aforesaid warranty of Contractor for the Products applies to the entire Product, including components and workmanship, except when the defect or malfunction results from the design, NICE Software or the Nice Components supplied by NICE under this Agreement if Contractor cannot obtain warranty service for same from the supplier (and Contractor shall notify NICE accordingly), for which NICE shall be responsible.",
+  "modality": "MUST",
+  "action": "REPRESENT",
+  "action_accept_set": [
+    "REPRESENT"
+  ],
+  "object_class": "products",
+  "object_class_accept_set": [
+    "products",
+    "product",
+    "product_conformance",
+    "product_quality"
+  ],
+  "obligor": "Contractor",
+  "obligor_accept_set": [],
+  "obligee": "NICE",
+  "temporal": null,
+  "vague_temporal_phrase": null,
+  "redacted_phrase": null,
+  "conditions": [],
+  "known_gaps": [],
+  "underspecified": false,
+  "missing_fields": [],
+  "rules_cited": [
+    "2",
+    "2.7",
+    "3.1",
+    "3.2",
+    "3.4",
+    "3.5",
+    "3.6",
+    "3.6.1",
+    "3.7",
+    "3.9",
+    "8.6.1"
+  ],
+  "annotator_confidence": "AMBIGUOUS",
+  "reviewer_status": "APPROVED",
+  "adjudicated_by": "reviewer",
+  "guideline_version": "v0.68",
+  "annotated_at": "2026-12-08T12:00:00+00:00",
+  "annotator_notes": "Batch 7, seed 8122026 (reviewer seed 08122026), standard-queue position 3; C14-080 item 1 of 2 (the warranty). OPENED BY batch 7's draw; HELD at the batch-7 lock (ruling C, escalation 2 of 2) and RELEASED 2026-12-08 on the reviewer's F39 ruling (COUNT IT, CASE-LAW ONLY: the warranty in THIS span, whose own span carries the warranting verb with obligor Contractor and obligee NICE inside it, is an obligation-bearing clause; NOT a §2 amendment, no rule text changed, guideline stays v0.68, no new row; the other promissory-stem matches in the pool are NOT decided; to be reopened as a §2 amendment if a second warranty segment is drawn, or at the freeze pass, whichever comes first). Locked on evals/goldens/batch07/PROPOSALS.md option A, whose span, offsets and stated field values are used VERBATIM except where the reviewer's amendments B1/B2 replace them. FIELDS NOT STATED IN PROPOSALS.md OR THE RULINGS WERE FILLED BY THE ANNOTATOR AT LOCK UNDER EXISTING RULES AND ARE NOT INDIVIDUALLY REVIEWER-RULED: action_accept_set; object_class and object_class_accept_set; vague_temporal_phrase; underspecified; missing_fields; known_gaps (empty); rules_cited; annotator_confidence. CASSETTE-UNSCOREABLE BY RULING: no cassette is recorded for this segment; recording is deferred to the freeze-pass re-record. REVIEWER-RULED: obligation-bearing (F39, case-law only); modality MUST; action REPRESENT, IN TAXONOMY, so NO action_not_in_taxonomy tag and the accept set is REPRESENT alone; obligor Contractor; obligee NICE; span [23:321]. TEMPORAL -- AMENDMENT B1: temporal is null with NO tag, on the locked C04-14 / C04-15 / C17-03 precedent. 'for the Warranty Period' is a SINGLE named period; §3.7's DURING needs two bounds (start, end), and a single named period has no faithful encoding (C04-14's notes: the one-slot DURING is rejected by the grammar, and the same name as both bounds is refused as knowingly unfaithful). No new encoding is ruled. The ruling's 'DURING the Warranty Period' is read as the substance, not an IR encoding. The phrase is RECORDED HERE: 'for the Warranty Period'. vague_temporal_phrase is null EXACTLY AS C04-14 (and C04-15, C17-03) left it -- those precedents do not use that field for a named period. underspecified false / missing_fields [] follow C04-15 (named parties, untagged null temporal). DISCLOSED COST, NO RULING: C04-15 and C17-03 were pre-registered Tier-1 BY-DESIGN ZEROS (production UNMAPPABLE_TEMPORAL rejects the whole candidate when the model emits a DURING temporal), so this item may join that class when it is eventually recorded. annotator_confidence is AMBIGUOUS FOR REVIEWER CONFIRMATION because object_class/object_class_accept_set are annotator-filled for the FIRST REPRESENT item in the set, with no locked precedent to follow; the represented content is the Products' conformance and freedom from defects, so the class head is 'products'."
+}

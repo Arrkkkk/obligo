@@ -1,0 +1,46 @@
+{
+  "segment_id": "C14-080",
+  "doc_id": "C14",
+  "schema": "§2.7 (v0.50) -- complete per-sentence segment disposition, against split_sentences() fragments located by execution.",
+  "reconciliation": {
+    "sentences_total": 3,
+    "obligation_bearing_clauses": 2,
+    "items_annotated": 2,
+    "status": "PASS",
+    "note": "2 annotated fragment(s) carrying 2 item(s). Batch 7, HELD at the batch-7 lock and released 2026-12-08 on the reviewer's F39 case-law ruling (amendments B1/B2). NO CASSETTE (recording deferred to the freeze-pass re-record by ruling)."
+  },
+  "dispositions": [
+    {
+      "span_char_start": 0,
+      "span_char_end": 22,
+      "disposition": "NOT_OBLIGATION_BEARING",
+      "rule": "§2.6 / §2.7",
+      "reason": "Section heading -- no modal, no clause.",
+      "span_text": "9.4. PRODUCT WARRANTY."
+    },
+    {
+      "span_char_start": 23,
+      "span_char_end": 321,
+      "disposition": "ANNOTATED",
+      "rule": "see each item's rules_cited",
+      "reason": "Obligation-bearing; reviewer-ruled lock 2026-12-08 (F39 case-law ruling; amendments B1/B2).",
+      "span_text": "Contractor warrants to NICE that each of the Products manufactured, configured or tested by Contractor will have been manufactured, configured and tested in conformance with the Specifications therefor as provided by NICE and be free from defects in workmanship or material for the Warranty Period.",
+      "items": [
+        "C14-11"
+      ]
+    },
+    {
+      "span_char_start": 322,
+      "span_char_end": 788,
+      "disposition": "ANNOTATED",
+      "rule": "see each item's rules_cited",
+      "reason": "Obligation-bearing; reviewer-ruled lock 2026-12-08 (F39 case-law ruling; amendments B1/B2). The fragment's 'for which NICE shall be responsible' (offset 752) is copular 'be responsible for' with the defect or malfunction as complement -- ABSORB under §8.8.4, NOT obligation-bearing (PROPOSALS.md). Its 'if Contractor cannot obtain warranty service ...' (offset 632) is recorded in C14-12's notes only (§3.8, amendment B2).",
+      "span_text": "It is clarified for the avoidance of doubt, that the aforesaid warranty of Contractor for the Products applies to the entire Product, including components and workmanship, except when the defect or malfunction results from the design, NICE Software or the Nice Components supplied by NICE under this Agreement if Contractor cannot obtain warranty service for same from the supplier (and Contractor shall notify NICE accordingly), for which NICE shall be responsible.",
+      "items": [
+        "C14-12"
+      ]
+    }
+  ],
+  "not_annotatable": [],
+  "logged_at": "2026-12-08T12:00:00+00:00"
+}
