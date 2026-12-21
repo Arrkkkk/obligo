@@ -1,0 +1,134 @@
+{
+  "segment_id": "C14-044",
+  "run": 2,
+  "recorded_at": "2026-12-08T20:52:45+00:00",
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_version": "v3",
+  "segment_sha256": "99d29dff0e8d9b22df7eb7dae62d88162f155a2e8622fc1c3a665cad163a8067",
+  "guideline_version": "v0.41",
+  "responses": [
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-610c380c-5150-4fa0-82ed-4dc0c7462627",
+        "object": "chat.completion",
+        "created": 1796763046,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"obligations\":[{\"span_text\":\"NICE may, at its discretion, reschedule delivery of units of Products for which a PO has already been issued, by shortening the Due Date, without any implication.\",\"modality\":\"MAY\",\"obligor_alias\":\"NICE\",\"obligee_alias\":\"\",\"action\":\"RESCHEDULE\",\"object_class\":\"product_delivery\",\"object_raw_text\":\"delivery of units of Products for which a PO has already been issued, by shortening the Due Date\",\"temporal_raw\":null,\"condition_raws\":[],\"confidence\":0.9},{\"span_text\":\"Contractor will perform its best reasonable commercial efforts to complete such rescheduled Products at the new requested Due Date.\",\"modality\":\"MUST\",\"obligor_alias\":\"Contractor\",\"obligee_alias\":\"\",\"action\":\"COMPLETE\",\"object_class\":\"rescheduled_products\",\"object_raw_text\":\"such rescheduled Products\",\"temporal_raw\":\"at the new requested Due Date\",\"condition_raws\":[],\"confidence\":0.9}]}",
+              "reasoning": "We need to extract obligations. Let's read segment:\n\n\"3.6. RESCHEDULING OF RELEASED ORDERS. NICE may, at its discretion, reschedule delivery of units of Products for which a PO has already been issued, by shortening the Due Date, without any implication. In this respect, Contractor is aware that by the last three weeks of every calendar Quarter, a high level of flexibility is required to meet NICE' end of Quarter requirements. Contractor will perform its best reasonable commercial efforts to complete such rescheduled Products at the new requested Due Date. All such rescheduling shall be performed by sending Contractor a written request for rescheduling.\"\n\nWe need to find obligations: sentences that impose duty, prohibition, permission, expectation.\n\nPotential obligations:\n\n1. \"NICE may, at its discretion, reschedule delivery of units of Products for which a PO has already been issued, by shortening the Due Date, without any implication.\" This is a permission (MAY) for NICE. It's not a duty, but permission is allowed as obligation candidate? The spec says obligations include duty, prohibition, permission, expectation. So permission qualifies. So we can extract this as modality MAY, obligor NICE, obligee maybe none? The clause doesn't specify a recipient. It says NICE may reschedule delivery. No obligee. In JSON, obligee_alias should be exactly as appears; if none, maybe empty string. The example shows empty string allowed. So we can set obligee_alias \"\".\n\nAction: RESCHEDULE? The verb \"reschedule\". object: \"delivery of units of Products for which a PO has already been issued, by shortening the Due Date\". object_class maybe \"product_delivery\". object_raw_text: that phrase.\n\nTemporal: none.\n\nCondition: none.\n\nBut need to ensure span_text includes entire clause. It is: \"NICE may, at its discretion, reschedule delivery of units of Products for which a PO has already been issued, by shortening the Due Date, without any implication.\"\n\nCheck: includes \"at its discretion\" etc. That's fine.\n\n2. \"Contractor will perform its best reasonable commercial efforts to complete such rescheduled Products at the new requested Due Date.\" This is a duty (MUST? Actually \"will\" indicates obligation, but modality maybe MUST? The spec expects modality MUST, MUST_NOT, SHOULD, MAY. \"will\" is a future commitment, could be interpreted as MUST. Usually \"shall\" is MUST, \"will\" maybe SHOULD? But we need best guess. I'd map \"will\" to MUST (obligation). So modality MUST. Obligor: Contractor. Obligee: none? It says \"to complete such rescheduled Products at the new requested Due Date.\" No explicit obligee. Could be to NICE, but not mentioned. So empty.\n\nAction: COMPLETE. object_class: \"rescheduled_products\". object_raw_text: \"such rescheduled Products\". Temporal: \"at the new requested Due Date\". That's a literal substring. Condition: none.\n\n3. \"All such rescheduling shall be performed by sending Contractor a written request for rescheduling.\" This is a duty on who? The subject is \"All such rescheduling shall be performed by sending Contractor a written request for rescheduling.\" The agent is implied: maybe NICE? The clause says \"All such rescheduling shall be performed by sending Contractor a written request for rescheduling.\" The phrase \"by sending Contractor a written request\" indicates that the party sending the request is the one performing the rescheduling. Likely NICE must send a written request to Contractor. So obligor: NICE (since they are the party who must send). But the clause doesn't explicitly say NICE; it's implied. The literal text does not contain \"NICE\". The subject is \"All such rescheduling\". That's not a party. So we cannot assign obligor alias not present. Must be exactly as appears. So obligor_alias must be a literal substring of span_text. \"All such rescheduling\" is not a party. So maybe we cannot extract this as obligation because obligor not identifiable as party. The spec requires obligor_alias exactly as appears. Could we set obligor_alias as \"All such rescheduling\"? That's not a party. Might be considered not a party, but spec doesn't forbid non-party? It says party who owes the obligation, exactly as appears. Could be \"All such rescheduling\". But that seems odd. Probably better to skip this clause because ambiguous.\n\nAlso first sentence \"In this respect, Contractor is aware that by the last three weeks of every calendar Quarter, a high level of flexibility is required to meet NICE' end of Quarter requirements.\" This is not an obligation, just awareness.\n\nThus we have two obligations.\n\nNow construct JSON.\n\nNeed confidence field? Example includes confidence. Not required? The spec didn't mention confidence but examples include. The shape includes confidence. Should we include? The spec didn't explicitly require confidence, but examples have it. The instruction: \"Respond with a single JSON object of exactly this shape (illustrative values shown, always return real data or an empty list): {\"obligations\": [{... \"confidence\": 0.9}]}\". So we should include confidence field for each candidate. Provide a numeric confidence.\n\nWe'll include confidence 0.9 for each.\n\nNow ensure fields:\n\n- span_text: verbatim.\n\nFirst span_text: \"NICE may, at its discretion, reschedule delivery of units of Products for which a PO has already been issued, by shortening the Due Date, without any implication.\"\n\nCheck punctuation: original segment: \"NICE may, at its discretion, reschedule delivery of units of Products for which a PO has already been issued, by shortening the Due Date, without any implication.\" Yes.\n\n- modality: \"MAY\"\n\n- obligor_alias: \"NICE\"\n\n- obligee_alias: \"\" (empty string)\n\n- action: \"RESCHEDULE\"\n\n- object_class: maybe \"product_delivery\". Use snake_case.\n\n- object_raw_text: \"delivery of units of Products for which a PO has already been issued, by shortening the Due Date\"\n\nBut need to be literal substring. The phrase includes that. Let's capture exactly: \"delivery of units of Products for which a PO has already been issued, by shortening the Due Date\". Yes.\n\n- temporal_raw: null\n\n- condition_raws: [].\n\nSecond obligation:\n\nspan_text: \"Contractor will perform its best reasonable commercial efforts to complete such rescheduled Products at the new requested Due Date.\"\n\nCheck punctuation: original: \"Contractor will perform its best reasonable commercial efforts to complete such rescheduled Products at the new requested Due Date.\" Yes.\n\nmodality: \"MUST\" (since duty). Could also be \"SHOULD\". We'll choose \"MUST\".\n\nobligor_alias: \"Contractor\"\n\nobligee_alias: \"\".\n\naction: \"COMPLETE\"\n\nobject_class: \"rescheduled_products\"\n\nobject_raw_text: \"such rescheduled Products\"\n\ntemporal_raw: \"at the new requested Due Date\"\n\ncondition_raws: [].\n\nNow produce JSON compact.\n\n"
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.289507419,
+          "prompt_tokens": 1528,
+          "prompt_time": 0.087004301,
+          "completion_tokens": 1648,
+          "completion_time": 3.427342683,
+          "total_tokens": 3176,
+          "total_time": 3.514346984,
+          "completion_tokens_details": {
+            "reasoning_tokens": 1437
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_854fa9be4c",
+        "x_groq": {
+          "id": "req_01m9bprgxhe8qtewb1m48e1ryy",
+          "seed": 1676094826
+        },
+        "service_tier": "on_demand"
+      }
+    },
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-94e1aa94-c459-41cf-b1aa-facc9d60ac55",
+        "object": "chat.completion",
+        "created": 1796763105,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"repairs\":[{\"index\":0,\"action\":\"NEGOTIATE\"}]}",
+              "reasoning": "We need to produce JSON repairs for each candidate where we can correct the specified fields.\n\nCandidate 0: field action needs to be from closed list. The clause: \"NICE may, at its discretion, reschedule delivery of units of Products ...\". The verb is \"reschedule\". We need to map to closest verb in list. Options: NOTIFY, DELIVER, PAY, DELETE, RETAIN, MAINTAIN, INDEMNIFY, REPORT, PROVIDE, CURE, COOPERATE, COMPLY, DISCLOSE, TERMINATE, ASSIGN, TRANSFER, WAIVE, EXECUTE, REPRESENT, ENSURE, PROCURE, WITHHOLD, REIMBURSE, RETURN, GRANT, USE, ESTABLISH, FINALIZE, CONSULT, NEGOTIATE, PROCESS, RECOVER, REPAIR, APPOINT.\n\nReschedule is about changing schedule. Closest maybe \"PROCURE\"? No. \"NEGOTIATE\"? Not exactly. \"REPORT\"? No. \"PROVIDE\"? No. \"ENSURE\"? Not. \"COOPERATE\"? Not. \"COMPLY\"? Not. \"ESTABLISH\"? Not. \"FINALIZE\"? Not. \"PROCESS\"? Not. \"APPOINT\"? No. \"TRANSFER\"? No. \"USE\"? No. \"GRANT\"? No. \"RETURN\"? No. \"REPAIR\"? No. \"REIMBURSE\"? No. \"WITHHOLD\"? No. \"EXECUTE\"? No. \"REPRESENT\"? No. \"WAIVE\"? No. \"ASSIGN\"? No. \"TERMINATE\"? No. \"DISCLOSE\"? No. \"COMPLY\"? No. \"COOPERATE\"? No. \"CURE\"? No. \"PROVIDE\"? maybe \"PROVIDE\" as in provide delivery? But the action is reschedule delivery. Could map to \"PROVIDE\"? Not great. \"REPORT\"? Not. \"NEGOTIATE\"? Rescheduling may involve negotiation. The list includes \"NEGOTIATE\". That seems plausible: to reschedule is to negotiate a new date. So choose NEGOTIATE.\n\nThus for index 0, we set action: \"NEGOTIATE\". No other fields to correct.\n\nCandidate 1: temporal_raw is invalid shape. Need to find a shorter contiguous substring of span_text that is the timing phrase on its own. Span_text: \"Contractor will perform its best reasonable commercial efforts to complete such rescheduled Products at the new requested Due Date.\"\n\nWe need a substring that is a timing phrase alone. The phrase \"at the new requested Due Date\" is the timing phrase but it's not in supported shapes. However we can maybe extract \"new requested Due Date\"? That's still not shape. The rule: we must return a contiguous substring of span_text that is the timing phrase on its own. It doesn't need to match supported shapes? The diagnostic says \"this timing phrase does not match any of the five supported shapes... If a SHORTER contiguous substring of span_text is the timing phrase on its own, return exactly that substring\". So we need to find a shorter substring that is the timing phrase alone. Could be \"the new requested Due Date\". That's a substring. It's still not matching shape but they only require shorter substring; they didn't say it must match shape after correction. The failure was UNMAPPABLE_TEMPORAL because shape not supported. The instruction says we can shorten it to a contiguous substring that is the timing phrase on its own. But does that substring need to match supported shapes? The diagnostic says \"If a SHORTER contiguous substring of span_text is the timing phrase on its own, return exactly that substring\". It doesn't say it must match shape. However the overall system likely expects that after correction, temporal_raw must be one of supported shapes. But the instruction for us is to just provide a shorter substring; if none, omit candidate. The phrase \"new requested Due Date\" still not shape. Could we extract \"Due Date\"? That's a phrase but still not shape. The supported shapes include \"by <YYYY-MM-DD>\", \"within <N> <unit> of <trigger>\", etc. None match. So maybe we cannot produce a valid temporal_raw that matches shape, thus we must omit candidate entirely. But the instruction says we can only correct the named fields; if we cannot fix, we leave out candidate. So we could omit index 1.\n\nThus output only repair for index 0.\n\nCheck JSON format: {\"repairs\": [{\"index\":0,\"action\":\"NEGOTIATE\"}]}. But we also need to include only fields we are correcting. For index 0, we correct \"action\". So include \"action\":\"NEGOTIATE\". No need to include modality etc.\n\nThus final JSON.\n\n"
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.319419191,
+          "prompt_tokens": 2119,
+          "prompt_time": 0.093042996,
+          "completion_tokens": 991,
+          "completion_time": 2.078052003,
+          "total_tokens": 3110,
+          "total_time": 2.171094999,
+          "completion_tokens_details": {
+            "reasoning_tokens": 966
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_64b2f1c926",
+        "x_groq": {
+          "id": "req_01m9bptbhwep2bgjzbktf1qwmj",
+          "seed": 1416496732
+        },
+        "service_tier": "on_demand"
+      }
+    },
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-a1cbe127-9ff4-440e-a648-1ffaad439063",
+        "object": "chat.completion",
+        "created": 1796763164,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"repairs\": []}",
+              "reasoning": "We need to produce JSON with repairs array. Only one candidate index 1, field to correct: temporal_raw. Need to find a shorter contiguous substring of span_text that is the timing phrase on its own. Span_text: \"Contractor will perform its best reasonable commercial efforts to complete such rescheduled Products at the new requested Due Date.\"\n\nWe need a substring that is a timing phrase. The phrase \"at the new requested Due Date\" is the timing phrase but it's not in supported shapes. However we need a shorter substring that is the timing phrase on its own. Could we extract \"new requested Due Date\"? That's still not matching shapes. The rule: must be a contiguous substring of span_text containing just the timing phrase itself and nothing else. It doesn't need to match supported shapes? The diagnostic says the timing phrase does not match any of the five supported shapes. The instruction says we must return a shorter contiguous substring of span_text that is the timing phrase on its own. But if no shorter substring is a clean timing phrase on its own, we should omit candidate entirely. However we can try to find a substring like \"Due Date\". That's a timing phrase? It's a reference to a date but not a phrase like \"by ...\" etc. The supported shapes are specific; \"Due Date\" alone is not a shape. The rule: \"If no shorter verbatim substring of span_text is a clean timing phrase on its own, omit that candidate from your response entirely.\" So we need to decide if any substring qualifies as a clean timing phrase. The phrase \"new requested Due Date\" maybe considered a timing phrase but still not matching shapes. The rule about shapes is for validation; they require the temporal_raw to match one of those shapes. So we need to provide a substring that matches one of those shapes. Is there any substring that matches? The span_text does not contain \"by\", \"within\", \"every\", \"during\", \"before\", \"after\". So none. Therefore we cannot provide a valid temporal_raw. So we must omit the candidate entirely (i.e., not include any repair). The instruction: \"Include only candidates you can actually correct -- if you cannot fix one, leave it out\". So we output {\"repairs\": []}.\n\nCheck: we are not required to correct modality etc. Only temporal_raw. Since we cannot produce a valid temporal_raw, we omit candidate. So final JSON with empty repairs.\n\n"
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.319750245,
+          "prompt_tokens": 1736,
+          "prompt_time": 0.10863751,
+          "completion_tokens": 506,
+          "completion_time": 1.16826095,
+          "total_tokens": 2242,
+          "total_time": 1.27689846,
+          "prompt_tokens_details": {
+            "cached_tokens": 1024
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 491
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_64b2f1c926",
+        "x_groq": {
+          "id": "req_01m9bpw63je2xshy3z3dcfer74",
+          "seed": 801379255
+        },
+        "service_tier": "on_demand"
+      }
+    }
+  ]
+}

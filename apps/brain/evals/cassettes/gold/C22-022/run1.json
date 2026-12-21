@@ -1,0 +1,134 @@
+{
+  "segment_id": "C22-022",
+  "run": 1,
+  "recorded_at": "2026-12-21T15:54:08+00:00",
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_version": "v3",
+  "segment_sha256": "8cd1209681ee49b2f2159fd1bb8d860e46a8665d9c25e26803fa54b2da98e0a8",
+  "guideline_version": "v0.38",
+  "responses": [
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-f15c3fe5-9acb-46f2-a300-7a90572ac706",
+        "object": "chat.completion",
+        "created": 1797868353,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"obligations\":[{\"span_text\":\"Effective as of the Initial Closing Date, the Seller hereby grants (and will cause each other Seller Party to grant, following each applicable Closing Date, to the Purchaser Licensees) a perpetual (unless terminated in accordance with Section 4.2(ii)(c)), fully paid-up, royalty-free, worldwide, non-transferable (except as set forth herein), non-exclusive license to use any and all Licensed Trademarks in the Business (including with respect to the Purchaser Licensed Activities), including with respect to all Derivative Works and natural evolutions of such Business, in a manner that is the same or substantially similar to the manner in which the Seller Entities have used the Licensed Trademarks in the Business.\",\"modality\":\"MUST\",\"obligor_alias\":\"the Seller\",\"obligee_alias\":\"the Purchaser Licensees\",\"action\":\"GRANT\",\"object_class\":\"license\",\"object_raw_text\":\"a perpetual (unless terminated in accordance with Section 4.2(ii)(c)), fully paid-up, royalty-free, worldwide, non-transferable (except as set forth herein), non-exclusive license to use any and all Licensed Trademarks in the Business\",\"temporal_raw\":\"Effective as of the Initial Closing Date\",\"condition_raws\":[\"following each applicable Closing Date\",\"unless terminated in accordance with Section 4.2(ii)(c)\"],\"confidence\":0.9}]}",
+              "reasoning": "We need to extract obligations. The segment is a license grant clause. It says \"the Seller hereby grants ... a perpetual ... license to use any and all Licensed Trademarks...\" That's a grant, which is an obligation? It's a permission/grant, not a duty. The clause is stating that the Seller grants a license. That's an action by Seller to give license. It's an obligation to grant? It says \"Effective as of the Initial Closing Date, the Seller hereby grants ... a perpetual ... license\". That's a present grant, not a future duty. It could be considered an obligation that the Seller must grant the license. Modality: MUST? The language \"hereby grants\" is a present grant, not \"shall grant\". Usually obligations are expressed with \"shall\". Here it's \"grants\". Might be considered a statement of fact, not an obligation. The task: extract candidate obligations - sentences or clauses that impose a duty, prohibition, permission, or expectation. This clause imposes a permission to Purchaser to use trademarks, but the obligation is on Seller to grant license. Could be considered an obligation: Seller must grant license. But the text doesn't have \"shall\". However we can still treat as an obligation? The instruction says \"your best guess at modality: MUST, MUST_NOT, SHOULD, MAY\". Here it's a grant, which is a permission to Purchaser, but the Seller is giving license. The modality could be \"MUST\" (Seller must grant). But the text says \"hereby grants\". That's a present action, not conditional. I'd consider it's an obligation (grant). So we can extract.\n\nSpan_text must include the whole clause. The clause is: \"(i) License Grant. Effective as of the Initial Closing Date, the Seller hereby grants (and will cause each other Seller Party to grant, following each applicable Closing Date, to the Purchaser Licensees) a perpetual (unless terminated in accordance with Section 4.2(ii)(c)), fully paid-up, royalty-free, worldwide, non-transferable (except as set forth herein), non-exclusive license to use any and all Licensed Trademarks in the Business (including with respect to the Purchaser Licensed Activities), including with respect to all Derivative Works and natural evolutions of such Business, in a manner that is the same or substantially similar to the manner in which the Seller Entities have used the Licensed Trademarks in the Business.\"\n\nWe need to capture obligor_alias: \"the Seller\". obligee_alias: maybe \"the Purchaser Licensees\"? The clause says \"to the Purchaser Licensees\". So obligee is \"the Purchaser Licensees\". Action: GRANT. Object_class: maybe \"licensed_trademarks_use\" or \"license\". object_raw_text: \"a perpetual ... license to use any and all Licensed Trademarks in the Business ...\" That's long. We need literal phrase naming object. Could be \"a perpetual (unless terminated in accordance with Section 4.2(ii)(c)), fully paid-up, royalty-free, worldwide, non-transferable (except as set forth herein), non-exclusive license to use any and all Licensed Trademarks in the Business\". That's the object. Temporal_raw: \"Effective as of the Initial Closing Date\". That's a timing phrase. Condition_raws: maybe none. There's also a parenthetical \"and will cause each other Seller Party to grant, following each applicable Closing Date, to the Purchaser Licensees\". That includes condition \"following each applicable Closing Date\". That's a temporal phrase but inside parentheses. Could be condition? It's a timing phrase for the cause. Might treat as condition: \"following each applicable Closing Date\". It's a literal substring. So condition_raws list includes \"following each applicable Closing Date\". Also \"unless terminated in accordance with Section 4.2(ii)(c)\" is a condition for the license's duration. That's a condition phrase. Should we include? It's inside parentheses after \"perpetual\". It's a condition for the license's termination. Could be condition_raws: \"unless terminated in accordance with Section 4.2(ii)(c)\". That is a condition phrase. So we can include both.\n\nCheck that all substrings appear in span_text. Yes.\n\nNow produce JSON. Confidence maybe 0.9.\n\nMake sure span_text includes leading clause \"Effective as of the Initial Closing Date,\" because temporal_raw is that phrase. So include it.\n\nThus final JSON.\n\n"
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.004943292,
+          "prompt_tokens": 1557,
+          "prompt_time": 0.038227061,
+          "completion_tokens": 1198,
+          "completion_time": 1.552764356,
+          "total_tokens": 2755,
+          "total_time": 1.5909914170000001,
+          "completion_tokens_details": {
+            "reasoning_tokens": 901
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_6cbd6c1946",
+        "x_groq": {
+          "id": "req_01macmvw8ae6qr09e7arp5q11z",
+          "seed": 1359792850
+        },
+        "service_tier": "on_demand"
+      }
+    },
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-0da4c1cc-5c4a-4c70-b100-69fed02f55de",
+        "object": "chat.completion",
+        "created": 1797868412,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"repairs\":[{\"index\":0,\"temporal_raw\":\"Initial Closing Date\"}]}",
+              "reasoning": "We need to produce JSON repairs. Only field to correct is temporal_raw for index 0. Need to provide a shorter contiguous substring of span_text that is the timing phrase on its own, matching the supported shapes? Actually requirement: must be a shorter contiguous substring of span_text containing just the timing phrase itself and nothing else. The original temporal_raw \"Effective as of the Initial Closing Date\" is not in supported shapes. We need to find a substring that is a timing phrase on its own, maybe \"Initial Closing Date\". That is a phrase within span_text. Is that a timing phrase? It is a date reference, but not in supported shapes like \"by <YYYY-MM-DD>\" etc. However the rule says we must return a contiguous substring that is the timing phrase itself. It doesn't need to match shapes? The diagnostic says it doesn't match shapes, but we can only return a shorter substring that is the timing phrase on its own. The phrase \"Initial Closing Date\" is a timing phrase (a date). It's a contiguous substring. So we can set temporal_raw to \"Initial Closing Date\". That is shorter and is a timing phrase. It is within span_text. Should we include \"Effective as of\"? That phrase includes \"Effective as of\". That is not part of supported shapes. So we drop that. Return \"Initial Closing Date\". That is a contiguous substring.\n\nThus output JSON with index 0, temporal_raw \"Initial Closing Date\". No other fields.\n\nMake sure JSON format: {\"repairs\":[{\"index\":0,\"temporal_raw\":\"Initial Closing Date\"}]}\n\nCheck that we only include fields we are correcting. Yes.\n\nReturn exactly that."
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.168124301,
+          "prompt_tokens": 1961,
+          "prompt_time": 0.063402883,
+          "completion_tokens": 364,
+          "completion_time": 0.573766569,
+          "total_tokens": 2325,
+          "total_time": 0.637169452,
+          "completion_tokens_details": {
+            "reasoning_tokens": 337
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_8a71633dcf",
+        "x_groq": {
+          "id": "req_01macmxptze2ts1dptrm9jf64b",
+          "seed": 1915782485
+        },
+        "service_tier": "on_demand"
+      }
+    },
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-72a33a8c-e74f-49ca-9fbd-e370b5e9eac8",
+        "object": "chat.completion",
+        "created": 1797868448,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"repairs\": []}",
+              "reasoning": "We need to produce JSON with repairs array. Only one candidate index 0, field to correct temporal_raw. Need to find a shorter contiguous substring of span_text that is the timing phrase on its own. The span_text starts with \"Effective as of the Initial Closing Date, the Seller ...\". The timing phrase is \"Effective as of the Initial Closing Date\". The phrase \"Initial Closing Date\" is not acceptable shape. Need a substring that is a timing phrase on its own, matching supported shapes: within <N> <unit> of <trigger>, by <YYYY-MM-DD>, every <N> <unit>, during <YYYY-MM-DD>..<YYYY-MM-DD>, before <trigger>, after <trigger>. In the text we have \"Effective as of the Initial Closing Date\". That phrase is not one of those shapes. Could we extract \"as of the Initial Closing Date\"? Not matching shapes. \"Initial Closing Date\" alone is not shape. There's no date format. So no shorter substring that matches shapes. The instruction: If no shorter verbatim substring of span_text is a clean timing phrase on its own, omit that candidate from your response entirely. So we must omit candidate entirely, resulting in empty repairs list.\n\nThus output {\"repairs\": []}."
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.115231759,
+          "prompt_tokens": 1965,
+          "prompt_time": 0.024082899,
+          "completion_tokens": 270,
+          "completion_time": 0.431588399,
+          "total_tokens": 2235,
+          "total_time": 0.455671298,
+          "prompt_tokens_details": {
+            "cached_tokens": 1024
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 255
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_ecd4761a2d",
+        "x_groq": {
+          "id": "req_01macmyt4te0pvmde4d6j89yz3",
+          "seed": 847383815
+        },
+        "service_tier": "on_demand"
+      }
+    }
+  ]
+}

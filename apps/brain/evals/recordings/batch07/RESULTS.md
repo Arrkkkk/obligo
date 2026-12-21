@@ -340,3 +340,128 @@ The remaining 9 runs (sessions 4-5: 6 + 3) have **27** calls left
 
 This is arithmetic on observed means, not a forecast. Sub-caps also bind:
 17 for session 4 and 10 for session 5.
+
+## 2026-12-21 — session 4 incident (2026-12-08) and ledger reconciliation (no call)
+
+### Incident (FACT)
+
+- Session 4 (stamp `v0.41`, segments `C02-045`, `C14-044`, 6 runs) started live at
+  **2026-12-08T20:45:26Z**.
+- Five runs were written. Each cassette passes `cassette.verify` at `v0.41` / `v3` /
+  `openai/gpt-oss-120b`. Every response is HTTP 200 with `finish_reason` `stop`, and
+  none is at 3072 completion tokens.
+
+  | cassette | recorded_at (UTC) | calls | completion tokens |
+  | :-- | :-- | --: | :-- |
+  | `C02-045` run1 | 2026-12-08T20:46:08Z | 2 | 889, 327 |
+  | `C14-044` run1 | 2026-12-08T20:48:46Z | 3 | 1679, 1011, 1116 |
+  | `C02-045` run2 | 2026-12-08T20:49:46Z | 1 | 1224 |
+  | `C14-044` run2 | 2026-12-08T20:52:45Z | 3 | 1648, 991, 506 |
+  | `C02-045` run3 | 2026-12-08T20:53:21Z | 1 | 1145 |
+
+- The disk then filled. The recorder died with **`OSError: [Errno 28]`** while
+  saving `C14-044` run 3, after that run's model calls and before its cassette or
+  the ledger were written. The live log of that session no longer exists.
+- **UNCOUNTED SPEND: the crashed run's model calls, 1 to 3** (upper bound 3: the
+  pass's observed per-run maximum and the segment-level repair bound,
+  `MAX_REPAIRS = 2`). They are not in `_spend.json`. The bound assumes no 429
+  retry occurred in that run; with the log gone, this cannot be checked.
+- No earlier hash of the five written cassettes survives. Their integrity rests
+  on the checks above, which were made on 2026-12-21.
+- Between the crash and this entry (13 days), no setting was changed and nothing
+  was retried.
+
+### Rulings (reviewer, 2026-12-21)
+
+- **D1.** Resume `C14-044` run 3 only, at the pre-registered settings. The five
+  written runs are kept and not re-recorded. The resumed run is a fresh run.
+- **D2.** The ledger is reconciled to the cassettes that exist. The crashed run's
+  calls are recorded here as uncounted spend. The 92 cap is checked against the
+  upper bound: ledger + 3.
+- **D3.** Session 5 runs in the same prompt only if session 4 completes cleanly.
+- **D4.** `db8421b` stays unpushed until the pass is complete.
+
+### Ledger
+
+`session4-attempt1` was written with the recorder's own `save_spend()`, called
+from an offline script; no recorder code was edited. It holds
+`recording_calls = 10`, the sum over the five written cassettes. `halted` names
+the crash.
+
+- Ledger total: 65 → **75**. The ledger and the pass's cassettes both sum to 75 calls.
+- True pass spend: **76-78**. The upper bound is **78** (75 + 3).
+- Upper-bound cap arithmetic before any live call: 78, plus the resume run
+  (budget 7 = min(17 − 10, 92 − 75); 3 calls at the repair bound) → 81, plus
+  session 5 (3 runs × 3) → 90 ≤ 92.
+
+## 2026-12-21 — session 4 resumed (D1) and session 5 (stamp v0.38) recorded
+
+### Session 4 resume
+
+- The plan-only table prints `runs 6`, because it multiplies segments by 3.
+  Calling the recorder's own `_already_good` gave 5 SKIP and 1 RECORD
+  (`C14-044` run 3), and the live log shows the same.
+- Effective cap **7** = min(17 − 10, 92 − 75); the sub-cap is not refreshed on
+  resume (§8). Catalogue check: `openai/gpt-oss-120b` PRESENT.
+- `C14-044` run 3 was recorded at 2026-12-21T15:52:02Z: 3 calls, completion tokens
+  1475 / 787 / 548, all `stop`.
+- Ledger `session4-attempt2`: 3 calls. **Session 4 = 13 calls** over 6 runs,
+  equal to the cassettes. The session is complete (6/6). One
+  `compile_quarantine` row was torn down.
+
+### Session 5 (`C22-022`)
+
+- Effective cap **10** = min(10 − 0, 92 − 78). Upper bound before start:
+  78 + 3 uncounted + 10 = 91 ≤ 92. Catalogue check: PRESENT.
+- 3/3 runs, **8 calls**, all `stop`, none at 3072:
+
+  | run | recorded_at (UTC) | calls | completion tokens |
+  | :-- | :-- | --: | :-- |
+  | 1 | 2026-12-21T15:54:08Z | 3 | 1198, 364, 270 |
+  | 2 | 2026-12-21T15:55:20Z | 2 | 894, 459 |
+  | 3 | 2026-12-21T15:57:31Z | 3 | 1259, 479, 477 |
+
+- 3 `compile_quarantine` rows were torn down.
+
+### Figures (real `run_scoring.run()`, as measured)
+
+| | after session 3 | after the pass |
+|---|---|---|
+| criterion 2, in force | 9/27 | **9/28 = 32.1%** |
+| all items (NOT the criterion) | 12/51 | **12/55 = 21.8%** |
+| cassette-unscoreable | 28/79 | **24/79** |
+
+§7's mechanics give in-force 28, all-items 55 and unscoreable 24/79. **That is
+what was observed.** In force, the +1 is `C14-05`. The numerators did not move.
+
+| item | segment | outcome, runs 1/2/3 | failed clauses | known gaps | miss kind |
+|---|---|---|---|---|---|
+| `C02-04` | `C02-045` | MISSED / PARTIAL / PARTIAL (modal PARTIAL, unstable) | `conditions` | `exception_unsupported` | run1 extracted then quarantined, IoU 0.983 |
+| `C14-04` | `C14-044` | MISSED ×3 | none | `action_not_in_taxonomy` | extracted then quarantined ×3, IoU 1.000 |
+| `C14-05` | `C14-044` | MISSED ×3 | none | none | not extracted ×3 |
+| `C22-02` | `C22-022` | MISSED ×3 | none | `relative_trigger_preposition` | extracted then quarantined ×3, IoU 0.942 |
+
+### Hazard readings against the pre-registration's own words (FACT, NOT RULING)
+
+- *Documents with prior quarantines:* the pre-registration says "C02, C22 and E01
+  had none in their recorded runs". **C02 and C22 now have quarantines:**
+  `C02-04` on run 1, and `C22-02` on 3/3. `C14-04` was quarantined on 3/3 (C14
+  had 1 before). The quarantine reasons were not read in this replay.
+- Ceiling responses: none at 3072 in session 4 or session 5.
+- No by-design-zero shape applies to these segments.
+
+### Whole pass
+
+- 13 segments × 3 runs = **39 runs**, all written and verified.
+- Ledger calls: 86 = 31 + 31 + 3 + 13 + 8, equal to the pass's cassette calls.
+  With the uncounted 1-3, true spend is **87-89 of 92**.
+- Calls per run: 86/39 = **2.21** (2.23-2.28 counting the uncounted spend).
+
+The 24 cassette-unscoreable items, by cause (by script):
+
+- **16**: no scoring registry committed for the document (C05 2, C06 3, C10 3,
+  C13 3, C20 1, E08 4);
+- **8**: a cassette stamped at a different guideline version from its item
+  (F16's per-item check: v0.28 ×5, v0.48 ×2, v0.64 ×1).
+
+The drop from 28 to 24 is the four items on these three segments.

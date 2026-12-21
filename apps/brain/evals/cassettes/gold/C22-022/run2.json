@@ -1,0 +1,91 @@
+{
+  "segment_id": "C22-022",
+  "run": 2,
+  "recorded_at": "2026-12-21T15:55:20+00:00",
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_version": "v3",
+  "segment_sha256": "8cd1209681ee49b2f2159fd1bb8d860e46a8665d9c25e26803fa54b2da98e0a8",
+  "guideline_version": "v0.38",
+  "responses": [
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-b5668935-9efc-469e-b79d-bc1084c4edd3",
+        "object": "chat.completion",
+        "created": 1797868484,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"obligations\":[{\"span_text\":\"Effective as of the Initial Closing Date, the Seller hereby grants (and will cause each other Seller Party to grant, following each applicable Closing Date, to the Purchaser Licensees) a perpetual (unless terminated in accordance with Section 4.2(ii)(c)), fully paid-up, royalty-free, worldwide, non-transferable (except as set forth herein), non-exclusive license to use any and all Licensed Trademarks in the Business (including with respect to the Purchaser Licensed Activities), including with respect to all Derivative Works and natural evolutions of such Business, in a manner that is the same or substantially similar to the manner in which the Seller Entities have used the Licensed Trademarks in the Business.\",\"modality\":\"MUST\",\"obligor_alias\":\"Seller\",\"obligee_alias\":\"Purchaser Licensees\",\"action\":\"GRANT\",\"object_class\":\"licensed_trademarks\",\"object_raw_text\":\"any and all Licensed Trademarks\",\"temporal_raw\":\"Effective as of the Initial Closing Date\",\"condition_raws\":[],\"confidence\":0.9}]}",
+              "reasoning": "We need to extract obligations. The segment is a license grant clause. It says \"the Seller hereby grants ... a perpetual ... license to use any and all Licensed Trademarks...\" That's a grant, which is an obligation? It's a permission/grant, not a duty. The clause is stating that the Seller grants a license. That's an action by Seller to give license. It's an obligation to grant? It says \"Effective as of the Initial Closing Date, the Seller hereby grants ... a perpetual ... license\". That's a present grant, not a future duty. It could be considered an obligation: Seller must grant license. Modality: MUST? The language \"hereby grants\" is present, but it's a statement of grant, not a \"shall\". Usually obligations are expressed with \"shall\". Here it's \"grants\". Might still be considered an obligation (the act of granting). But we need to extract candidate obligations. The clause is a license grant, which is a permission to Purchaser, not a duty. The Seller is granting a license, which is a promise to give rights. That is an obligation: Seller must grant license. The modality could be \"MUST\" or \"SHALL\"? The text does not contain \"shall\". It says \"grants\". According to instructions, modality must be one of MUST, MUST_NOT, SHOULD, MAY. Since it's a grant, it's a permission to Purchaser, but the Seller is performing the grant. Could be \"MUST\" because it's a required grant. However, the text doesn't have \"shall\". Might treat as \"MAY\"? No, it's not permission, it's an action. I'd choose \"MUST\". Obligor_alias: \"Seller\". Obligee_alias: \"Purchaser Licensees\"? The phrase: \"to the Purchaser Licensees\". So obligee is \"Purchaser Licensees\". Action: \"GRANT\". Object_class: maybe \"licensed_trademarks\". object_raw_text: \"any and all Licensed Trademarks\". Temporal_raw: \"Effective as of the Initial Closing Date\". That's a timing phrase. Condition_raws: none.\n\nCheck span_text must include leading clause \"Effective as of the Initial Closing Date, the Seller hereby grants (and will cause each other Seller Party to grant, following each applicable Closing Date, to the Purchaser Licensees) a perpetual (unless terminated in accordance with Section 4.2(ii)(c)), fully paid-up, royalty-free, worldwide, non-transferable (except as set forth herein), non-exclusive license to use any and all Licensed Trademarks in the Business (including with respect to the Purchaser Licensed Activities), including with respect to all Derivative Works and natural evolutions of such Business, in a manner that is the same or substantially similar to the manner in which the Seller Entities have used the Licensed Trademarks in the Business.\"\n\nWe need to capture entire clause. That is the span_text. Ensure temporal_raw \"Effective as of the Initial Closing Date\" is substring. Yes.\n\nCondition_raws: none.\n\nNow produce JSON. Include confidence maybe 0.9.\n\nCheck that object_raw_text is literal substring: \"any and all Licensed Trademarks\". Yes.\n\nAction: \"GRANT\". Good.\n\nNow produce JSON."
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.053725569,
+          "prompt_tokens": 1555,
+          "prompt_time": 0.056106903,
+          "completion_tokens": 894,
+          "completion_time": 1.237202707,
+          "total_tokens": 2449,
+          "total_time": 1.29330961,
+          "completion_tokens_details": {
+            "reasoning_tokens": 661
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_e38ea0112b",
+        "x_groq": {
+          "id": "req_01macmzwdhej1sayy5gk1fa8cy",
+          "seed": 1048036029
+        },
+        "service_tier": "on_demand"
+      }
+    },
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-d415014b-5fde-48f9-98ef-87739c38df8c",
+        "object": "chat.completion",
+        "created": 1797868519,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"repairs\": []}",
+              "reasoning": "We need to produce JSON with repairs array. Only one candidate index 0, need to correct temporal_raw field. The failure says UNMAPPABLE_TEMPORAL: the given temporal_raw \"Effective as of the Initial Closing Date\" does not match supported shapes. We need to find a shorter contiguous substring of span_text that is the timing phrase on its own. The span_text includes \"Effective as of the Initial Closing Date, the Seller hereby grants ...\". The phrase \"Effective as of the Initial Closing Date\" is the timing phrase. But it's not one of the supported shapes. We need a shorter substring that is a timing phrase on its own, matching one of the shapes. The supported shapes: \n- 'within <N> <unit> of <trigger>'\n- 'by <YYYY-MM-DD>'\n- 'every <N> <unit>'\n- 'during <YYYY-MM-DD>..<YYYY-MM-DD>'\n- 'before <trigger>' / 'after <trigger>'\n\nWe need a substring that matches one of these shapes. The text \"Initial Closing Date\" maybe could be considered a trigger? The phrase \"by Initial Closing Date\"? Not present. Could we extract \"Initial Closing Date\"? That's a trigger phrase but not preceded by \"by\". The shape \"before <trigger>\" could be \"before Initial Closing Date\". Not present. \"after Initial Closing Date\"? Not present. \"within <N> <unit> of <trigger>\" not present. \"every <N> <unit>\" not present. \"during <YYYY-MM-DD>..<YYYY-MM-DD>\" not present. So there may be no substring that matches. The instruction: If no shorter verbatim substring of span_text is a clean timing phrase on its own, omit that candidate from your response entirely. So we cannot provide a temporal_raw. But we must correct the field. The field is temporal_raw; we could set it to null? The spec: we may return temporal_raw only when a candidate's diagnostic asks you to, and then you may only shorten it. If no shorter substring, omit that candidate from response entirely. So we should not include this candidate in repairs. Therefore output {\"repairs\": []}."
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.115264418,
+          "prompt_tokens": 1904,
+          "prompt_time": 0.046049568,
+          "completion_tokens": 459,
+          "completion_time": 0.682313712,
+          "total_tokens": 2363,
+          "total_time": 0.72836328,
+          "completion_tokens_details": {
+            "reasoning_tokens": 444
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_dff30e9dc3",
+        "x_groq": {
+          "id": "req_01macn0zate40vtt35jqz8vpvq",
+          "seed": 821536891
+        },
+        "service_tier": "on_demand"
+      }
+    }
+  ]
+}

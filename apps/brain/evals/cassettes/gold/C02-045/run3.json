@@ -1,0 +1,51 @@
+{
+  "segment_id": "C02-045",
+  "run": 3,
+  "recorded_at": "2026-12-08T20:53:21+00:00",
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_version": "v3",
+  "segment_sha256": "129acdf55d8b58eeb37459ca07d4810ff2540aed5f3fb2dff9bc699785d802d3",
+  "guideline_version": "v0.41",
+  "responses": [
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-53c11143-78e4-408d-afea-2a527b30eac9",
+        "object": "chat.completion",
+        "created": 1796763201,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"obligations\":[{\"span_text\":\"(b) Except where AMAG is required by Applicable Law to account for any VAT to the applicable Governmental Authority, Antares shall be solely responsible for the timely payment of all such VAT and taxes to the applicable Governmental Authority\",\"modality\":\"MUST\",\"obligor_alias\":\"Antares\",\"obligee_alias\":\"the applicable Governmental Authority\",\"action\":\"PAY\",\"object_class\":\"vat_and_taxes\",\"object_raw_text\":\"all such VAT and taxes\",\"temporal_raw\":null,\"condition_raws\":[\"Except where AMAG is required by Applicable Law to account for any VAT to the applicable Governmental Authority\"],\"confidence\":0.95}]}",
+              "reasoning": "We need to extract obligations. The segment:\n\n\"(b) Except where AMAG is required by Applicable Law to account for any VAT to the applicable Governmental Authority, Antares shall be solely responsible for the timely payment of all such VAT and taxes to the applicable Governmental Authority\"\n\nWe need to identify obligation-bearing clause. It says \"Antares shall be solely responsible for the timely payment of all such VAT and taxes to the applicable Governmental Authority\". That's an obligation: Antares must be responsible for timely payment. Modality: \"shall\" => MUST. Obligor_alias: \"Antares\". Obligee_alias: maybe the Governmental Authority? The clause says payment to the applicable Governmental Authority, but the obligation is to pay to that authority. The obligee is the authority? Usually the party receiving payment is the authority. The phrase \"to the applicable Governmental Authority\" indicates direction. So obligee_alias: \"the applicable Governmental Authority\". Must be exact substring from span_text. The phrase appears as \"the applicable Governmental Authority\". Yes.\n\nAction: \"PAY\". The governing verb is \"shall be solely responsible for the timely payment\". The verb is \"PAY\". Could also be \"BE RESPONSIBLE\". But we need a verb. The main action is payment. So action: \"PAY\". object_class: maybe \"vat_and_taxes\". object_raw_text: \"all such VAT and taxes\". Temporal_raw: \"the timely payment\" includes \"timely\". But \"timely\" is an adjective, not a time phrase. There's no explicit deadline like \"within X days\". So temporal_raw null.\n\nCondition_raws: There's a leading clause: \"Except where AMAG is required by Applicable Law to account for any VAT to the applicable Governmental Authority\". That's a condition. It starts with \"Except where\". That's a conditional phrase. Should be included in condition_raws list as literal substring. Must be exact substring from span_text. So condition_raws: [\"Except where AMAG is required by Applicable Law to account for any VAT to the applicable Governmental Authority\"].\n\nNow need span_text: Must include the leading clause if we include condition. The condition is part of the sentence before the main clause. The whole sentence is:\n\n\"(b) Except where AMAG is required by Applicable Law to account for any VAT to the applicable Governmental Authority, Antares shall be solely responsible for the timely payment of all such VAT and taxes to the applicable Governmental Authority\"\n\nWe need to include the entire clause as span_text. Should we include the \"(b) \"? The segment includes \"(b) \" at start. That's part of the text. Should we include it? It's part of the clause. The obligation is within the sentence after the leading clause. The \"(b)\" is just a label. It is part of the text. Including it is okay. The span_text must be exact substring. Let's include the whole sentence as is, including the leading \"(b) \" and the comma after the condition. So span_text = \"(b) Except where AMAG is required by Applicable Law to account for any VAT to the applicable Governmental Authority, Antares shall be solely responsible for the timely payment of all such VAT and taxes to the applicable Governmental Authority\"\n\nMake sure no trailing spaces. That's the span.\n\nNow fill fields.\n\nmodality: \"MUST\" (since \"shall\").\n\nobligor_alias: \"Antares\" (exact substring).\n\nobligee_alias: \"the applicable Governmental Authority\". Must be exact substring. In span_text appears twice: \"the applicable Governmental Authority\". Yes.\n\naction: \"PAY\". Uppercase.\n\nobject_class: maybe \"vat_and_taxes\". Use snake_case. \"vat_and_taxes\". object_raw_text: \"all such VAT and taxes\". Must be exact substring. In span_text: \"all such VAT and taxes\". Yes.\n\ntemporal_raw: null (no explicit time phrase). Could we consider \"timely\" as temporal? It's an adjective, not a phrase. The rule expects something like \"within 30 days\". So null.\n\ncondition_raws: list with the leading clause. Must be exact substring. The clause includes \"Except where AMAG is required by Applicable Law to account for any VAT to the applicable Governmental Authority\". That's exactly in span_text before the comma. Yes.\n\nNow confidence: we need to include confidence field. The example includes confidence. The spec didn't explicitly require confidence but examples have it. The shape includes confidence. So we must include confidence. Provide a numeric value, e.g., 0.95.\n\nNow produce JSON with obligations list.\n\nCheck that all substrings are present in span_text.\n\n- \"Antares\" present.\n- \"the applicable Governmental Authority\" present (twice). Good.\n- \"all such VAT and taxes\" present.\n- Condition substring present.\n\nNow produce JSON compact.\n\n"
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.1659739,
+          "prompt_tokens": 1455,
+          "prompt_time": 0.113289797,
+          "completion_tokens": 1145,
+          "completion_time": 2.40563084,
+          "total_tokens": 2600,
+          "total_time": 2.518920637,
+          "completion_tokens_details": {
+            "reasoning_tokens": 994
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_4a7bb72c24",
+        "x_groq": {
+          "id": "req_01m9bpx8wze2cszp44ys0w3cen",
+          "seed": 754251912
+        },
+        "service_tier": "on_demand"
+      }
+    }
+  ]
+}

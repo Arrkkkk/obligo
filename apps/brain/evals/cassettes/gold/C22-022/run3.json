@@ -1,0 +1,137 @@
+{
+  "segment_id": "C22-022",
+  "run": 3,
+  "recorded_at": "2026-12-21T15:57:31+00:00",
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_version": "v3",
+  "segment_sha256": "8cd1209681ee49b2f2159fd1bb8d860e46a8665d9c25e26803fa54b2da98e0a8",
+  "guideline_version": "v0.38",
+  "responses": [
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-e5d2417b-9a0f-4a01-8a21-c11082624f80",
+        "object": "chat.completion",
+        "created": 1797868556,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"obligations\":[{\"span_text\":\"Effective as of the Initial Closing Date, the Seller hereby grants (and will cause each other Seller Party to grant, following each applicable Closing Date, to the Purchaser Licensees) a perpetual (unless terminated in accordance with Section 4.2(ii)(c)), fully paid-up, royalty-free, worldwide, non-transferable (except as set forth herein), non-exclusive license to use any and all Licensed Trademarks in the Business (including with respect to the Purchaser Licensed Activities), including with respect to all Derivative Works and natural evolutions of such Business, in a manner that is the same or substantially similar to the manner in which the Seller Entities have used the Licensed Trademarks in the Business.\",\"modality\":\"MUST\",\"obligor_alias\":\"the Seller\",\"obligee_alias\":\"the Purchaser Licensees\",\"action\":\"GRANT\",\"object_class\":\"licensed_trademarks\",\"object_raw_text\":\"any and all Licensed Trademarks\",\"temporal_raw\":\"Effective as of the Initial Closing Date\",\"condition_raws\":[],\"confidence\":0.9}]}",
+              "reasoning": "We need to extract obligations. The segment is a license grant clause. It says \"the Seller hereby grants ... a perpetual ... license to use any and all Licensed Trademarks...\" That's an obligation? It's a grant, which is a promise to give license. That is an obligation of Seller to grant license. So we can extract that.\n\nWe need span_text: must include any leading clause that sets timing, conditions. The clause starts with \"(i) License Grant. Effective as of the Initial Closing Date, the Seller hereby grants (and will cause each other Seller Party to grant, following each applicable Closing Date, to the Purchaser Licensees) a perpetual (unless terminated in accordance with Section 4.2(ii)(c)), fully paid-up, royalty-free, worldwide, non-transferable (except as set forth herein), non-exclusive license to use any and all Licensed Trademarks in the Business (including with respect to the Purchaser Licensed Activities), including with respect to all Derivative Works and natural evolutions of such Business, in a manner that is the same or substantially similar to the manner in which the Seller Entities have used the Licensed Trademarks in the Business.\"\n\nWe need to capture the whole sentence. It includes \"Effective as of the Initial Closing Date,\" as a temporal clause. So temporal_raw = \"Effective as of the Initial Closing Date\". Must be literal substring of span_text. So include that.\n\nObligor_alias: \"the Seller\". Must appear exactly as in span_text. It appears as \"the Seller\". Also later \"Seller Entities\" but primary is \"the Seller\". Obligee_alias: \"the Purchaser Licensees\"? Actually the license is to \"the Purchaser Licensees\". The phrase \"to the Purchaser Licensees\" appears inside parentheses. So obligee_alias = \"the Purchaser Licensees\". Must be exact substring.\n\nAction: \"GRANT\". Upper case.\n\nObject_class: maybe \"licensed_trademarks\". object_raw_text: \"any and all Licensed Trademarks\". That's literal.\n\nTemporal_raw: \"Effective as of the Initial Closing Date\". Condition_raws: maybe none. There's a condition \"unless terminated in accordance with Section 4.2(ii)(c)\" inside parentheses after \"perpetual\". That's a condition phrase but it's not an \"if\" clause. The rule says condition_raws are literal \"if\"-type conditional phrases. This is \"unless terminated...\", not \"if\". So we may leave condition_raws empty.\n\nModality: \"MUST\"? The clause says \"the Seller hereby grants\". That's a present grant, not necessarily \"must\". It's a present grant, but it's a promise. Usually modality is \"MUST\". The instruction says choose best guess among MUST, MUST_NOT, SHOULD, MAY. Since it's a grant, it's an obligation to grant. So \"MUST\". Could also be \"SHALL\". But we map to MUST.\n\nConfidence: we need to include confidence field? The example includes confidence. The spec didn't mention confidence explicitly but examples have it. The required shape includes fields: span_text, modality, obligor_alias, obligee_alias, action, object_class, object_raw_text, temporal_raw, condition_raws. The example also includes \"confidence\". The spec didn't list confidence but examples have it. Should we include confidence? Probably yes, as it's part of expected output. The spec says \"respond with a single JSON object of exactly this shape (illustrative values shown, always return real data or an empty list): {\"obligations\": [{... \"confidence\": 0.9}]}\". So include confidence.\n\nThus produce JSON with one obligation.\n\nCheck that all substrings are verbatim.\n\nSpan_text: include everything from \"Effective as of the Initial Closing Date, the Seller hereby grants (and will cause each other Seller Party to grant, following each applicable Closing Date, to the Purchaser Licensees) a perpetual (unless terminated in accordance with Section 4.2(ii)(c)), fully paid-up, royalty-free, worldwide, non-transferable (except as set forth herein), non-exclusive license to use any and all Licensed Trademarks in the Business (including with respect to the Purchaser Licensed Activities), including with respect to all Derivative Works and natural evolutions of such Business, in a manner that is the same or substantially similar to the manner in which the Seller Entities have used the Licensed Trademarks in the Business.\"\n\nMake sure we include the leading \"(i) License Grant.\"? That's a heading, not part of sentence. The sentence starts after that. The heading may be separate. The clause includes \"(i) License Grant. Effective as of the Initial Closing Date, the Seller hereby grants ...\". The heading is separate. The sentence includes \"Effective as of the Initial Closing Date, the Seller hereby grants ...\". So span_text should start at \"Effective as of the Initial Closing Date, the Seller hereby grants ...\" and end at the period after \"Business.\".\n\nMake sure we include the parentheses correctly.\n\nNow produce JSON.\n\n"
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.180795673,
+          "prompt_tokens": 1557,
+          "prompt_time": 0.05608762,
+          "completion_tokens": 1259,
+          "completion_time": 1.695906217,
+          "total_tokens": 2816,
+          "total_time": 1.751993837,
+          "completion_tokens_details": {
+            "reasoning_tokens": 1024
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_af78941f80",
+        "x_groq": {
+          "id": "req_01macn221fejtr4r5dqkpybrth",
+          "seed": 2016307917
+        },
+        "service_tier": "on_demand"
+      }
+    },
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-0646ec1c-cd6d-4d99-823b-3288bd917671",
+        "object": "chat.completion",
+        "created": 1797868615,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"repairs\":[{\"index\":0,\"temporal_raw\":\"Initial Closing Date\"}]}",
+              "reasoning": "We need to produce JSON repairs array. Only one candidate index 0, field to correct: temporal_raw. Need to provide a shorter contiguous substring of span_text that is the timing phrase on its own. The original temporal_raw is \"Effective as of the Initial Closing Date\". We need a substring that is a timing phrase matching supported shapes? Actually the rule: must be a contiguous substring of span_text containing just the timing phrase itself and nothing else. It does not need to match the five shapes? The diagnostic says UNMAPPABLE_TEMPORAL because it doesn't match shapes. But we can provide a shorter substring that is the timing phrase on its own. The phrase \"Effective as of the Initial Closing Date\" is already a timing phrase but not matching shapes. Could we extract \"the Initial Closing Date\"? That's a timing phrase maybe matches shape? Not exactly. The supported shapes: 'within <N> <unit> of <trigger>', 'by <YYYY-MM-DD>', 'every <N> <unit>', 'during <YYYY-MM-DD>..<YYYY-MM-DD>', or 'before <trigger>' / 'after <trigger>'. \"the Initial Closing Date\" is a trigger maybe? Could be \"Initial Closing Date\". That could be used as a trigger phrase. The shape \"after <trigger>\" or \"before <trigger>\" but we don't have \"after\". So maybe we can extract \"Initial Closing Date\". That's a contiguous substring. It is a timing phrase? It's a date reference. Might be acceptable as a trigger phrase. The rule: \"If no shorter verbatim substring of span_text is a clean timing phrase on its own, omit that candidate\". We have \"Initial Closing Date\". That's a phrase that could be considered a timing phrase. It's contiguous. So we can set temporal_raw to \"Initial Closing Date\". That is a substring of span_text. It is just the phrase. That should satisfy.\n\nWe must output JSON with fields: index, temporal_raw. Only include corrected fields. So:\n\n{\n \"repairs\": [\n   {\n     \"index\": 0,\n     \"temporal_raw\": \"Initial Closing Date\"\n   }\n ]\n}\n\nMake sure JSON compact, no extra spaces? It's okay.\n\nReturn exactly that."
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.114949493,
+          "prompt_tokens": 1890,
+          "prompt_time": 0.021816557,
+          "completion_tokens": 479,
+          "completion_time": 0.671122146,
+          "total_tokens": 2369,
+          "total_time": 0.692938703,
+          "prompt_tokens_details": {
+            "cached_tokens": 1024
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 452
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_dff30e9dc3",
+        "x_groq": {
+          "id": "req_01macn3wq3envsbykdt6vzyd1g",
+          "seed": 766905030
+        },
+        "service_tier": "on_demand"
+      }
+    },
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-48da6e67-4309-47d2-bc0d-ff606a7b5fda",
+        "object": "chat.completion",
+        "created": 1797868650,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"repairs\":[{\"index\":0,\"temporal_raw\":\"Effective as of the Initial Closing Date\"}]}",
+              "reasoning": "We need to produce JSON with repairs array. Only one candidate index 0, field to correct temporal_raw. Need to provide a shorter contiguous substring of span_text that is the timing phrase on its own. The span_text includes \"Effective as of the Initial Closing Date, the Seller hereby grants ...\". The timing phrase is \"Effective as of the Initial Closing Date\". The phrase \"Initial Closing Date\" alone is not acceptable because not matching shapes. Need a substring that is a timing phrase on its own. Could be \"Effective as of the Initial Closing Date\". That's a contiguous substring? Yes appears at start: \"Effective as of the Initial Closing Date\". That is a timing phrase. It is longer than just \"Initial Closing Date\". The diagnostic says \"If a SHORTER contiguous substring of span_text is the timing phrase on its own, return exactly that substring\". The original temporal_raw was \"Initial Closing Date\". That's not acceptable. We need a shorter substring that is the timing phrase on its own. \"Effective as of the Initial Closing Date\" is longer than original but still a substring. The rule says \"SHORTER contiguous substring of span_text\". Shorter relative to what? It says \"If a SHORTER contiguous substring of span_text is the timing phrase on its own\". The original temporal_raw is \"Initial Closing Date\". That's a substring. But it's not a timing phrase shape. We need a substring that qualifies as a timing phrase. The phrase \"Effective as of the Initial Closing Date\" is a timing phrase. Is it shorter than the whole span_text? Yes, the whole span_text is long. So it's acceptable. Must be contiguous and verbatim. So we set temporal_raw to \"Effective as of the Initial Closing Date\". Ensure no extra spaces. The span_text includes that exact phrase at start. Let's verify: span_text starts with \"Effective as of the Initial Closing Date, the Seller...\". So substring \"Effective as of the Initial Closing Date\" matches characters up to before comma. Good.\n\nNow produce JSON: {\"repairs\":[{\"index\":0,\"temporal_raw\":\"Effective as of the Initial Closing Date\"}]}\n\nOnly include corrected field. No other fields. Ensure compact JSON."
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.115197704,
+          "prompt_tokens": 1890,
+          "prompt_time": 0.022937293,
+          "completion_tokens": 477,
+          "completion_time": 0.696235363,
+          "total_tokens": 2367,
+          "total_time": 0.719172656,
+          "prompt_tokens_details": {
+            "cached_tokens": 1024
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 446
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_ecd4761a2d",
+        "x_groq": {
+          "id": "req_01macn4zfjehmt6qc73hhbvvmh",
+          "seed": 1155849383
+        },
+        "service_tier": "on_demand"
+      }
+    }
+  ]
+}

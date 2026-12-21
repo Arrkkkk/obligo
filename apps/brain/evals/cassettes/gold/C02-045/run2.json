@@ -1,0 +1,51 @@
+{
+  "segment_id": "C02-045",
+  "run": 2,
+  "recorded_at": "2026-12-08T20:49:46+00:00",
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_version": "v3",
+  "segment_sha256": "129acdf55d8b58eeb37459ca07d4810ff2540aed5f3fb2dff9bc699785d802d3",
+  "guideline_version": "v0.41",
+  "responses": [
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-e2d04b30-59ff-487d-b449-8045b373de20",
+        "object": "chat.completion",
+        "created": 1796762985,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"obligations\":[{\"span_text\":\"(b) Except where AMAG is required by Applicable Law to account for any VAT to the applicable Governmental Authority, Antares shall be solely responsible for the timely payment of all such VAT and taxes to the applicable Governmental Authority\",\"modality\":\"MUST\",\"obligor_alias\":\"Antares\",\"obligee_alias\":\"the applicable Governmental Authority\",\"action\":\"PAY\",\"object_class\":\"vat_and_taxes\",\"object_raw_text\":\"all such VAT and taxes\",\"temporal_raw\":null,\"condition_raws\":[\"Except where AMAG is required by Applicable Law to account for any VAT to the applicable Governmental Authority\"],\"confidence\":0.9}]}",
+              "reasoning": "We need to extract obligations. The segment:\n\n\"(b) Except where AMAG is required by Applicable Law to account for any VAT to the applicable Governmental Authority, Antares shall be solely responsible for the timely payment of all such VAT and taxes to the applicable Governmental Authority\"\n\nWe need to identify obligation-bearing clause. It says \"Antares shall be solely responsible for the timely payment of all such VAT and taxes to the applicable Governmental Authority\". That's an obligation (MUST). The leading clause \"Except where AMAG is required by Applicable Law to account for any VAT to the applicable Governmental Authority,\" is a condition? It's a \"Except where\" clause, which is a condition. Should be captured as condition_raws: \"Except where AMAG is required by Applicable Law to account for any VAT to the applicable Governmental Authority\". The span_text must include that leading clause because it's part of the condition. So span_text should be the whole sentence: \"Except where AMAG is required by Applicable Law to account for any VAT to the applicable Governmental Authority, Antares shall be solely responsible for the timely payment of all such VAT and taxes to the applicable Governmental Authority\"\n\nMake sure punctuation matches. The segment includes \"(b) \" at start. Should we include that? The clause starts with \"(b)\". The obligation clause includes that. The leading clause includes \"(b)\". Should we include \"(b)\"? It's part of the text. The obligation is after that. The condition phrase includes \"Except where AMAG is required by Applicable Law to account for any VAT to the applicable Governmental Authority\". That is a condition. The temporal_raw: \"timely\" maybe not a deadline phrase. \"timely payment\" is not a temporal phrase like \"within X\". So temporal_raw null.\n\nObligor_alias: \"Antares\". Obligee_alias: maybe none? The clause says \"to the applicable Governmental Authority\". That's a direction of payment, not necessarily an obligee. The obligation is to pay to the Governmental Authority. The obligee could be \"the applicable Governmental Authority\". The phrase \"to the applicable Governmental Authority\" indicates the party receiving payment. So we can set obligee_alias as \"the applicable Governmental Authority\". Must be literal substring. In span_text, it's \"the applicable Governmental Authority\". Yes.\n\nAction: \"PAY\". The governing verb is \"payment\". The verb \"shall be solely responsible for the timely payment\". The action could be \"PAY\". Use upper case.\n\nobject_class: maybe \"vat_and_taxes\". object_raw_text: \"all such VAT and taxes\". That's literal.\n\nCondition_raws: list with the leading clause. Must be literal substring. Include the phrase exactly as appears: \"Except where AMAG is required by Applicable Law to account for any VAT to the applicable Governmental Authority\". Ensure it's exactly substring. In span_text, after the leading clause there is a comma. The condition phrase ends before the comma. So include that phrase without trailing comma.\n\nNow modality: \"MUST\". Since \"shall be solely responsible\" indicates must. So modality \"MUST\".\n\nConfidence: we need to include confidence field? The spec examples include confidence. The required fields: span_text, modality, obligor_alias, obligee_alias, action, object_class, object_raw_text, temporal_raw, condition_raws. The example also includes confidence. The spec didn't explicitly require confidence, but examples include it. The instruction says \"For each candidate obligation you find, extract:\" list of fields, not including confidence. But examples include confidence. Probably we should include confidence field as optional? The spec didn't mention confidence as required, but examples have it. Safer to include confidence with a value like 0.9. The downstream may ignore extra fields? Might be okay. But to be safe, include confidence.\n\nNow construct JSON.\n\nCheck span_text includes condition phrase exactly. Let's write:\n\n\"Except where AMAG is required by Applicable Law to account for any VAT to the applicable Governmental Authority, Antares shall be solely responsible for the timely payment of all such VAT and taxes to the applicable Governmental Authority\"\n\nMake sure no extra spaces. The original segment includes \"(b) \" before. Should we include \"(b)\"? The clause starts with \"(b)\". The condition phrase includes \"(b) Except where...\"? Actually the segment: \"(b) Except where AMAG is required by Applicable Law to account for any VAT to the applicable Governmental Authority, Antares shall be solely responsible for the timely payment of all such VAT and taxes to the applicable Governmental Authority\"\n\nThus the span_text could include \"(b) \" as part. The condition phrase would then be \"(b) Except where...\"? The condition phrase should be literal substring. The phrase \"Except where AMAG is required by Applicable Law to account for any VAT to the applicable Governmental Authority\" appears after \"(b) \". So if we include \"(b) \" in span_text, the condition phrase still matches because it's substring without \"(b)\". That's fine. Condition_raws must be substring of span_text. It is.\n\nThus span_text includes \"(b) \" at start.\n\nNow object_raw_text: \"all such VAT and taxes\". That's substring.\n\nNow produce JSON.\n\n"
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.318707687,
+          "prompt_tokens": 1453,
+          "prompt_time": 0.07131058,
+          "completion_tokens": 1224,
+          "completion_time": 2.545605723,
+          "total_tokens": 2677,
+          "total_time": 2.616916303,
+          "completion_tokens_details": {
+            "reasoning_tokens": 1073
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_02b0d31eca",
+        "x_groq": {
+          "id": "req_01m9bpppabe81rnzegye4marjt",
+          "seed": 414895528
+        },
+        "service_tier": "on_demand"
+      }
+    }
+  ]
+}
