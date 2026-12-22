@@ -648,6 +648,30 @@ Moved verbatim from `CLAUDE.md` on 2026-12-07 to bring that file under its conte
     - H4, drop all 13: `9/23`, `12/42`.
     - H1 and H2 conflict with guideline §5 (*"a successfully typechecked obligation, the only kind that can score `FULLY_CORRECT`"*). H3 and H4 conflict with §9.1's scoping by tag KIND unless the items are tagged. All remain far below the ≥ 80% target.
   - **Queued for the freeze pass (not decided):** whether to tag the five untagged cause-A items. A dated pointer is appended to guideline §10.1 F41, and a cross-reference to F25; F39 is untouched. Related unruled rows: F25 (untagged, unrepresentable `DURING`-type temporals; named items `C04-15`, `C10-03`, `C17-03`), F39 (names `C14-11`), F41 (an unnamed `BY` gap causing quarantines).
+- **2026-12-23 — CORRECTION TO THE 2026-12-22 ENTRY ABOVE, AND A READ-ONLY AUDIT OF GOLD ITEMS WHOSE SPAN CARRIES A TIMING PHRASE BUT WHOSE GOLD TEMPORAL IS NULL. NO RULING; NO SCORER, ITEM OR TAG CHANGE; GUIDELINE STAYS v0.68. Docs-only (+0 tests); NOT dispatched (2026-09-26 convention).**
+  - **Correction (fact):** the entry above says "Related unruled rows: F25 …, F39 …, F41 …". That is **wrong for F25 and F39**.
+    - **F25 is RULED.** Its row reads *"RULED 2026-10-10 — NARROW, NO TAG MINTED"* and states that *"an untagged item is a scoreable item"*.
+    - **F39 is ruled:** case-law only, no §2 amendment.
+    - **F41 is not affected.** Its question, whether to tag the five untagged items `C02-06`, `C04-18`, `C14-04`, `C14-10` and `C14-11`, remains queued for the freeze pass.
+    - The entry above is left as written; this text is the correction.
+  - **Audit (fact; read-only; scratchpad `tnull/`, not committed):** of the 79 locked items, **five** have a specific timing phrase, gold temporal null and no timing tag:
+    - `C04-14`: not in force (`compound_action`);
+    - `C04-15`, `C17-03`, `C14-11`: in force, scored, `MISSED`;
+    - `C10-03`: in force, unscoreable (no C10 registry).
+  - **Why those nulls (fact):** they apply guideline §8.6.1 (added v0.52, line 5441): *"null marks what the IR cannot REPRESENT, never what the classifier cannot REACH"*.
+    - All five were annotated at v0.65 or v0.68, after §8.6.1. Their notes cite it, and `C04-15`, `C17-03` and `C14-11` cite `C04-14` as precedent.
+    - The §3.7 block is byte-identical (hash `d4ade96fb7`) at v0.41, v0.48, v0.53, v0.65, v0.68 and HEAD.
+    - The §8 "during the Term" row dates from `adc6caf` (2026-08-18, v0.6).
+    - **Whether §8.6.1 squares with §3.7's "only when the obligation genuinely carries no timing phrase" is a question for the guideline text, not settled by the data.**
+  - **Items that are not clear members:**
+    - `C14-10`: its phrase modifies "the Forecast", not the purchase.
+    - `C11-02`, `C04-02` and `C20-01`: the phrase sits inside an annotated condition.
+  - **Unsettled:** `C04-14`'s notes say a one-slot `DURING "the Term…"` is REJECTED by the grammar. This stays unsettled until the classifier-versus-spec brief reads each layer.
+  - **Hypothetical, not a forecast, not a recommendation, no tag added:**
+    - If the scored in-force class-(d) items carried a timing tag of an excluding kind (`REPRESENTATIONAL`, `REACHABILITY` or `WITHHELD_VALUE`), the in-force figure would read `9/25 = 36.0%`.
+    - Including the scored in-force class-(e) items (`C04-02`, `C14-10`): `9/23 = 39.1%`.
+    - `CORPUS_DEFECT` and `ANNOTATION_CONVENTION` do not exclude: `9/28`.
+    - All-items stays `12/55` in every case.
 
 - **§10.1 F31's CONSOLIDATION PASS IS EXECUTED AND DISCHARGED, 2026-10-06, guideline v0.66 (§10.3) — AND ITS STRATUM-ARTIFACT VERDICT IS `NOT MEASURABLE FROM THIS SET`, WHICH F31 PRE-DECLARED A LEGITIMATE VERDICT RATHER THAN A FAILURE TO REACH ONE. NO ITEM ADDED (the set stays at 60), NO ITEM RESTAMPED, NO CASSETTE STALED, NO ANNOTATION RULE CHANGED, AND NO PUBLISHED FIGURE MOVED — in-force criterion 2 `5/10 = 50.0%`, all-items `7/15 = 46.7%`, `K` `14/32`, `A` `7/27`, confirmed by a real `run_scoring.run()` BEFORE AND AFTER rather than hand-computed.** Screens preserved at `apps/brain/evals/goldens/holdout/consolidation/`; 16 new tests at `apps/brain/tests/evals/test_consolidation_f31.py`. **NO BATCH WAS DRAWN and F31(1)/(4) stand** — the Tier-B `v4` probe remains the gate on further conditions-heavy annotation, and seed and stratum split remain the reviewer's with **no ratio supplied here to inherit**.
   - **THE UNATTRIBUTABLE COUNT WAS COMPUTED AND REPORTED BEFORE ANY SPLIT, as F31(e) requires, and the gate fires under BOTH defensible readings of F31's own attribution criterion: 14 of 32 by item/segment LOCUS and 22 of 32 by the stricter OPENED-BY-DRAFTING-WORK test, against a `> 10` threshold fixed before the count was known.** The two readings are **not nested** — `F13` is attributable under one and not the other — so "both agree" is two measurements, not one stated twice. The measured population is the queue **as it stood when the pass ran** (F1–F32); `F33`, which the pass itself opened, is **excluded in code and gated**, because counting a pass's own output in its own denominator is circular.
