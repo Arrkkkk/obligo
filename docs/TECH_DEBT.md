@@ -672,6 +672,55 @@ Moved verbatim from `CLAUDE.md` on 2026-12-07 to bring that file under its conte
     - Including the scored in-force class-(e) items (`C04-02`, `C14-10`): `9/23 = 39.1%`.
     - `CORPUS_DEFECT` and `ANNOTATION_CONVENTION` do not exclude: `9/28`.
     - All-items stays `12/55` in every case.
+- **2026-12-23 — READ-ONLY BRIEF: THE COMPILER'S TEMPORAL CLASSIFIER VERSUS THE IR v1 SPEC. FACT ONLY. No ruling made, no code, spec, grammar, classifier, scorer, item or tag change; guideline stays v0.68; scratch files (scratchpad `cls/`) not committed; not dispatched (docs-only, +0 tests). No fix is proposed here.**
+  - **Layers per form** (`obligation.lark` / `ast.py` / `typecheck.py` / `ir_compile.py` regex):
+    - BY: `:93` / `:143` / `:159-161` / `:124`
+    - WITHIN: `:94` / `:151` / `:163-168` / `:100`
+    - EVERY: `:107` / `:164` / `:170-174` / `:112`
+    - DURING: `:109` / `:172` / `:176-178` / `:120`
+    - RELATIVE: `:110` / `:187` / — / `:123`
+    - Every one of the 64 `UNMAPPABLE_TEMPORAL` records fails because no regex in `_classify_temporal` (`:197`) matches, and `:245-246` raises.
+  - **Where each phrase stops** (checked against known-answer cases first):
+    - **One-slot `DURING` ("during the Term"):** the GRAMMAR rejects it, so the classifier is not the only constraint. Two different aliases parse, and the same alias twice parses; the classifier rejects all of these.
+    - **`BY` with a defined-term date** ("on the Delivery Date", "Due Date"): only the classifier stops it. The grammar accepts `BY "the Delivery Date"`, and the typechecker records an unresolved alias in `missing_fields`.
+    - **`WITHIN` with "twelve (12) months", "calendar days", "following"/"from":** only the classifier stops these phrases. A word numeral or a "calendar" unit would also fail the grammar if passed through as written; `12mo` parses.
+    - Under the relaxations, the binding constraint for `C04-15`, `C14-04` and `C17-02` is the grammar's action taxonomy: `SUPPLY`/`PURCHASE`, `COMPLETE` and `OBTAIN` are not in it.
+  - **The 64 records by type.** The types overlap rather than partition the 20 items (`C14-11` is in two). Counts are items / item-runs / records:
+    - PERIOD_DURING_OR_FOR_THE: 4/15/20 (in force: `C04-15`, `C14-10`, `C14-11`, `C17-03`)
+    - DEFINED_DATE_TERM_NOT_BY: 5/14/14 (in force: `C04-03`)
+    - REDACTED_VALUE: 3/9/9
+    - OTHER: 5/9/9
+    - UNTIL_EVENT: 2/4/4
+    - VAGUE_PROMPTLY: 2/4/4
+    - DEFINED_TERM_PERIOD: 2/4/4 (in force: `C11-02` stale stamp, `C14-11`)
+  - **Replay validity (from code):**
+    - `cassette.verify` (`cassette.py:88-111`) checks only the segment sha256, `model_id`, `prompt_version` and `guideline_version`. No code is hashed.
+    - The player serves responses by order only and never checks what was asked (`:157-168`).
+    - Leftover recorded responses make `assert_fully_consumed` raise `CassetteUnderflow` (`:173-180`). The module docstring says such a case "invalidates the replay while looking like a clean run". So any classifier change that lets a quarantined candidate compile makes those cassettes fail strict replay, and measuring it would need a re-record.
+    - The request sends temperature 0.0 (`v3.yaml:33`, `groq.py:64`) with no seed. Guideline line 3069 records an unstable 2:1 on byte-identical input at temperature 0.
+  - **In-memory counterfactual.** Three relaxations were tried, each separately: (i) `DURING` alias endpoints; (ii) `BY` defined-term date without "by"; (iii) `WITHIN` word numerals, "calendar", "following"/"from". They ran in a scratch process with the underflow check disabled and logged.
+    - **In force stays `9/28` and all-items `12/55` under EACH single relaxation.**
+    - **The combined-patch run was stopped by the reviewer and not restarted, so that row is UNMEASURED.**
+    - Newly compiled items, each still failing at least one other clause:
+      - `C17-03`: MISSED → PARTIAL (obligee on run 1; temporal)
+      - `C04-03`: MISSED → PARTIAL (obligor, object_class, temporal)
+      - `C22-02`: MISSED → PARTIAL (action and others)
+      - `E03-01`: run 1 PARTIAL
+    - None would flip regardless of gold temporal. `C14-10` and `C14-11` are untouched by any patch.
+    - Underflowed item-runs per patch:
+      - (i): 3 of `C17-006`
+      - (ii): 3 `C04-087`, 3 `C22-022`, 2 `E03-005`, 3 `C03-192`, 1 `C14-044`
+      - (iii): 1 `C11-094`, 3 `E02-006`
+    - **These replays are NOT valid evidence by the harness's own rule.**
+    - Patch (ii) was broader than the task's wording: it also fired on "on an annual basis", "on call twenty-four (24) hours a day" and "at each regularly scheduled meeting", each of which failed to parse.
+  - **Correction:** a prior brief said the spec allows "during the Term" and only the classifier rejects it.
+    - That is true for `BY` and `WITHIN` phrases, but NOT for one-slot `DURING`, which the grammar also rejects.
+    - The spec's example text and its own `{start, end}` interval form sit uneasily. Whether the spec intends alias endpoints is NOT settled by the data.
+  - **What the data cannot say:**
+    - what a live re-record would produce;
+    - whether patched replays count as evidence (by the harness rule they do not);
+    - the combined patch's figures;
+    - phrasings that occur only in never-recorded segments.
 
 - **§10.1 F31's CONSOLIDATION PASS IS EXECUTED AND DISCHARGED, 2026-10-06, guideline v0.66 (§10.3) — AND ITS STRATUM-ARTIFACT VERDICT IS `NOT MEASURABLE FROM THIS SET`, WHICH F31 PRE-DECLARED A LEGITIMATE VERDICT RATHER THAN A FAILURE TO REACH ONE. NO ITEM ADDED (the set stays at 60), NO ITEM RESTAMPED, NO CASSETTE STALED, NO ANNOTATION RULE CHANGED, AND NO PUBLISHED FIGURE MOVED — in-force criterion 2 `5/10 = 50.0%`, all-items `7/15 = 46.7%`, `K` `14/32`, `A` `7/27`, confirmed by a real `run_scoring.run()` BEFORE AND AFTER rather than hand-computed.** Screens preserved at `apps/brain/evals/goldens/holdout/consolidation/`; 16 new tests at `apps/brain/tests/evals/test_consolidation_f31.py`. **NO BATCH WAS DRAWN and F31(1)/(4) stand** — the Tier-B `v4` probe remains the gate on further conditions-heavy annotation, and seed and stratum split remain the reviewer's with **no ratio supplied here to inherit**.
   - **THE UNATTRIBUTABLE COUNT WAS COMPUTED AND REPORTED BEFORE ANY SPLIT, as F31(e) requires, and the gate fires under BOTH defensible readings of F31's own attribution criterion: 14 of 32 by item/segment LOCUS and 22 of 32 by the stricter OPENED-BY-DRAFTING-WORK test, against a `> 10` threshold fixed before the count was known.** The two readings are **not nested** — `F13` is attributable under one and not the other — so "both agree" is two measurements, not one stated twice. The measured population is the queue **as it stood when the pass ran** (F1–F32); `F33`, which the pass itself opened, is **excluded in code and gated**, because counting a pass's own output in its own denominator is circular.
