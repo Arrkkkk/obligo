@@ -1,0 +1,22 @@
+{
+  "doc_id": "E08",
+  "authored": "2026-12-23",
+  "rule": "guideline §21 R3 — every party the source document's own preamble defines, proper names and defined roles alike; never collectives, distributives, relational references, or unnamed third parties",
+  "casing_warning": "§21 R2 — resolve_party() matches `aliases` CASE-SENSITIVELY (`:alias = ANY(aliases)`) and `canonical_name` case-insensitively. Alias entries MUST carry the exact casing as it appears in a span.",
+  "status": "DRAFT — pending reviewer adjudication",
+  "parties": [
+    {
+      "canonical_name": "National Distribution Centers, LLC.",
+      "aliases": [
+        "NFI"
+      ]
+    },
+    {
+      "canonical_name": "Kirkland’s, Inc.",
+      "aliases": [
+        "KIRKLAND’S"
+      ]
+    }
+  ],
+  "annotator_notes": "Authored 2026-12-23 as an uncommitted draft for E08-01..04. Preamble: “NFI” @466, “KIRKLAND’S” @620 (curly U+2019 apostrophe, the form every E08 gold item uses). Body variants 'Kirkland’s' (4) and 'KIRKLAND’s' (3) are NOT registered: no gold item uses them. Character offsets cited are into the document text with whitespace runs collapsed to one space (and, for E08, HTML tags stripped and entities unescaped)."
+}

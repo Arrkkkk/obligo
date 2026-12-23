@@ -1,0 +1,22 @@
+{
+  "doc_id": "C05",
+  "authored": "2026-12-23",
+  "rule": "guideline §21 R3 — every party the source document's own preamble defines, proper names and defined roles alike; never collectives, distributives, relational references, or unnamed third parties",
+  "casing_warning": "§21 R2 — resolve_party() matches `aliases` CASE-SENSITIVELY (`:alias = ANY(aliases)`) and `canonical_name` case-insensitively. Alias entries MUST carry the exact casing as it appears in a span.",
+  "status": "DRAFT — pending reviewer adjudication",
+  "parties": [
+    {
+      "canonical_name": "BIOCEPT, INC.",
+      "aliases": [
+        "Biocept"
+      ]
+    },
+    {
+      "canonical_name": "LIFE TECHNOLOGIES CORPORATION",
+      "aliases": [
+        "Life Technologies"
+      ]
+    }
+  ],
+  "annotator_notes": "Authored 2026-12-23 as an uncommitted draft for C05-01/C05-02. Read from the preamble's by-and-between clause: ('Biocept') @278, ('Life Technologies') @417. Character offsets cited are into the document text with whitespace runs collapsed to one space (and, for E08, HTML tags stripped and entities unescaped)."
+}

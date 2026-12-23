@@ -1,0 +1,38 @@
+{
+  "doc_id": "C06",
+  "authored": "2026-12-23",
+  "rule": "guideline §21 R3 — every party the source document's own preamble defines, proper names and defined roles alike; never collectives, distributives, relational references, or unnamed third parties",
+  "casing_warning": "§21 R2 — resolve_party() matches `aliases` CASE-SENSITIVELY (`:alias = ANY(aliases)`) and `canonical_name` case-insensitively. Alias entries MUST carry the exact casing as it appears in a span.",
+  "status": "DRAFT — pending reviewer adjudication",
+  "parties": [
+    {
+      "canonical_name": "The Bon-Ton Stores, Inc.",
+      "aliases": [
+        "Merchant"
+      ]
+    },
+    {
+      "canonical_name": "Purchaser",
+      "aliases": []
+    },
+    {
+      "canonical_name": "GA Retail, Inc.",
+      "aliases": [
+        "GA"
+      ]
+    },
+    {
+      "canonical_name": "Tiger Capital Group, LLC",
+      "aliases": [
+        "Tiger"
+      ]
+    },
+    {
+      "canonical_name": "Wilmington Savings Fund Society, FSB",
+      "aliases": [
+        "Notes Trustee"
+      ]
+    }
+  ],
+  "annotator_notes": "Authored 2026-12-23 as an uncommitted draft for C06-01/02/03. Preamble defines Merchant as 'The Bon-Ton Stores, Inc. and its associated chapter 11 debtors ... (collectively, \"Merchant\")' @245 and Purchaser as 'collectively with Agent, \"Purchaser\"' @718; both are the two sides of the by-and-between clause and are registered, Purchaser in its own right (C17 precedent). 'Agent' (GA and Tiger collectively) @427 and 'Parties' @772 are NOT registered as collectives. WHETHER R3's 'never collectives' excludes Merchant and Purchaser is a REVIEWER DECISION, flagged not resolved. Character offsets cited are into the document text with whitespace runs collapsed to one space (and, for E08, HTML tags stripped and entities unescaped). REVIEWER RULING 2026-12-23 (R-C06): 'Merchant' and 'Purchaser' are COLLECTIVE defined terms ('collectively, \"Merchant\"'; 'collectively with Agent, \"Purchaser\"'), registered on the C17 precedent by reviewer ruling rather than under a literal reading of R3's 'never collectives'. GA, Tiger and Notes Trustee are kept (R3: every party the preamble defines); 'Agent' and 'Parties' are not registered."
+}

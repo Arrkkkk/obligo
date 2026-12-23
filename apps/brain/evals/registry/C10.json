@@ -1,0 +1,22 @@
+{
+  "doc_id": "C10",
+  "authored": "2026-12-23",
+  "rule": "guideline §21 R3 — every party the source document's own preamble defines, proper names and defined roles alike; never collectives, distributives, relational references, or unnamed third parties",
+  "casing_warning": "§21 R2 — resolve_party() matches `aliases` CASE-SENSITIVELY (`:alias = ANY(aliases)`) and `canonical_name` case-insensitively. Alias entries MUST carry the exact casing as it appears in a span.",
+  "status": "DRAFT — pending reviewer adjudication",
+  "parties": [
+    {
+      "canonical_name": "Signature Orthopaedics Pty Ltd",
+      "aliases": [
+        "the Supplier"
+      ]
+    },
+    {
+      "canonical_name": "CPM Medical Consultants, LLC",
+      "aliases": [
+        "the Distributor"
+      ]
+    }
+  ],
+  "annotator_notes": "Authored 2026-12-23 as an uncommitted draft, R3 applied literally. The preamble lists '(1) Signature Orthopaedics Pty Ltd' @62 and '(2) CPM Medical Consultants, LLC' @304 with NO role labels; 'The Supplier' first appears in Background @403 and no definition of Supplier or Distributor was found. 'the Supplier'/'the Distributor' are therefore NOT registered; whether to register them is a REVIEWER DECISION (C10-01/C10-02 are annotated underspecified false). Character offsets cited are into the document text with whitespace runs collapsed to one space (and, for E08, HTML tags stripped and entities unescaped). REVIEWER RULING 2026-12-24 (R-C10): the preamble lists '(1) Signature Orthopaedics Pty Ltd' and '(2) CPM Medical Consultants, LLC' without role labels, and never defines 'the Supplier' or 'the Distributor'. Those two labels are registered as aliases of Signature and CPM respectively by reviewer ruling, which departs from a literal reading of R3; the sentence-start forms 'The Supplier'/'The Distributor' are not registered. The mapping is INFERRED from circumstantial evidence (Products developed by the Supplier include 'Signature BiPolar Head', the parties' addresses, Territory USA, Business Days set by Sydney banks) and is not stated anywhere in the document text."
+}
