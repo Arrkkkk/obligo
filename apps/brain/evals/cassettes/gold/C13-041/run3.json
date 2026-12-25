@@ -1,0 +1,97 @@
+{
+  "segment_id": "C13-041",
+  "run": 3,
+  "recorded_at": "2026-12-25T16:44:58+00:00",
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_version": "v3",
+  "segment_sha256": "b940f5d55b11acd886bf3f107b63e40c7f2ea0dcc2f52c3848c88372f926a29e",
+  "guideline_version": "v0.41",
+  "responses": [
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-7cee9a74-4b71-42df-9c35-0c2c8fb2e9b7",
+        "object": "chat.completion",
+        "created": 1798217062,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"obligations\":[{\"span_text\":\"(b) Either party shall have the right to terminate this Agreement effective upon written notice to the other party in the event the non-notifying party becomes insolvent or makes an assignment for the benefit of creditors, or in the event bankruptcy or insolvency proceedings are instituted against the non-notifying party or on the non-notifying party's behalf.\",\"modality\":\"MAY\",\"obligor_alias\":\"Either party\",\"obligee_alias\":\"the other party\",\"action\":\"TERMINATE\",\"object_class\":\"agreement\",\"object_raw_text\":\"this Agreement\",\"temporal_raw\":\"effective upon written notice\",\"condition_raws\":[\"in the event the non-notifying party becomes insolvent or makes an assignment for the benefit of creditors\",\"in the event bankruptcy or insolvency proceedings are instituted against the non-notifying party\"],\"confidence\":0.9}]}",
+              "reasoning": "We need to extract obligations. The segment: \"(b) Either party shall have the right to terminate this Agreement effective upon written notice to the other party in the event the non-notifying party becomes insolvent or makes an assignment for the benefit of creditors, or in the event bankruptcy or insolvency proceedings are instituted against the non-notifying party or on the non-notifying party's behalf.\"\n\nWe need to identify obligations: This is a permission: \"Either party shall have the right to terminate...\" That's a \"MAY\" or \"SHOULD\"? The phrase \"shall have the right to\" indicates permission, not mandatory. So modality likely \"MAY\". The obligor is \"Either party\". The obligee is \"the other party\". Action: TERMINATE. Object: \"this Agreement\". object_raw_text: \"this Agreement\". Temporal_raw? \"effective upon written notice\". That's a timing phrase. It appears in the clause: \"effective upon written notice\". So temporal_raw = \"effective upon written notice\". Condition_raws: there are conditions: \"in the event the non-notifying party becomes insolvent or makes an assignment for the benefit of creditors\", \"in the event bankruptcy or insolvency proceedings are instituted against the non-notifying party\", \"or on the non-notifying party's behalf\". These are conditional phrases starting with \"in the event\". We need to capture them as literal substrings. They appear in the span. We must ensure span_text includes them. The whole sentence is the span. It starts with \"(b)\". Should we include \"(b)\"? It's part of the text. Probably include it. The span_text must be exact substring. Let's copy exactly:\n\n\"(b) Either party shall have the right to terminate this Agreement effective upon written notice to the other party in the event the non-notifying party becomes insolvent or makes an assignment for the benefit of creditors, or in the event bankruptcy or insolvency proceedings are instituted against the non-notifying party or on the non-notifying party's behalf.\"\n\nMake sure punctuation matches. There's a period at end.\n\nNow condition_raws list: we need each literal \"if\"-type conditional phrase. They start with \"in the event\". So we can include three strings:\n\n1. \"in the event the non-notifying party becomes insolvent or makes an assignment for the benefit of creditors\"\n2. \"in the event bankruptcy or insolvency proceedings are instituted against the non-notifying party\"\n3. \"or on the non-notifying party's behalf\" - but this is not starting with \"in the event\". It's part of the previous clause: \"or on the non-notifying party's behalf.\" It's a condition? It's a phrase \"or on the non-notifying party's behalf\". Might be considered part of condition. The rule: condition_raws: list of literal \"if\"-type conditional phrases. Could include \"or on the non-notifying party's behalf\". But it's not \"if\". Might still be considered condition. Safer to include only the two \"in the event\" phrases. The third is not a conditional phrase but a continuation. Could include as condition: \"or on the non-notifying party's behalf\". But it's not \"if\". I'd include only the two.\n\nTemporal_raw: \"effective upon written notice\". That's literal substring.\n\nNow object_class: maybe \"agreement\". Use \"agreement\". object_raw_text: \"this Agreement\". Action: TERMINATE.\n\nModality: \"MAY\". Confidence maybe 0.9.\n\nNow produce JSON.\n\nCheck that all fields are substrings of span_text. obligor_alias \"Either party\" appears. obligee_alias \"the other party\" appears. object_raw_text \"this Agreement\" appears. temporal_raw appears. condition_raws appear.\n\nNow produce JSON compact."
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.01868546,
+          "prompt_tokens": 1475,
+          "prompt_time": 0.005795304,
+          "completion_tokens": 958,
+          "completion_time": 1.17407934,
+          "total_tokens": 2433,
+          "total_time": 1.179874644,
+          "prompt_tokens_details": {
+            "cached_tokens": 1280
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 771
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_a5e2698f4b",
+        "x_groq": {
+          "id": "req_01maq1dn65enwrjs9wrm3cf9rs",
+          "seed": 1872118711
+        },
+        "service_tier": "on_demand"
+      }
+    },
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-8d1fc8ee-b9a6-46c8-a304-0345a33917f3",
+        "object": "chat.completion",
+        "created": 1798217098,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"repairs\": []}",
+              "reasoning": "We need to produce JSON repairs. Only one candidate index 0, field to correct temporal_raw. Need to find a shorter contiguous substring of span_text that is the timing phrase on its own. The span_text: \"(b) Either party shall have the right to terminate this Agreement effective upon written notice to the other party in the event the non-notifying party becomes insolvent or makes an assignment for the benefit of creditors, or ...\"\n\nTemporal phrase currently \"effective upon written notice\". Need a substring that is a timing phrase matching supported shapes? Actually requirement: must be a shorter contiguous substring of span_text that is the timing phrase on its own. It doesn't need to match shapes? The diagnostic says it doesn't match any of the five supported shapes, but we must return a shorter substring that is the timing phrase on its own. However the system says temporal_raw must be a timing phrase; but also earlier instructions: you may return this ONLY when a candidate's diagnostic asks you to, and then you may ONLY SHORTEN it -- return a contiguous substring of the span_text you were given, copied character for character, containing just the timing phrase itself and nothing else. Do not rewrite it into a standard form. So we need to find a substring that is the timing phrase. The phrase \"effective upon written notice\" is the timing phrase. But it's not matching shapes, but we can still return a shorter substring? Could we return \"upon written notice\"? That's shorter and still a timing phrase. It's contiguous substring of span_text: \"upon written notice\". That is within the phrase. Does that match any shape? Not required; just need to be a timing phrase. The diagnostic says the phrase does not match shapes, but we can still return a shorter substring; maybe \"upon written notice\" still not match shapes. The shapes are specific; \"upon written notice\" also not match. The requirement is that temporal_raw must be a timing phrase; but earlier they said must match one of five shapes. The diagnostic says UNMAPPABLE_TEMPORAL because not matching shapes. So we need to provide a substring that matches one of the shapes. Let's see shapes: 'within <N> <unit> of <trigger>', 'by <YYYY-MM-DD>', 'every <N> <unit>', 'during <YYYY-MM-DD>..<YYYY-MM-DD>', or 'before <trigger>' / 'after <trigger>'. Our clause: \"effective upon written notice\". Could we extract \"upon written notice\" which is not matching shapes. Could we extract \"upon written notice to the other party\"? Still not matching. There's no date or numeric. So maybe we cannot produce a valid temporal_raw that matches shapes, thus we must omit the candidate entirely? The instruction: If no shorter verbatim substring of span_text is a clean timing phrase on its own, omit that candidate from your response entirely. Here there is no substring that matches the supported shapes. So we should omit the candidate entirely, i.e., return {\"repairs\": []}. However we could also consider that \"upon written notice\" could be considered a timing phrase but not matching shapes, but the system will reject because not matching shapes. The diagnostic says UNMAPPABLE_TEMPORAL because not matching shapes. The fix is to provide a substring that matches shapes. Since none exist, we must omit. So output empty repairs.\n\nThus final JSON: {\"repairs\": []}."
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.047679816,
+          "prompt_tokens": 1780,
+          "prompt_time": 0.020110588,
+          "completion_tokens": 706,
+          "completion_time": 1.027654689,
+          "total_tokens": 2486,
+          "total_time": 1.047765277,
+          "prompt_tokens_details": {
+            "cached_tokens": 1024
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 691
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_32df589b64",
+        "x_groq": {
+          "id": "req_01maq1er1bemgb4qkeqsknf6ez",
+          "seed": 1068782880
+        },
+        "service_tier": "on_demand"
+      }
+    }
+  ]
+}

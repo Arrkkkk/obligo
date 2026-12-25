@@ -1,0 +1,97 @@
+{
+  "segment_id": "C13-017",
+  "run": 3,
+  "recorded_at": "2026-12-25T16:43:47+00:00",
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_version": "v3",
+  "segment_sha256": "8fd3978b565a76344a83e6fcbb19326c98ad646cf21dd82559c0a16c82dd4486",
+  "guideline_version": "v0.41",
+  "responses": [
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-b3456960-1288-4b82-a043-6d6181003c25",
+        "object": "chat.completion",
+        "created": 1798216969,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"obligations\":[{\"span_text\":\"In such a situation, DD will make available to MBRK, upon request, all of DD's pertinent records on MOXATAG.\",\"modality\":\"MUST\",\"obligor_alias\":\"DD\",\"obligee_alias\":\"MBRK\",\"action\":\"PROVIDE\",\"object_class\":\"pertinent_records\",\"object_raw_text\":\"all of DD's pertinent records on MOXATAG\",\"temporal_raw\":\"upon request\",\"condition_raws\":[],\"confidence\":0.9},{\"span_text\":\"Any and all reasonable and documented costs and expenses incurred by DD in the conduct of any such recall or market withdrawal of MOXATAG shall be reimbursed by MBRK, except to the extent such recall or market withdrawal was the direct result of the negligence or failure of DD to comply with its obligations under this Agreement\",\"modality\":\"MUST\",\"obligor_alias\":\"MBRK\",\"obligee_alias\":\"DD\",\"action\":\"REIMBURSE\",\"object_class\":\"costs_and_expenses\",\"object_raw_text\":\"Any and all reasonable and documented costs and expenses incurred by DD in the conduct of any such recall or market withdrawal of MOXATAG\",\"temporal_raw\":null,\"condition_raws\":[],\"confidence\":0.9}]}",
+              "reasoning": "We need to parse the segment. It's a list of activities (a)-(j). Some sentences contain obligations? The segment seems to describe duties of DD? Let's read.\n\nSegment:\n\n\"(a) manufacturing, storage, and distribution of MOXATAG trade and sample product; (b) the scope and strategies ...; (c) booking sales and distribution ...; (d) handling all aspects of order processing, invoicing and collection, inventory and receivables; (e) providing customer support, including handling medical queries, and performing other functions consistent with consumer practice for prescription pharmaceuticals; (f) responding to product and medical complaints relating to MOXATAG; (g) handling all returns of MOXATAG trade and sample product; (h) handling all voluntary recalls and market withdrawals of MOXATAG. In such a situation, DD will make available to MBRK, upon request, all of DD's pertinent records on MOXATAG. Any and all reasonable and documented costs and expenses incurred by DD in the conduct ... shall be reimbursed by MBRK, except to the extent such recall or market withdrawal was the direct result of the negligence or failure of DD to comply with its obligations under this Agreement; (i) communicating ...; (j) reporting adverse reaction reports to US regulatory authorities as required by applicable US law or regulation;\"\n\nWe need obligations: sentences that impose duty, prohibition, permission, expectation.\n\nPotential obligations:\n\n- \"DD will make available to MBRK, upon request, all of DD's pertinent records on MOXATAG.\" That's a duty: DD must make available records upon request. Modality: MUST? The phrase \"will make available\" indicates a future obligation, could be considered MUST. Use modality MUST.\n\nspan_text must include leading clause if any. Here it's a single sentence: \"DD will make available to MBRK, upon request, all of DD's pertinent records on MOXATAG.\" Include that.\n\nObligor_alias: \"DD\". Obligee_alias: \"MBRK\". Action: \"MAKE_AVAILABLE\" maybe \"PROVIDE\". Choose \"PROVIDE\". object_class: \"pertinent_records\". object_raw_text: \"all of DD's pertinent records on MOXATAG\". temporal_raw: maybe \"upon request\" is timing phrase. It's a condition? It's a timing phrase. It's a literal substring. So temporal_raw: \"upon request\". condition_raws: none.\n\n- Next: \"Any and all reasonable and documented costs and expenses incurred by DD in the conduct of any such recall or market withdrawal of MOXATAG shall be reimbursed by MBRK, except to the extent such recall or market withdrawal was the direct result of the negligence or failure of DD to comply with its obligations under this Agreement;\"\n\nObligation: MBRK shall reimburse costs incurred by DD. So obligor: \"MBRK\". obligee: \"DD\". Action: \"REIMBURSE\". object_class: \"costs_and_expenses\". object_raw_text: \"Any and all reasonable and documented costs and expenses incurred by DD in the conduct of any such recall or market withdrawal of MOXATAG\". temporal_raw: none. condition_raws: maybe \"except to the extent such recall or market withdrawal was the direct result of the negligence or failure of DD to comply with its obligations under this Agreement\". That's an exception condition, but it's a clause starting with \"except to the extent\". Not an \"if\". The rule says condition_raws are list of literal \"if\"-type conditional phrases. This is \"except to the extent\". Not \"if\". So we may leave condition_raws empty.\n\nBut there is also \"shall be reimbursed by MBRK\". Modality MUST? \"shall be reimbursed\" indicates obligation. Use MUST.\n\n- Next: \"(i) communicating with any governmental agencies and satisfying their requirements regarding all regulatory approvals of MOXATAG; including the filing ... with the FDA in compliance with all FDA pharmaceutical marketing regulations;\"\n\nThis is a list item but not a full sentence with modal verb. It may be an obligation implied: \"communicating ... and satisfying ...\". No explicit \"shall\". Might be considered duty but ambiguous. The segment may be part of a larger clause where obligations are enumerated. However we need explicit obligations. The phrase \"communicating with any governmental agencies and satisfying their requirements regarding all regulatory approvals of MOXATAG; including the filing of marketing and promotion materials approved by MBRK under this Agreement with the FDA in compliance with all FDA pharmaceutical marketing regulations;\" This is not a complete sentence; but could be considered an obligation of DD? Not clear. Since no modal verb, maybe not extract.\n\n- Next: \"(j) reporting adverse reaction reports to US regulatory authorities as required by applicable US law or regulation;\"\n\nAgain no modal verb, but \"as required by\" indicates duty. Could be considered an obligation: \"reporting adverse reaction reports to US regulatory authorities\". The phrase \"as required by applicable US law or regulation\" is condition. But lacking \"shall\". Might still be considered an obligation. The instruction: identify sentences or clauses that impose a duty, prohibition, permission, or expectation. Even if no modal verb, but phrase \"as required by\" indicates duty. Could extract.\n\nSpan_text: \"reporting adverse reaction reports to US regulatory authorities as required by applicable US law or regulation\". But need to include leading clause? It's just that clause. Obligor? Not explicit. Could be DD? The segment earlier lists activities of DD. So we can assume DD is obligor. But the text does not mention DD. The clause is part of list (j). The list is part of description of responsibilities of DD? The segment earlier enumerates tasks (a)-(h) presumably performed by DD. So we can infer but the instruction says obligor_alias must be exactly as appears within span_text. Since \"DD\" does not appear in this clause, we cannot assign obligor_alias. Must be a literal substring of span_text. So we cannot include obligor if not present. The field must be a literal substring of span_text. So we cannot fill obligor_alias with \"DD\". So we must drop this candidate because we cannot satisfy requirement.\n\nSimilarly for (i) clause, no party mentioned.\n\nThus only two obligations with explicit parties: the \"DD will make available...\" and \"shall be reimbursed by MBRK\". Both have parties.\n\nCheck temporal_raw: \"upon request\" is literal substring. Good.\n\nNow produce JSON.\n\nNeed confidence values? Not required but example includes confidence. Not required by spec? The spec didn't mention confidence field, but examples include it. The required shape: they gave example with confidence. The spec didn't explicitly require confidence, but examples include it. Safer to include confidence field. The spec says \"For each candidate obligation you find, extract: ...\" list does not include confidence. But example includes confidence. Might be optional. To be safe, include confidence with a value like 0.9.\n\nThus output:\n\n{\n \"obligations\": [\n   {\n     \"span_text\": \"DD will make available to MBRK, upon request, all of DD's pertinent records on MOXATAG.\",\n     \"modality\": \"MUST\",\n     \"obligor_alias\": \"DD\",\n     \"obligee_alias\": \"MBRK\",\n     \"action\": \"PROVIDE\",\n     \"object_class\": \"pertinent_records\",\n     \"object_raw_text\": \"all of DD's pertinent records on MOXATAG\",\n     \"temporal_raw\": \"upon request\",\n     \"condition_raws\": [],\n     \"confidence\": 0.9\n   },\n   {\n     \"span_text\": \"Any and all reasonable and documented costs and expenses incurred by DD in the conduct of any such recall or market withdrawal of MOXATAG shall be reimbursed by MBRK.\",\n     \"modality\": \"MUST\",\n     \"obligor_alias\": \"MBRK\",\n     \"obligee_alias\": \"DD\",\n     \"action\": \"REIMBURSE\",\n     \"object_class\": \"costs_and_expenses\",\n     \"object_raw_text\": \"Any and all reasonable and documented costs and expenses incurred by DD in the conduct of any such recall or market withdrawal of MOXATAG\",\n     \"temporal_raw\": null,\n     \"condition_raws\": [],\n     \"confidence\": 0.9\n   }\n ]\n}\n\nCheck that span_text includes the phrase exactly as in segment. Need to verify punctuation.\n\nOriginal segment snippet: \"In such a situation, DD will make available to MBRK, upon request, all of DD's pertinent records on MOXATAG.\" The segment includes preceding \"In such a situation,\" before the sentence. Should we include that leading clause? The clause \"In such a situation,\" is a temporal clause. The rule: if sentence opens with subordinate clause establishing timing, condition, scope, must include that leading clause. Here the sentence begins with \"In such a situation, DD will make available...\" That's a leading clause. So we must include it in span_text. So span_text should be \"In such a situation, DD will make available to MBRK, upon request, all of DD's pertinent records on MOXATAG.\" Then temporal_raw maybe \"In such a situation\"? That's not a timing phrase but condition. Could be condition_raws: \"In such a situation\". But condition_raws expects \"if\"-type conditional phrases. This is not \"if\". Could treat as condition but not \"if\". Might leave condition_raws empty and temporal_raw null. But we have \"upon request\" as timing phrase. That's okay. The leading clause is included, but we still have temporal_raw \"upon request\". That's fine.\n\nNow check that \"In such a situation\" is a literal substring of span_text, yes.\n\nNow second obligation: original text: \"Any and all reasonable and documented costs and expenses incurred by DD in the conduct of any such recall or market withdrawal of MOXATAG shall be reimbursed by MBRK, except to the extent such recall or market withdrawal was the direct result of the negligence or failure of DD to comply with its obligations under this Agreement;\". The clause ends with semicolon. We need to include up to period? The segment ends with semicolon before next item (i). So we can include the clause up to semicolon. Should we include the exception phrase? It is part of the sentence. The exception phrase is \"except to the extent ...\". That's not an \"if\". Could be condition but not \"if\". We can include it in span_text, but then condition_raws empty. That's okay. Include full sentence up to semicolon.\n\nThus span_text: \"Any and all reasonable and documented costs and expenses incurred by DD in the conduct of any such recall or market withdrawal of MOXATAG shall be reimbursed by MBRK, except to the extent such recall or market withdrawal was the direct result of the negligence or failure of DD to comply with its obligations under this Agreement\". No trailing semicolon.\n\nNow object_raw_text: the phrase \"Any and all reasonable and documented costs and expenses incurred by DD in the conduct of any such recall or market withdrawal of MOXATAG\". That's literal.\n\nNow produce JSON.\n\n"
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.018951099,
+          "prompt_tokens": 1734,
+          "prompt_time": 0.012378377,
+          "completion_tokens": 2593,
+          "completion_time": 3.163047518,
+          "total_tokens": 4327,
+          "total_time": 3.175425895,
+          "prompt_tokens_details": {
+            "cached_tokens": 1280
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 2323
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_a5e2698f4b",
+        "x_groq": {
+          "id": "req_01maq1aqtxe5mvj1q3rwd0fryr",
+          "seed": 564774985
+        },
+        "service_tier": "on_demand"
+      }
+    },
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-8a5ebcdd-58be-4bd6-b5fb-100d8fab23b0",
+        "object": "chat.completion",
+        "created": 1798217026,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"repairs\": []}",
+              "reasoning": "We need to produce JSON repairs array. Only one candidate index 0, field to correct temporal_raw. Need to provide a shorter contiguous substring of span_text that is the timing phrase on its own. Span_text: \"In such a situation, DD will make available to MBRK, upon request, all of DD's pertinent records on MOXATAG.\"\n\nWe need a substring that is the timing phrase. The phrase \"upon request\" is the timing phrase but it's not in supported shapes. However we need to find a shorter contiguous substring that is the timing phrase on its own. Could we extract \"upon request\" itself? That's the same as given, but it's not acceptable because shape not supported. The rule: must be a shorter contiguous substring of span_text that is the timing phrase on its own. But also must match one of the five supported shapes. The supported shapes are: 'within <N> <unit> of <trigger>', 'by <YYYY-MM-DD>', 'every <N> <unit>', 'during <YYYY-MM-DD>..<YYYY-MM-DD>', or 'before <trigger>' / 'after <trigger>'. \"upon request\" does not match any. So we cannot produce a valid temporal_raw. If no shorter verbatim substring of span_text is a clean timing phrase on its own, we must omit that candidate from response entirely. The instruction: \"If no shorter verbatim substring of span_text is a clean timing phrase on its own, omit that candidate from your response entirely.\" So we should output empty repairs list.\n\nThus output {\"repairs\": []}."
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.047121627,
+          "prompt_tokens": 1959,
+          "prompt_time": 0.059002037,
+          "completion_tokens": 337,
+          "completion_time": 0.431853147,
+          "total_tokens": 2296,
+          "total_time": 0.490855184,
+          "prompt_tokens_details": {
+            "cached_tokens": 1024
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 322
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_32df589b64",
+        "x_groq": {
+          "id": "req_01maq1cjchexzbq3mat2s2hsk6",
+          "seed": 981704711
+        },
+        "service_tier": "on_demand"
+      }
+    }
+  ]
+}

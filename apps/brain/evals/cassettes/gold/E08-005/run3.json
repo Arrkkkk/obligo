@@ -1,0 +1,51 @@
+{
+  "segment_id": "E08-005",
+  "run": 3,
+  "recorded_at": "2026-12-25T16:45:34+00:00",
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_version": "v3",
+  "segment_sha256": "880dc9f402858f3e729912378f778e7b7043c1a8a02eec22f7bf96d6a6f01064",
+  "guideline_version": "v0.41",
+  "responses": [
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-db24489c-7d22-4a72-85e0-f33017878827",
+        "object": "chat.completion",
+        "created": 1798217133,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"obligations\":[{\"span_text\":\"It shall ensure that the DC is clean and maintains certification from all applicable regulators.\",\"modality\":\"MUST\",\"obligor_alias\":\"It\",\"obligee_alias\":\"\",\"action\":\"ENSURE\",\"object_class\":\"dc_cleanliness_and_certification\",\"object_raw_text\":\"the DC is clean and maintains certification from all applicable regulators\",\"temporal_raw\":null,\"condition_raws\":[],\"confidence\":0.9},{\"span_text\":\"NFI shall ensure that the DC and its operation are in compliance with all applicable Federal, State, or Local laws.\",\"modality\":\"MUST\",\"obligor_alias\":\"NFI\",\"obligee_alias\":\"\",\"action\":\"ENSURE\",\"object_class\":\"dc_compliance\",\"object_raw_text\":\"the DC and its operation are in compliance with all applicable Federal, State, or Local laws\",\"temporal_raw\":null,\"condition_raws\":[],\"confidence\":0.9}]}",
+              "reasoning": "We need to extract obligations. Segment:\n\n\"It shall ensure that the DC is clean and maintains certification from all applicable regulators. NFI shall ensure that the DC and its operation are in compliance with all applicable Federal, State, or Local laws.\"\n\nWe have two sentences.\n\nFirst: \"It shall ensure that the DC is clean and maintains certification from all applicable regulators.\"\n\nObligation: \"It shall ensure that the DC is clean and maintains certification from all applicable regulators.\"\n\nModality: \"MUST\"? The phrase \"shall\" indicates MUST. So modality MUST.\n\nObligor_alias: \"It\". That's weird but literal. Obligee_alias? Not mentioned. Could be none. The clause doesn't specify a party receiving. So obligee_alias empty string.\n\nAction: \"ENSURE\". Object: maybe \"the DC is clean and maintains certification from all applicable regulators\". object_class maybe \"dc_cleanliness_and_certification\". object_raw_text: \"the DC is clean and maintains certification from all applicable regulators\". temporal_raw: none. condition_raws: none.\n\nSecond sentence: \"NFI shall ensure that the DC and its operation are in compliance with all applicable Federal, State, or Local laws.\"\n\nObligation: same. Modality MUST. Obligor_alias: \"NFI\". Obligee_alias: none. Action: ENSURE. object_raw_text: \"the DC and its operation are in compliance with all applicable Federal, State, or Local laws\". object_class maybe \"dc_compliance\". temporal_raw none. condition_raws none.\n\nCheck that object_raw_text is literal substring of span_text. Yes.\n\nNow produce JSON with obligations list.\n\nInclude confidence maybe 0.9 each.\n\nMake sure fields: span_text, modality, obligor_alias, obligee_alias, action, object_class, object_raw_text, temporal_raw, condition_raws, confidence.\n\nTemporal_raw null.\n\nCondition_raws empty list.\n\nLet's craft.\n\n"
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.31853661,
+          "prompt_tokens": 1447,
+          "prompt_time": 0.036721338,
+          "completion_tokens": 588,
+          "completion_time": 0.671837203,
+          "total_tokens": 2035,
+          "total_time": 0.708558541,
+          "completion_tokens_details": {
+            "reasoning_tokens": 389
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_4e60736618",
+        "x_groq": {
+          "id": "req_01maq1ftrse3kvb9vmfnk69j5m",
+          "seed": 343775901
+        },
+        "service_tier": "on_demand"
+      }
+    }
+  ]
+}

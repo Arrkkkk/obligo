@@ -1,0 +1,94 @@
+{
+  "segment_id": "C05-027",
+  "run": 2,
+  "recorded_at": "2026-12-25T16:36:02+00:00",
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_version": "v3",
+  "segment_sha256": "6f854c001b6b372775267323f0d544dbef961a53cf51ba72323637e2e43a87de",
+  "guideline_version": "v0.41",
+  "responses": [
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-87bf5a0e-d433-4c6e-ab65-c0da134a20af",
+        "object": "chat.completion",
+        "created": 1798216526,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"obligations\":[{\"span_text\":\"Life Technologies shall keep Biocept fully informed as to all discoveries and technical developments (including, without limitations, any inventions) made by Life Technologies during the Term related to the Assay or Tests.\",\"modality\":\"MUST\",\"obligor_alias\":\"Life Technologies\",\"obligee_alias\":\"Biocept\",\"action\":\"KEEP\",\"object_class\":\"discoveries_and_technical_developments\",\"object_raw_text\":\"all discoveries and technical developments (including, without limitations, any inventions)\",\"temporal_raw\":\"during the Term\",\"condition_raws\":[],\"confidence\":0.95}]}",
+              "reasoning": "We need to extract obligations. The segment: \"(f) Technical Developments. Life Technologies shall keep Biocept fully informed as to all discoveries and technical developments (including, without limitations, any inventions) made by Life Technologies during the Term related to the Assay or Tests.\"\n\nWe need to identify obligation: \"Life Technologies shall keep Biocept fully informed as to all discoveries and technical developments (including, without limitations, any inventions) made by Life Technologies during the Term related to the Assay or Tests.\"\n\nModality: \"shall\" => MUST.\n\nObligor_alias: \"Life Technologies\". Obligee_alias: \"Biocept\". Action: \"KEEP INFORMED\"? The governing verb is \"keep\". Could be \"KEEP INFORMED\". Usually action is verb like \"KEEP\". We'll use KEEP.\n\nObject_class: maybe \"discoveries_and_technical_developments\". object_raw_text: \"all discoveries and technical developments (including, without limitations, any inventions)\". Temporal_raw: \"during the Term\". Condition_raws: none.\n\nCheck that temporal_raw is substring of span_text. Yes \"during the Term\". Must be exact case: In text it's \"during the Term\". Actually text: \"made by Life Technologies during the Term related to the Assay or Tests.\" The phrase \"during the Term\" appears. So include that.\n\nSpan_text must include leading clause if any. The clause is the whole sentence. It starts with \"Life Technologies shall keep Biocept fully informed as to all discoveries and technical developments (including, without limitations, any inventions) made by Life Technologies during the Term related to the Assay or Tests.\"\n\nMake sure we include period? The segment ends with period. Include period.\n\nThus span_text: \"Life Technologies shall keep Biocept fully informed as to all discoveries and technical developments (including, without limitations, any inventions) made by Life Technologies during the Term related to the Assay or Tests.\"\n\nCheck object_raw_text: \"all discoveries and technical developments (including, without limitations, any inventions)\". That's substring.\n\nTemporal_raw: \"during the Term\". Must match case. In text it's \"during the Term\". Yes.\n\nCondition_raws: none.\n\nConfidence: we need to include confidence field? The example includes confidence. The spec didn't mention confidence explicitly but examples have it. The required shape: The JSON object of exactly this shape (illustrative values shown). The shape includes \"confidence\". So we should include confidence. Provide a numeric like 0.95.\n\nThus output JSON with obligations list.\n\nCheck no extra fields.\n\nReturn compact JSON.\n\n"
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.018911357,
+          "prompt_tokens": 1454,
+          "prompt_time": 0.004851824,
+          "completion_tokens": 654,
+          "completion_time": 0.849039134,
+          "total_tokens": 2108,
+          "total_time": 0.853890958,
+          "prompt_tokens_details": {
+            "cached_tokens": 1280
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 520
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_a5e2698f4b",
+        "x_groq": {
+          "id": "req_01maq0x9fkep8rheyjv2m0qrh1",
+          "seed": 1393697087
+        },
+        "service_tier": "on_demand"
+      }
+    },
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-65e539dc-86d8-433e-84bd-2fc02077e47f",
+        "object": "chat.completion",
+        "created": 1798216561,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"repairs\": []}",
+              "reasoning": "We need to produce JSON with repairs array. Only one candidate index 0, field to correct temporal_raw. Need to find a shorter contiguous substring of span_text that is the timing phrase on its own. The span_text: \"Life Technologies shall keep Biocept fully informed as to all discoveries and technical developments (including, without limitations, any inventions) made by Life Technologies during the Term related to the Assay or Tests.\"\n\nTiming phrase is \"during the Term\". That's already a phrase. But they say it's not matching supported shapes. However we need to return a shorter contiguous substring that is the timing phrase on its own. Could we return \"the Term\"? That's a substring but not a timing phrase alone? The phrase \"during the Term\" includes \"during\". The phrase \"the Term\" maybe considered a timing phrase? Not sure. The rule: \"If a SHORTER contiguous substring of span_text is the timing phrase on its own, return exactly that substring\". So we need a substring that is the timing phrase alone, not including surrounding words. The phrase \"during the Term\" includes \"during\". Could we return \"Term\"? That's a word but not a phrase. The phrase \"the Term\" maybe still a timing phrase? The phrase \"Term\" alone maybe not. The phrase \"during the Term\" is the timing phrase. But they want a shorter substring that is the timing phrase on its own. Could we return \"during the Term\" is the original, but they said it's not matching shapes, but we can still return it? The rule says we must return a shorter substring; if no shorter substring is a clean timing phrase on its own, omit candidate. So we need to see if any shorter substring qualifies. \"the Term\" maybe considered a timing phrase? It's just a noun phrase, not a phrase indicating timing. The supported shapes are specific; \"the Term\" doesn't match any shape either. So likely no shorter substring qualifies. Then we must omit candidate entirely. But we could also consider returning null? The field to correct is temporal_raw; we could set it to null? The spec: we may return temporal_raw only when a candidate's diagnostic asks you to, and then you may only shorten it. If no shorter substring, omit that candidate from response entirely. So we should output {\"repairs\": []}. Because we cannot fix temporal_raw.\n\nThus final answer: {\"repairs\": []}."
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.264719476,
+          "prompt_tokens": 1701,
+          "prompt_time": 0.041136127,
+          "completion_tokens": 504,
+          "completion_time": 0.679150935,
+          "total_tokens": 2205,
+          "total_time": 0.720287062,
+          "completion_tokens_details": {
+            "reasoning_tokens": 489
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_39014ac199",
+        "x_groq": {
+          "id": "req_01maq0yc8rev886gfr1fmmfws3",
+          "seed": 25868522
+        },
+        "service_tier": "on_demand"
+      }
+    }
+  ]
+}

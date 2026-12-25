@@ -1,0 +1,94 @@
+{
+  "segment_id": "C13-041",
+  "run": 2,
+  "recorded_at": "2026-12-25T16:39:49+00:00",
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_version": "v3",
+  "segment_sha256": "b940f5d55b11acd886bf3f107b63e40c7f2ea0dcc2f52c3848c88372f926a29e",
+  "guideline_version": "v0.41",
+  "responses": [
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-7bfbec04-4981-43a0-b555-39e74b19b43f",
+        "object": "chat.completion",
+        "created": 1798216753,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"obligations\":[{\"span_text\":\"(b) Either party shall have the right to terminate this Agreement effective upon written notice to the other party in the event the non-notifying party becomes insolvent or makes an assignment for the benefit of creditors, or in the event bankruptcy or insolvency proceedings are instituted against the non-notifying party or on the non-notifying party's behalf.\",\"modality\":\"MAY\",\"obligor_alias\":\"Either party\",\"obligee_alias\":\"the other party\",\"action\":\"TERMINATE\",\"object_class\":\"agreement\",\"object_raw_text\":\"this Agreement\",\"temporal_raw\":\"effective upon written notice\",\"condition_raws\":[\"in the event the non-notifying party becomes insolvent or makes an assignment for the benefit of creditors\",\"in the event bankruptcy or insolvency proceedings are instituted against the non-notifying party or on the non-notifying party's behalf\"],\"confidence\":0.95}]}",
+              "reasoning": "We need to extract obligations. The segment: \"(b) Either party shall have the right to terminate this Agreement effective upon written notice to the other party in the event the non-notifying party becomes insolvent or makes an assignment for the benefit of creditors, or in the event bankruptcy or insolvency proceedings are instituted against the non-notifying party or on the non-notifying party's behalf.\"\n\nWe need to identify obligations: This is a permission: \"Either party shall have the right to terminate...\" That's a \"MAY\" or \"SHOULD\"? The phrase \"shall have the right to\" indicates permission, not mandatory. So modality likely \"MAY\". The obligor is \"Either party\". The obligee is \"the other party\". Action: TERMINATE. Object: \"this Agreement\". object_class maybe \"agreement\". Temporal: \"effective upon written notice\". That's a timing phrase. Condition: \"in the event the non-notifying party becomes insolvent or makes an assignment for the benefit of creditors, or in the event bankruptcy or insolvency proceedings are instituted against the non-notifying party or on the non-notifying party's behalf.\"\n\nWe need to ensure condition_raws are literal substrings. The clause includes two \"in the event ...\" phrases separated by \"or\". Could treat as two condition_raws: \"in the event the non-notifying party becomes insolvent or makes an assignment for the benefit of creditors\" and \"in the event bankruptcy or insolvency proceedings are instituted against the non-notifying party or on the non-notifying party's behalf\". Both are substrings.\n\nCheck span_text must include leading clause if needed. The whole sentence is the span. Include the leading \"(b)\"? The clause starts with \"(b) Either party shall have the right to terminate this Agreement effective upon written notice to the other party in the event ...\". The \"(b)\" is part of the text; we can include it. It's okay.\n\nNow fill fields:\n\nspan_text: exactly as in segment, including trailing period? The segment ends with period. So include full sentence: \"(b) Either party shall have the right to terminate this Agreement effective upon written notice to the other party in the event the non-notifying party becomes insolvent or makes an assignment for the benefit of creditors, or in the event bankruptcy or insolvency proceedings are instituted against the non-notifying party or on the non-notifying party's behalf.\"\n\nMake sure punctuation matches. There's a period at end.\n\nmodality: \"MAY\" (since permission). Could also be \"SHOULD\"? But \"shall have the right to\" is permission, so \"MAY\".\n\nobligor_alias: \"Either party\"\n\nobligee_alias: \"the other party\"\n\naction: \"TERMINATE\"\n\nobject_class: maybe \"agreement\". Use lowercase snake_case: \"agreement\". object_raw_text: \"this Agreement\"\n\ntemporal_raw: \"effective upon written notice\". That's literal substring. Yes.\n\ncondition_raws: list of two strings as above.\n\nNow confidence: need to include confidence field? The example includes confidence. The spec didn't mention confidence explicitly but examples have it. The required shape includes fields listed earlier, not confidence. But examples include confidence. The instruction says \"respond with a single JSON object of exactly this shape (illustrative values shown, always return real data or an empty list): {\"obligations\": [{... \"confidence\": 0.9}]}\". So confidence is expected. We should include confidence numeric value. Provide maybe 0.95.\n\nNow ensure all substrings are exact.\n\nLet's copy condition strings exactly as in segment.\n\nFirst condition substring: \"in the event the non-notifying party becomes insolvent or makes an assignment for the benefit of creditors\". Check segment: \"... in the event the non-notifying party becomes insolvent or makes an assignment for the benefit of creditors, or in the event bankruptcy or insolvency proceedings are instituted against the non-notifying party or on the non-notifying party's behalf.\"\n\nYes.\n\nSecond condition substring: \"in the event bankruptcy or insolvency proceedings are instituted against the non-notifying party or on the non-notifying party's behalf\". Include exactly.\n\nMake sure no extra spaces.\n\nNow produce JSON compact.\n\n"
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.070746322,
+          "prompt_tokens": 1479,
+          "prompt_time": 0.005589367,
+          "completion_tokens": 1056,
+          "completion_time": 1.280172362,
+          "total_tokens": 2535,
+          "total_time": 1.285761729,
+          "prompt_tokens_details": {
+            "cached_tokens": 1280
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 860
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_6334eaf895",
+        "x_groq": {
+          "id": "req_01maq1471jebmrrj2jqq7c3re8",
+          "seed": 1928666787
+        },
+        "service_tier": "on_demand"
+      }
+    },
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-46b31103-daa8-4e4f-ad24-0a072ba23851",
+        "object": "chat.completion",
+        "created": 1798216788,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"repairs\": []}",
+              "reasoning": "We need to produce JSON repairs. Only one candidate index 0, field to correct: temporal_raw. Need to find a shorter contiguous substring of span_text that is the timing phrase on its own. The span_text: \"(b) Either party shall have the right to terminate this Agreement effective upon written notice to the other party in the event the non-notifying party becomes insolvent or makes an assignment for the benefit of creditors, or in the event bankruptcy ...\"\n\nTiming phrase is \"effective upon written notice\". Need a shorter substring that is a timing phrase on its own. Could be \"upon written notice\". That's a phrase indicating timing? It's a trigger phrase, not a shape like \"within X\". The allowed shapes: 'within <N> <unit> of <trigger>', 'by <YYYY-MM-DD>', 'every <N> <unit>', 'during <YYYY-MM-DD>..<YYYY-MM-DD>', or 'before <trigger>' / 'after <trigger>'. \"upon written notice\" matches \"upon <trigger>\"? Not allowed. But \"upon written notice\" could be considered \"upon\" is not allowed shape. However \"upon written notice\" is not one of the shapes. The shape \"before <trigger>\" or \"after <trigger>\" are allowed. \"upon\" not allowed. Could we extract \"upon written notice\" as a timing phrase? Not matching shapes, but the rule says we must return a contiguous substring that is the timing phrase on its own. The validation will check if it matches one of the five shapes. If not, candidate will be thrown away. So we need to find a substring that matches one of those shapes. The clause says \"effective upon written notice\". Could we extract \"upon written notice\" -> not matching. \"effective upon written notice\" also not matching. Maybe \"upon written notice\" could be considered \"upon\" not allowed. The allowed shapes include \"before <trigger>\" or \"after <trigger>\". Could we map \"upon written notice\" to \"after written notice\"? Not allowed to rewrite. Must be exact substring. So maybe there is no acceptable substring. In that case we must omit the candidate entirely. The instruction: \"If no shorter verbatim substring of span_text is a clean timing phrase on its own, omit that candidate from your response entirely.\" So we should output empty repairs list.\n\nThus output {\"repairs\": []}."
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.184038348,
+          "prompt_tokens": 1781,
+          "prompt_time": 0.040905386,
+          "completion_tokens": 500,
+          "completion_time": 0.657025835,
+          "total_tokens": 2281,
+          "total_time": 0.697931221,
+          "completion_tokens_details": {
+            "reasoning_tokens": 485
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_af78941f80",
+        "x_groq": {
+          "id": "req_01maq159tke54v2n018q5zqzmy",
+          "seed": 1440218192
+        },
+        "service_tier": "on_demand"
+      }
+    }
+  ]
+}

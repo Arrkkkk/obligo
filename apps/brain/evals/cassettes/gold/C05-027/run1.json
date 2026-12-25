@@ -1,0 +1,91 @@
+{
+  "segment_id": "C05-027",
+  "run": 1,
+  "recorded_at": "2026-12-25T16:30:52+00:00",
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_version": "v3",
+  "segment_sha256": "6f854c001b6b372775267323f0d544dbef961a53cf51ba72323637e2e43a87de",
+  "guideline_version": "v0.41",
+  "responses": [
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-6f4a1f78-c8c8-4e4b-a7ba-69cca6328e4d",
+        "object": "chat.completion",
+        "created": 1798216216,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"obligations\":[{\"span_text\":\"Life Technologies shall keep Biocept fully informed as to all discoveries and technical developments (including, without limitations, any inventions) made by Life Technologies during the Term related to the Assay or Tests.\",\"modality\":\"MUST\",\"obligor_alias\":\"Life Technologies\",\"obligee_alias\":\"Biocept\",\"action\":\"KEEP\",\"object_class\":\"discoveries_and_technical_developments\",\"object_raw_text\":\"all discoveries and technical developments (including, without limitations, any inventions)\",\"temporal_raw\":\"during the Term\",\"condition_raws\":[],\"confidence\":0.95}]}",
+              "reasoning": "We need to extract obligations. The segment: \"(f) Technical Developments. Life Technologies shall keep Biocept fully informed as to all discoveries and technical developments (including, without limitations, any inventions) made by Life Technologies during the Term related to the Assay or Tests.\"\n\nWe have an obligation: \"Life Technologies shall keep Biocept fully informed as to all discoveries and technical developments (including, without limitations, any inventions) made by Life Technologies during the Term related to the Assay or Tests.\"\n\nModality: \"shall\" => MUST.\n\nObligor_alias: \"Life Technologies\". Obligee_alias: \"Biocept\". Action: \"KEEP INFORMED\" maybe \"KEEP\" or \"INFORM\". The governing verb: \"KEEP\". Could be \"KEEP\". Or \"INFORM\". The phrase \"shall keep Biocept fully informed\". The main verb is \"keep\". So action = KEEP.\n\nObject_class: something like \"discoveries_and_technical_developments\". object_raw_text: \"all discoveries and technical developments (including, without limitations, any inventions)\". Temporal_raw: \"during the Term\". Condition_raws: none.\n\nCheck that temporal_raw is substring of span_text. Yes \"during the Term\". Must match case: In text it's \"during the Term\". Actually text: \"made by Life Technologies during the Term related to the Assay or Tests.\" The phrase \"during the Term\" appears. So include that.\n\nSpan_text must include leading clause if any. The clause starts with \"Life Technologies shall keep Biocept fully informed as to all discoveries and technical developments (including, without limitations, any inventions) made by Life Technologies during the Term related to the Assay or Tests.\"\n\nWe need to include the entire sentence. It ends with period. So span_text = that sentence.\n\nMake JSON with confidence maybe 0.95.\n\nCheck all fields are substrings of span_text.\n\nobligor_alias \"Life Technologies\" appears. obligee_alias \"Biocept\". object_raw_text \"all discoveries and technical developments (including, without limitations, any inventions)\" appears exactly? In span_text: \"as to all discoveries and technical developments (including, without limitations, any inventions)\". The phrase includes \"all discoveries and technical developments (including, without limitations, any inventions)\". Yes.\n\nTemporal_raw \"during the Term\". In span_text it's \"during the Term\". Good.\n\nCondition_raws empty.\n\nNow produce JSON."
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.156233228,
+          "prompt_tokens": 1458,
+          "prompt_time": 0.037113132,
+          "completion_tokens": 627,
+          "completion_time": 0.735745783,
+          "total_tokens": 2085,
+          "total_time": 0.772858915,
+          "completion_tokens_details": {
+            "reasoning_tokens": 493
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_ab8e9db042",
+        "x_groq": {
+          "id": "req_01maq0kvfde44sg4njcqax379m",
+          "seed": 16100857
+        },
+        "service_tier": "on_demand"
+      }
+    },
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-0b9a9d07-39fa-4bfb-85af-ee21c9c8d8b9",
+        "object": "chat.completion",
+        "created": 1798216252,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"repairs\": []}",
+              "reasoning": "We need to produce JSON with repairs array. Only field to correct is temporal_raw for index 0. Need to find a shorter contiguous substring of span_text that is the timing phrase on its own. Original temporal_raw is \"during the Term\". The span_text includes \"... made by Life Technologies during the Term related to the Assay or Tests.\" So \"during the Term\" appears as contiguous substring. But the problem says it does not match supported shapes. However we can provide a shorter substring that is the timing phrase on its own. Could we provide \"during the Term\"? That's same as original, still not matching shapes. Need a substring that is just \"the Term\"? That is still not matching shapes. The supported shapes: 'within <N> <unit> of <trigger>', 'by <YYYY-MM-DD>', 'every <N> <unit>', 'during <YYYY-MM-DD>..<YYYY-MM-DD>', or 'before <trigger>' / 'after <trigger>'. \"during the Term\" does not match. Could we extract \"Term\"? Not matching. Maybe we can omit temporal_raw entirely? The instruction: you may return this ONLY when a candidate's diagnostic asks you to, and then you may ONLY SHORTEN it. If no shorter verbatim substring of span_text is a clean timing phrase on its own, omit that candidate from your response entirely. So we need to see if there is a shorter substring that qualifies as a clean timing phrase per supported shapes. \"during the Term\" is not one of the shapes. \"Term\" alone is not. \"the Term\" not. So there is no acceptable substring. Therefore we must omit that candidate from response entirely. That means repairs array empty.\n\nThus output {\"repairs\": []}."
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.052073881,
+          "prompt_tokens": 1677,
+          "prompt_time": 0.047338141,
+          "completion_tokens": 369,
+          "completion_time": 0.481980549,
+          "total_tokens": 2046,
+          "total_time": 0.52931869,
+          "completion_tokens_details": {
+            "reasoning_tokens": 354
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_32df589b64",
+        "x_groq": {
+          "id": "req_01maq0my31e1bvgm49ppdd0649",
+          "seed": 520481138
+        },
+        "service_tier": "on_demand"
+      }
+    }
+  ]
+}
