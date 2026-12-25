@@ -142,6 +142,10 @@ The recorder defaults to a plan-only dry run. It reaches the live path only with
 
 **No live run may start until the reviewer supplies the approval-token line. It is added in a separate small commit after approval.** This draft deliberately contains none. With zero such lines, `read_approval_token` raises *"REFUSING: expected exactly one APPROVAL_TOKEN line"* before any client is constructed.
 
+Approved by the reviewer on 2026-12-25 for cap 156 and the sub-caps in section 2; session 1 only is approved to run first, and each later session needs its own approval. The approval token line follows.
+
+APPROVAL_TOKEN: cu12-s1s5-cap156-2026-12-25
+
 ## 11. Preconditions still unmet when this was written
 
 - **Reviewer spend approval** for cap 156 and the sub-caps in §2: unmet.
