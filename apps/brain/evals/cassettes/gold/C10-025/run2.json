@@ -1,0 +1,94 @@
+{
+  "segment_id": "C10-025",
+  "run": 2,
+  "recorded_at": "2026-12-26T16:09:06+00:00",
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_version": "v3",
+  "segment_sha256": "ddb713fb0ff59fe940f52e77614bee2552aad25db367343cfdccefbef8c37ed8",
+  "guideline_version": "v0.65",
+  "responses": [
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-8049df41-a48f-485f-9ac7-303b687a89ee",
+        "object": "chat.completion",
+        "created": 1798301310,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"obligations\":[{\"span_text\":\"If such party elects to challenge the disclosure, no confidential information shall be disclosed during the pendency of such challenge.\",\"modality\":\"MUST_NOT\",\"obligor_alias\":\"such party\",\"obligee_alias\":\"\",\"action\":\"DISLOSE\",\"object_class\":\"confidential_information\",\"object_raw_text\":\"confidential information\",\"temporal_raw\":\"during the pendency of such challenge\",\"condition_raws\":[\"If such party elects to challenge the disclosure\"],\"confidence\":0.9}]}",
+              "reasoning": "We need to extract obligations. The segment:\n\n\"(b) as may be required by law, court order or any governmental or regulatory authority; provided, however, that the other\u00a0party\u00a0reserves the right to challenge such disclosure under applicable law. If such party elects to challenge the disclosure, no confidential information shall be disclosed\u00a0during the pendency of such challenge.\"\n\nWe need to find sentences that impose duty, prohibition, permission, expectation.\n\nFirst clause: \"(b) as may be required by law, court order or any governmental or regulatory authority; provided, however, that the other party reserves the right to challenge such disclosure under applicable law.\"\n\nThis seems not an obligation but a condition about disclosure. Not a duty.\n\nSecond clause: \"If such party elects to challenge the disclosure, no confidential information shall be disclosed during the pendency of such challenge.\"\n\nThis is a prohibition: \"no confidential information shall be disclosed\". Obligor? The party that would disclose? The clause says \"no confidential information shall be disclosed\". Who is the obligor? The party that might disclose, presumably the party subject to the clause. The phrase \"such party\" refers to the party that elects to challenge the disclosure. So the obligor is \"such party\". The obligee? Not specified; maybe the other party? But not explicit. The clause says \"no confidential information shall be disclosed\". It doesn't name a recipient. Could be to any party. In such case, we may leave obligee_alias empty string? The spec expects obligee_alias exactly as appears in span_text. If not present, maybe empty string. In example they left obligee_alias empty when not present. So we can set obligee_alias \"\".\n\nWe need to include leading clause if conditional. The sentence starts with \"If such party elects to challenge the disclosure, no confidential information shall be disclosed during the pendency of such challenge.\"\n\nThus span_text should include the whole sentence. Include the leading \"If such party elects to challenge the disclosure,\".\n\nNow modality: \"shall not be disclosed\" => prohibition => MUST_NOT? The allowed modalities: MUST, MUST_NOT, SHOULD, MAY. So \"shall not be disclosed\" is a prohibition, so MUST_NOT.\n\nObligor_alias: \"such party\". Must be exactly as appears. In span_text, it's \"such party\". Good.\n\nObligee_alias: none. So empty string.\n\nAction: governing verb: \"DISLOSE\". Upper case.\n\nObject_class: maybe \"confidential_information\". Use lower snake case.\n\nobject_raw_text: \"confidential information\". Must be literal substring. In span_text it's \"confidential information\". Yes.\n\ntemporal_raw: \"during the pendency of such challenge\". That's a timing phrase. Must be literal substring. Yes.\n\ncondition_raws: list of conditional phrases. The \"If such party elects to challenge the disclosure\" is a condition. Must be literal substring. So include that phrase exactly as appears: \"If such party elects to challenge the disclosure\". Note includes leading \"If\". Good.\n\nCheck that temporal_raw is substring of span_text: yes.\n\nNow confidence: we need to include confidence field? The spec example includes confidence. The required shape includes confidence? The description didn't mention confidence explicitly but examples include it. The initial spec says \"For each candidate obligation you find, extract: ...\" It didn't list confidence, but examples include confidence. Probably we should include confidence field. Safer to include confidence with a numeric value like 0.9.\n\nThus produce JSON:\n\n{\n \"obligations\": [\n   {\n     \"span_text\": \"If such party elects to challenge the disclosure, no confidential information shall be disclosed during the pendency of such challenge.\",\n     \"modality\": \"MUST_NOT\",\n     \"obligor_alias\": \"such party\",\n     \"obligee_alias\": \"\",\n     \"action\": \"DISLOSE\",\n     \"object_class\": \"confidential_information\",\n     \"object_raw_text\": \"confidential information\",\n     \"temporal_raw\": \"during the pendency of such challenge\",\n     \"condition_raws\": [\"If such party elects to challenge the disclosure\"],\n     \"confidence\": 0.9\n   }\n ]\n}\n\nCheck that all substrings are exact. The span_text includes period at end. The condition phrase includes no trailing comma? In original: \"If such party elects to challenge the disclosure, no confidential information shall be disclosed during the pendency of such challenge.\" The condition phrase is \"If such party elects to challenge the disclosure\". That's exact substring before comma. Good.\n\nTemporal phrase: \"during the pendency of such challenge\". In original: \"during the pendency of such challenge.\" includes period after challenge. Our substring excludes period. That's okay as substring. It appears exactly before period. Good.\n\nNow ensure JSON compact, no extra spaces? It's okay.\n\nReturn only JSON."
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.07977269,
+          "prompt_tokens": 1472,
+          "prompt_time": 0.040967676,
+          "completion_tokens": 1116,
+          "completion_time": 1.437017967,
+          "total_tokens": 2588,
+          "total_time": 1.477985643,
+          "completion_tokens_details": {
+            "reasoning_tokens": 1000
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_6334eaf895",
+        "x_groq": {
+          "id": "req_01mashrpfee8ety4qtwvk8deb9",
+          "seed": 500908817
+        },
+        "service_tier": "on_demand"
+      }
+    },
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-25c9de39-b565-44c1-807a-cdba14daba4d",
+        "object": "chat.completion",
+        "created": 1798301345,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"repairs\": []}",
+              "reasoning": "We need to produce JSON with repairs array. There's one failure, index 0, field temporal_raw needs correction. We must find a shorter contiguous substring of span_text that is the timing phrase on its own. Span_text: \"If such party elects to challenge the disclosure, no confidential information shall be disclosed during the pendency of such challenge.\"\n\nWe need a substring that is the timing phrase. The phrase \"during the pendency of such challenge\" is the timing phrase, but it's not in supported shapes. However we need to return a shorter contiguous substring that is the timing phrase on its own. Could we return \"during the pendency of such challenge\"? That's the same as original, which is not acceptable because it's not matching shapes, but the rule says we must return a shorter substring that is the timing phrase on its own. The original is the whole phrase; maybe we can return \"during the pendency\". That's a contiguous substring, but is that the timing phrase? The phrase \"during the pendency\" maybe still not matching shapes. The supported shapes are specific; none of them include \"during the pendency\". So any substring likely still not match shapes, but the rule says we must return a shorter substring; if no shorter substring is a clean timing phrase on its own, we must omit the candidate entirely. However we can try to find a substring that is just \"during the pendency\". That's still not a supported shape. The rule: \"If no shorter verbatim substring of span_text is a clean timing phrase on its own, omit that candidate from your response entirely.\" So we need to decide if any substring qualifies as a clean timing phrase. The supported shapes are limited: within N unit of trigger, by date, every N unit, during date..date, before trigger, after trigger. \"during the pendency of such challenge\" does not match any. Could we extract \"during the pendency of such challenge\" is not matching. Could we extract \"during the pendency\"? Still not matching. Could we extract \"pendency\"? No. So likely no acceptable substring. Therefore we must omit the candidate entirely, i.e., return empty repairs list.\n\nThus output {\"repairs\": []}."
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.018676339,
+          "prompt_tokens": 1700,
+          "prompt_time": 0.01698785,
+          "completion_tokens": 464,
+          "completion_time": 0.677988986,
+          "total_tokens": 2164,
+          "total_time": 0.694976836,
+          "prompt_tokens_details": {
+            "cached_tokens": 1024
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 449
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_f5a72866e5",
+        "x_groq": {
+          "id": "req_01mashss82e4htserrqg1zy70b",
+          "seed": 1575023413
+        },
+        "service_tier": "on_demand"
+      }
+    }
+  ]
+}
