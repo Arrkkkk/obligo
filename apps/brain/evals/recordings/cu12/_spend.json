@@ -1,7 +1,7 @@
 {
   "pass": "cu12",
   "pass_cap": 156,
-  "pass_calls_used": 44,
+  "pass_calls_used": 68,
   "sessions": {
     "session1-attempt1": {
       "guideline_version": "v0.41",
@@ -32,6 +32,14 @@
       "recording_calls": 8,
       "catalogue_calls_charged": 0,
       "invocations": 3,
+      "isolated": {},
+      "halted": null
+    },
+    "session5-attempt1": {
+      "guideline_version": "v0.68",
+      "recording_calls": 24,
+      "catalogue_calls_charged": 0,
+      "invocations": 12,
       "isolated": {},
       "halted": null
     }

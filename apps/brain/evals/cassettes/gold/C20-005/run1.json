@@ -1,0 +1,91 @@
+{
+  "segment_id": "C20-005",
+  "run": 1,
+  "recorded_at": "2026-12-26T17:01:23+00:00",
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_version": "v3",
+  "segment_sha256": "e0b5118a2bc9f63eadff3fc4d0b1c94d704cfc1c73c69d31a741497a3d1cfaa5",
+  "guideline_version": "v0.68",
+  "responses": [
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-aee0ae87-490a-4477-a8bd-3e508ec66dba",
+        "object": "chat.completion",
+        "created": 1798304447,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"obligations\":[{\"span_text\":\"a) For the first sixty (60) minutes of Downtime during Normal Business Hours or the first four (4) hours of Downtime outside of Normal Business Hours (\\\"Initial Downtime\\\"), eGain will credit Customer's account for one (1) day of service.\",\"modality\":\"MUST\",\"obligor_alias\":\"eGain\",\"obligee_alias\":\"Customer\",\"action\":\"CREDIT\",\"object_class\":\"service_credit\",\"object_raw_text\":\"Customer's account for one (1) day of service\",\"temporal_raw\":null,\"condition_raws\":[\"For the first sixty (60) minutes of Downtime during Normal Business Hours or the first four (4) hours of Downtime outside of Normal Business Hours (\\\"Initial Downtime\\\")\"],\"confidence\":0.9}]}",
+              "reasoning": "We need to extract obligations. The segment: \"a) For the first sixty (60) minutes of Downtime during Normal Business Hours or the first four (4) hours of Downtime outside of Normal Business Hours (\"Initial Downtime\"), eGain will credit Customer's account for one (1) day of service.\"\n\nWe need to identify obligation: eGain will credit Customer's account for one day of service. That's a duty (MUST? The language \"will\" indicates a promise, likely MUST). Modality: MUST (or SHOULD?). Usually \"will\" is a future promise, considered MUST. We'll choose MUST.\n\nSpan_text must include leading clause if any condition. The clause includes \"For the first sixty (60) minutes of Downtime during Normal Business Hours or the first four (4) hours of Downtime outside of Normal Business Hours (\"Initial Downtime\"), eGain will credit Customer's account for one (1) day of service.\"\n\nWe need to include the leading clause because it sets condition. So span_text is the whole sentence as above.\n\nObligor_alias: \"eGain\". Obligee_alias: \"Customer\". Action: \"CREDIT\". Object_class: maybe \"service_credit\". object_raw_text: \"Customer's account for one (1) day of service\" or maybe \"Customer's account\". The object is the credit. The phrase \"Customer's account for one (1) day of service\" is the object. We'll set object_raw_text as \"Customer's account for one (1) day of service\". Temporal_raw: there is no explicit deadline, but there is condition phrase \"For the first sixty (60) minutes of Downtime during Normal Business Hours or the first four (4) hours of Downtime outside of Normal Business Hours (\"Initial Downtime\")\". That's a condition, not temporal. So temporal_raw null.\n\nCondition_raws: list includes the leading clause: \"For the first sixty (60) minutes of Downtime during Normal Business Hours or the first four (4) hours of Downtime outside of Normal Business Hours (\\\"Initial Downtime\\\")\". Must be literal substring of span_text. Yes.\n\nCheck that all fields are substrings of span_text. obligor_alias \"eGain\" appears. obligee_alias \"Customer\" appears. object_raw_text appears exactly? In span_text: \"... eGain will credit Customer's account for one (1) day of service.\" So \"Customer's account for one (1) day of service\" is present. Yes.\n\nTemporal_raw null.\n\nNow produce JSON with confidence maybe 0.9.\n\nMake sure JSON compact, no extra spaces beyond needed. Provide obligations list with one object.\n\nCheck modality: MUST. Could also be SHOULD, but we choose MUST.\n\nNow produce final."
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.047479586,
+          "prompt_tokens": 1469,
+          "prompt_time": 0.034314983,
+          "completion_tokens": 741,
+          "completion_time": 0.880138431,
+          "total_tokens": 2210,
+          "total_time": 0.914453414,
+          "completion_tokens_details": {
+            "reasoning_tokens": 563
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_6cbd6c1946",
+        "x_groq": {
+          "id": "req_01masmre27e9f9e61p8863vq1r",
+          "seed": 493735462
+        },
+        "service_tier": "on_demand"
+      }
+    },
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-3482c5f3-6c5e-461b-aef9-f9bca694514a",
+        "object": "chat.completion",
+        "created": 1798304482,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"repairs\":[{\"index\":0,\"action\":\"PROVIDE\"}]}",
+              "reasoning": "We need to output JSON with repairs array. Only one candidate index 0, field to correct is action. Need to map to allowed verb list. Clause: \"eGain will credit Customer's account for one (1) day of service.\" The verb \"credit\" meaning to provide a credit. Closest allowed verb? Possibly \"PROVIDE\" (to provide a credit). Could also be \"PAY\" but credit is not paying money, it's giving a service credit. Provide seems appropriate. So action = \"PROVIDE\". Also modality is currently \"MUST\". The clause says \"eGain will credit...\" That's a future statement, likely an obligation. \"will\" maps to MUST. So keep as is. No other fields to correct. So output repair with index 0, action \"PROVIDE\". Only include corrected field. JSON: {\"repairs\":[{\"index\":0,\"action\":\"PROVIDE\"}]}. Ensure compact."
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.267686563,
+          "prompt_tokens": 1835,
+          "prompt_time": 0.095865371,
+          "completion_tokens": 219,
+          "completion_time": 0.370312491,
+          "total_tokens": 2054,
+          "total_time": 0.466177862,
+          "completion_tokens_details": {
+            "reasoning_tokens": 194
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_f78e8edd60",
+        "x_groq": {
+          "id": "req_01masmsgtve1dbqabmgxpx1sjw",
+          "seed": 530433984
+        },
+        "service_tier": "on_demand"
+      }
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "segment_id": "C06-018",
+  "run": 2,
+  "recorded_at": "2026-12-26T17:03:45+00:00",
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_version": "v3",
+  "segment_sha256": "bf9d0df2a77dbd39fff7cda8c7f5085c547a3cceead69ba7272950639d1a91c6",
+  "guideline_version": "v0.68",
+  "responses": [
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-254db82c-5313-4b6d-b07b-e3df8fd498c3",
+        "object": "chat.completion",
+        "created": 1798304590,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"obligations\":[{\"span_text\":\"(xx) in addition to the Lease/Contract Designation Rights, Purchaser shall have the right, upon written notice to Merchant and as reflected in notices filed in the Bankruptcy Cases from time to time, direct Merchant to reject any Lease or Contract as specified by Purchaser;\",\"modality\":\"MAY\",\"obligor_alias\":\"Purchaser\",\"obligee_alias\":\"Merchant\",\"action\":\"DIRECT\",\"object_class\":\"lease_or_contract\",\"object_raw_text\":\"any Lease or Contract\",\"temporal_raw\":\"from time to time\",\"condition_raws\":[],\"confidence\":0.9}]}",
+              "reasoning": "We need to extract obligations. The segment:\n\n\"(xx) in addition to the Lease/Contract Designation Rights, Purchaser shall have the right, upon written notice to Merchant and as reflected in notices filed in the Bankruptcy Cases from time to time, direct Merchant to reject any Lease or Contract as specified by Purchaser;\"\n\nWe need to identify obligations: It says \"Purchaser shall have the right, ... direct Merchant to reject any Lease or Contract as specified by Purchaser\". This is a permission (right) not a duty. The modality: \"MAY\" perhaps? The phrase \"shall have the right\" indicates permission, not obligation. So it's not an obligation? The instruction says candidate obligations are sentences or clauses that impose a duty, prohibition, permission, or expectation on one party toward another. Permission counts as an obligation? It says \"impose a duty, prohibition, permission, or expectation\". So permission qualifies. So we can extract this as an obligation: Purchaser may direct Merchant to reject any Lease or Contract as specified by Purchaser, upon written notice to Merchant and as reflected in notices filed in the Bankruptcy Cases from time to time.\n\nWe need to capture the entire clause including leading temporal/condition? There's no explicit temporal phrase, but there are conditions: \"upon written notice to Merchant\" and \"as reflected in notices filed in the Bankruptcy Cases from time to time\". Those are condition-like phrases. They are not \"if\" but \"upon\". The spec says condition_raws: list of literal \"if\"-type conditional phrases. It says \"list of literal \"if\"-type conditional phrases\". So only \"if\" clauses? It says \"if\"-type conditional phrases. So maybe we only include those starting with \"if\". Here we have \"upon\". Not \"if\". So condition_raws likely empty.\n\nTemporal_raw: any deadline/timing phrase. There's \"from time to time\". That's a timing phrase but not a deadline. Could be considered temporal. But it's not a clear deadline like \"within\". Might be considered temporal. The spec says literal deadline or timing phrase. \"from time to time\" is a timing phrase. It's within the clause \"as reflected in notices filed in the Bankruptcy Cases from time to time\". That phrase is part of the clause. Should we include it as temporal_raw? Possibly. But it's not a clear deadline. Could include \"from time to time\". It's a literal substring. Let's include it.\n\nNow we need to produce fields:\n\nspan_text: must include the entire clause. Should we include leading \"(xx) in addition to the Lease/Contract Designation Rights,\"? That's a leading clause that sets context. The clause starts with \"(xx) in addition to the Lease/Contract Designation Rights, Purchaser shall have the right, upon written notice to Merchant and as reflected in notices filed in the Bankruptcy Cases from time to time, direct Merchant to reject any Lease or Contract as specified by Purchaser;\"\n\nWe need to include the leading clause if it establishes timing, conditions, or scope. The leading \"(xx) in addition to the Lease/Contract Designation Rights,\" is a scope clause. So we should include it. So span_text is the whole sentence as above.\n\nmodality: Since it's a right, it's permission: \"MAY\". The phrase \"shall have the right\" indicates permission. So modality = \"MAY\".\n\nobligor_alias: \"Purchaser\" appears in span_text.\n\nobligee_alias: The party to whom the obligation is owed. Here Purchaser directs Merchant. So the obligee is \"Merchant\". The clause: \"direct Merchant to reject...\" So Merchant is the party being directed. So obligee_alias = \"Merchant\". Must be exactly as appears: \"Merchant\".\n\naction: governing verb: \"DIRECT\". Upper case.\n\nobject_class: what is being directed? The object is \"any Lease or Contract\". So maybe \"lease_or_contract\". Use snake_case. So \"lease_or_contract\".\n\nobject_raw_text: literal phrase \"any Lease or Contract\". Must match exactly. In span_text: \"any Lease or Contract\". Yes.\n\ntemporal_raw: \"from time to time\". That's literal substring. Include that.\n\ncondition_raws: empty list because no \"if\". Could also include \"upon written notice to Merchant\" as condition? But it's not \"if\". The spec says \"if\"-type conditional phrases. So we leave empty.\n\nconfidence: we need to include confidence field? The example includes confidence. The spec didn't mention confidence explicitly but examples have it. The shape includes confidence. So we should include confidence numeric. Provide maybe 0.9.\n\nNow ensure all fields are literal substrings of span_text.\n\nCheck: \"Purchaser\" appears. \"Merchant\" appears. \"any Lease or Contract\" appears. \"from time to time\" appears. Yes.\n\nNow produce JSON.\n\nMake sure no extra whitespace, compact.\n\n"
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.017303445,
+          "prompt_tokens": 1463,
+          "prompt_time": 0.005540184,
+          "completion_tokens": 1133,
+          "completion_time": 1.466531988,
+          "total_tokens": 2596,
+          "total_time": 1.472072172,
+          "prompt_tokens_details": {
+            "cached_tokens": 1280
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 997
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_a5e2698f4b",
+        "x_groq": {
+          "id": "req_01masmws7jev88c5n68pkatce3",
+          "seed": 1053993414
+        },
+        "service_tier": "on_demand"
+      }
+    },
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-8bd5b9af-61ed-4316-a1b7-d41e4ab8efc2",
+        "object": "chat.completion",
+        "created": 1798304625,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"repairs\": []}",
+              "reasoning": "We need to produce JSON repairs. Only field to correct is temporal_raw for index 0. Need to find a shorter contiguous substring of span_text that is a timing phrase on its own. The original temporal_raw is \"from time to time\". The span_text includes \"... from time to time, direct Merchant ...\". The phrase \"from time to time\" is already a phrase but not matching supported shapes. We need a shorter substring that is a timing phrase on its own. Could we extract \"from time to time\" is the phrase; but it's not acceptable shape. Need a substring that is a timing phrase that matches one of the five shapes. The shapes: \n1. 'within <N> <unit> of <trigger>'\n2. 'by <YYYY-MM-DD>'\n3. 'every <N> <unit>'\n4. 'during <YYYY-MM-DD>..<YYYY-MM-DD>'\n5. 'before <trigger>' / 'after <trigger>'\n\nFrom the span_text, there is no such phrase. The only timing phrase is \"from time to time\". That's not acceptable. Could we extract \"time to time\"? Not a shape. \"from time\" no. So there is no shorter contiguous substring that matches supported shapes. In that case, we must omit the candidate entirely (i.e., not include in repairs). The instruction: \"If no shorter verbatim substring of span_text is a clean timing phrase on its own, omit that candidate from your response entirely.\" So we should output {\"repairs\": []}.\n\nCheck: we only correct fields when possible. Since we cannot produce a valid temporal_raw, we omit. So final JSON with empty repairs.\n\n"
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.047629029,
+          "prompt_tokens": 1692,
+          "prompt_time": 0.017037451,
+          "completion_tokens": 355,
+          "completion_time": 0.506092004,
+          "total_tokens": 2047,
+          "total_time": 0.523129455,
+          "prompt_tokens_details": {
+            "cached_tokens": 1024
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 340
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_af78941f80",
+        "x_groq": {
+          "id": "req_01masmxw0he09r5q2fqergpc0g",
+          "seed": 541097932
+        },
+        "service_tier": "on_demand"
+      }
+    }
+  ]
+}

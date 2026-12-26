@@ -1,0 +1,91 @@
+{
+  "segment_id": "C06-018",
+  "run": 3,
+  "recorded_at": "2026-12-26T17:09:19+00:00",
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_version": "v3",
+  "segment_sha256": "bf9d0df2a77dbd39fff7cda8c7f5085c547a3cceead69ba7272950639d1a91c6",
+  "guideline_version": "v0.68",
+  "responses": [
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-eb760029-80e3-4f5c-85b8-a567b07676aa",
+        "object": "chat.completion",
+        "created": 1798304900,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"obligations\":[{\"span_text\":\"(xx) in addition to the Lease/Contract Designation Rights, Purchaser shall have the right, upon written notice to Merchant and as reflected in notices filed in the Bankruptcy Cases from time to time, direct Merchant to reject any Lease or Contract as specified by Purchaser;\",\"modality\":\"MAY\",\"obligor_alias\":\"Purchaser\",\"obligee_alias\":\"Merchant\",\"action\":\"DIRECT\",\"object_class\":\"lease_or_contract\",\"object_raw_text\":\"any Lease or Contract\",\"temporal_raw\":null,\"condition_raws\":[],\"confidence\":0.9}]}",
+              "reasoning": "We need to extract obligations. The segment:\n\n\"(xx) in addition to the Lease/Contract Designation Rights, Purchaser shall have the right, upon written notice to Merchant and as reflected in notices filed in the Bankruptcy Cases from time to time, direct Merchant to reject any Lease or Contract as specified by Purchaser;\"\n\nWe need to identify obligations: It says \"Purchaser shall have the right, ... direct Merchant to reject any Lease or Contract as specified by Purchaser\". This is a permission (right) not a duty. The modality: \"MAY\" perhaps? The phrase \"shall have the right\" indicates permission, not obligation. So it's not an obligation? The instruction says candidate obligations are sentences that impose a duty, prohibition, permission, or expectation. Permission counts as an obligation? It says \"impose a duty, prohibition, permission, or expectation\". So permission qualifies. So we can extract.\n\nWe need to capture the whole clause including any leading subordinate clause. The clause starts with \"(xx) in addition to the Lease/Contract Designation Rights, Purchaser shall have the right, upon written notice to Merchant and as reflected in notices filed in the Bankruptcy Cases from time to time, direct Merchant to reject any Lease or Contract as specified by Purchaser;\"\n\nWe need span_text exactly as appears, including punctuation. Must include leading clause if any. The leading clause is \"(xx) in addition to the Lease/Contract Designation Rights,\" which is a preamble. So include that.\n\nNow fill fields:\n\nspan_text: the whole sentence including trailing semicolon? It ends with \";\". Include that.\n\nmodality: Since it's a right, \"MAY\". The phrase \"shall have the right\" indicates permission. So modality = \"MAY\".\n\nobligor_alias: The party who owes the obligation. Here it's Purchaser? Actually the permission is for Purchaser to direct Merchant. So the obligor is Purchaser? The obligation is that Purchaser may direct Merchant. So obligor = Purchaser.\n\nobligee_alias: The party to whom the obligation is owed. The direction is to Merchant, i.e., Merchant is the party who must be directed? Actually the obligation is that Purchaser may direct Merchant to reject. The obligee is Merchant? The permission is for Purchaser to direct Merchant; the action is \"direct\". The obligee is Merchant? The phrase \"direct Merchant to reject...\" So the action is directed at Merchant. The obligation is on Purchaser to direct Merchant. The obligee is Merchant? Usually obligee is the party receiving the benefit. Here Merchant is the party being directed. The benefit is that Merchant gets direction? Might be ambiguous. But we need to pick literal alias as appears. The clause mentions both Purchaser and Merchant. The action is \"direct\". The object is \"Merchant to reject any Lease or Contract as specified by Purchaser\". Actually the object of \"direct\" is \"Merchant\". So the object is \"Merchant to reject any Lease or Contract as specified by Purchaser\". The obligee is Merchant? The instruction: \"obligee_alias: the party the obligation is owed to\". If Purchaser has the right to direct Merchant, the obligation is owed to Merchant? Not exactly. The obligation is that Purchaser may direct Merchant; the benefit is to Purchaser? Hmm. Usually a right is a permission to act, not an obligation to someone else. But we need to fill something. Could set obligee_alias as \"\" (empty) if not clear. But we must include literal substring. Could set obligee_alias as \"Merchant\". That appears.\n\naction: governing verb: \"DIRECT\". Upper case.\n\nobject_class: what is being directed? The object is \"any Lease or Contract\". So maybe \"lease_or_contract\". Use snake_case.\n\nobject_raw_text: literal phrase naming that object: \"any Lease or Contract\". It appears in text: \"any Lease or Contract\". Yes.\n\ntemporal_raw: any timing phrase? There is \"upon written notice to Merchant\" and \"as reflected in notices filed in the Bankruptcy Cases from time to time\". These are conditions, not temporal. \"upon written notice\" is condition. So temporal_raw = null.\n\ncondition_raws: list of literal \"if\"-type conditional phrases. The clause includes \"upon written notice to Merchant\" and \"as reflected in notices filed in the Bankruptcy Cases from time to time\". These are not \"if\" but are condition-like. The rule says condition_raws: list of literal \"if\"-type conditional phrases. It says \"if\"-type conditional phrases. So maybe we only include those starting with \"if\". There is none. So condition_raws = [].\n\nBut we might include \"upon written notice to Merchant\" as condition? Not \"if\". So empty.\n\nCheck that all fields are substrings of span_text. obligor_alias \"Purchaser\" appears. obligee_alias \"Merchant\" appears. object_raw_text \"any Lease or Contract\" appears. Yes.\n\nNow produce JSON with confidence maybe 0.9.\n\nReturn {\"obligations\": [ ... ]}. Ensure compact JSON.\n\n"
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.0179443,
+          "prompt_tokens": 1463,
+          "prompt_time": 0.034843626,
+          "completion_tokens": 1176,
+          "completion_time": 1.528962734,
+          "total_tokens": 2639,
+          "total_time": 1.56380636,
+          "completion_tokens_details": {
+            "reasoning_tokens": 1043
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_c98eb13ce4",
+        "x_groq": {
+          "id": "req_01masn67c0eh3bf8t63hz0g7j4",
+          "seed": 1632321508
+        },
+        "service_tier": "on_demand"
+      }
+    },
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-91c79208-d143-493f-9b68-611c9196e2c1",
+        "object": "chat.completion",
+        "created": 1798304959,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"repairs\":[{\"index\":0,\"action\":\"ENSURE\"}]}",
+              "reasoning": "We need to correct the candidate obligation at index 0. The failure is action not in taxonomy. We must replace action with a verb from list that best matches \"direct Merchant to reject any Lease or Contract\". The clause: \"Purchaser shall have the right ... direct Merchant to reject any Lease or Contract\". The governing verb is \"direct\". Not in list. Closest maybe \"INSTRUCT\"? Not in list. Could be \"COMPLY\"? No. \"ORDER\"? Not in list. \"REQUEST\"? Not in list. \"PROVIDE\"? Not. \"ENSURE\"? Could be \"ENSURE\" that Merchant rejects. Or \"COOPERATE\"? Not. \"COMPLY\" maybe Merchant must comply with direction. But the action is performed by Purchaser: they direct Merchant. Could map to \"REQUEST\" but not allowed. \"INSTRUCT\" not allowed. \"ORDER\" not allowed. \"ENSURE\" is about making sure something happens. Could be \"ENSURE\". The action list includes \"ENSURE\". So we can set action to ENSURE.\n\nNow modality: currently \"MAY\". The clause says \"Purchaser shall have the right ... direct Merchant\". \"Shall have the right\" indicates permission, not obligation. So modality MAY is appropriate? The mapping: \"may\" is permission. The clause uses \"shall have the right\" which is permission, so MAY is correct. So we keep modality unchanged.\n\nobject_class: \"lease_or_contract\" is fine.\n\ntemporal_raw: null, no need.\n\nWe only need to output corrected fields: action.\n\nThus JSON: {\"repairs\":[{\"index\":0,\"action\":\"ENSURE\"}]}\n\nCheck format: need compact JSON, no extra spaces? It's okay.\n\nReturn exactly that."
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.005462968,
+          "prompt_tokens": 1775,
+          "prompt_time": 0.059036861,
+          "completion_tokens": 382,
+          "completion_time": 0.55492188,
+          "total_tokens": 2157,
+          "total_time": 0.613958741,
+          "completion_tokens_details": {
+            "reasoning_tokens": 358
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_ecd4761a2d",
+        "x_groq": {
+          "id": "req_01masn8222e6va22yr5w7bzjyk",
+          "seed": 1310977362
+        },
+        "service_tier": "on_demand"
+      }
+    }
+  ]
+}

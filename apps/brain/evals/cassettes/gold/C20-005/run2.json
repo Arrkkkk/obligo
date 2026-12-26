@@ -1,0 +1,94 @@
+{
+  "segment_id": "C20-005",
+  "run": 2,
+  "recorded_at": "2026-12-26T17:06:32+00:00",
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_version": "v3",
+  "segment_sha256": "e0b5118a2bc9f63eadff3fc4d0b1c94d704cfc1c73c69d31a741497a3d1cfaa5",
+  "guideline_version": "v0.68",
+  "responses": [
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-0a098d10-e833-416a-8cdb-f863f27c77ad",
+        "object": "chat.completion",
+        "created": 1798304757,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"obligations\":[{\"span_text\":\"For the first sixty (60) minutes of Downtime during Normal Business Hours or the first four (4) hours of Downtime outside of Normal Business Hours (\\\"Initial Downtime\\\"), eGain will credit Customer's account for one (1) day of service.\",\"modality\":\"MUST\",\"obligor_alias\":\"eGain\",\"obligee_alias\":\"Customer\",\"action\":\"CREDIT\",\"object_class\":\"service_credit\",\"object_raw_text\":\"Customer's account\",\"temporal_raw\":\"For the first sixty (60) minutes of Downtime during Normal Business Hours or the first four (4) hours of Downtime outside of Normal Business Hours (\\\"Initial Downtime\\\")\",\"condition_raws\":[],\"confidence\":0.9}]}",
+              "reasoning": "We need to extract obligations. The segment: \"a) For the first sixty (60) minutes of Downtime during Normal Business Hours or the first four (4) hours of Downtime outside of Normal Business Hours (\"Initial Downtime\"), eGain will credit Customer's account for one (1) day of service.\"\n\nWe need to identify obligation: eGain will credit Customer's account for one day of service. This is a duty (obligation) to credit. Modality: \"will\" indicates MUST? Usually \"shall\" is MUST, \"will\" could be interpreted as obligation but maybe SHOULD? The guidelines: modality must be one of MUST, MUST_NOT, SHOULD, MAY. \"will\" is a future indicative, but in contracts often \"will\" is considered a promise = MUST. We'll choose MUST.\n\nObligor_alias: \"eGain\". Obligee_alias: \"Customer\". Action: \"CREDIT\". Object_class: maybe \"account_credit\" or \"service_credit\". Use \"service_credit\". object_raw_text: \"Customer's account for one (1) day of service\". Actually object is the thing being credited: \"Customer's account\". Could be \"Customer's account\". We'll include that phrase.\n\nTemporal_raw: The clause includes \"For the first sixty (60) minutes of Downtime during Normal Business Hours or the first four (4) hours of Downtime outside of Normal Business Hours (\"Initial Downtime\")\". That's a condition of when the credit applies, not a deadline. It's a condition, not temporal. But it's a leading clause that sets scope. It is a temporal phrase. Should we put it in temporal_raw? The rule: temporal_raw is deadline or timing phrase. This is a timing phrase. So we can include that entire phrase. However we must ensure it's a literal substring of span_text. The span_text must include that leading clause. So span_text should be the whole sentence: \"For the first sixty (60) minutes of Downtime during Normal Business Hours or the first four (4) hours of Downtime outside of Normal Business Hours (\"Initial Downtime\"), eGain will credit Customer's account for one (1) day of service.\"\n\nThus temporal_raw could be \"For the first sixty (60) minutes of Downtime during Normal Business Hours or the first four (4) hours of Downtime outside of Normal Business Hours (\"Initial Downtime\")\". That's a literal substring.\n\nCondition_raws: maybe none, because the temporal phrase is captured as temporal_raw. Could also treat as condition, but we already used temporal. So condition_raws empty.\n\nCheck that object_raw_text is substring: \"Customer's account\". That's in span_text. Could also include \"for one (1) day of service\". But object is the thing being credited: \"Customer's account\". We'll use that.\n\nNow produce JSON with confidence maybe 0.9.\n\nMake sure fields: span_text, modality, obligor_alias, obligee_alias, action, object_class, object_raw_text, temporal_raw, condition_raws, confidence.\n\nAll strings must be exact. Ensure quotes inside span_text are escaped properly in JSON. The span_text includes double quotes around \"Initial Downtime\". Must escape them.\n\nSpan_text: For the first sixty (60) minutes of Downtime during Normal Business Hours or the first four (4) hours of Downtime outside of Normal Business Hours (\"Initial Downtime\"), eGain will credit Customer's account for one (1) day of service.\n\nMake sure to include the leading \"a) \" maybe? The segment starts with \"a) \". Is that part of the clause? It is a list item marker. Should we include it? The obligation is the clause after that. The marker is not part of the obligation. But the span_text should be the exact substring that states the obligation. Including \"a) \" might be okay but it's not part of the clause. Better to start at \"For the first...\". The clause includes the leading temporal phrase. So span_text as above without \"a) \". That's fine.\n\nNow produce JSON."
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.288369467,
+          "prompt_tokens": 1467,
+          "prompt_time": 0.005370205,
+          "completion_tokens": 996,
+          "completion_time": 1.304981042,
+          "total_tokens": 2463,
+          "total_time": 1.310351247,
+          "prompt_tokens_details": {
+            "cached_tokens": 1280
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 830
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_a5e2698f4b",
+        "x_groq": {
+          "id": "req_01masn1w48etz8me3aeg7c69zz",
+          "seed": 1649539589
+        },
+        "service_tier": "on_demand"
+      }
+    },
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-ea00b489-50fc-4e08-b412-fddbd3e7514b",
+        "object": "chat.completion",
+        "created": 1798304792,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"repairs\": []}",
+              "reasoning": "We need to produce JSON with repairs array. Only one candidate index 0, field to correct temporal_raw. Need to find a shorter contiguous substring of span_text that is the timing phrase on its own. The span_text: \"For the first sixty (60) minutes of Downtime during Normal Business Hours or the first four (4) hours of Downtime outside of Normal Business Hours (\\\"Initial Downtime\\\")\". We need a substring that is a timing phrase. The phrase includes \"For the first sixty (60) minutes of Downtime during Normal Business Hours\" maybe that's a timing phrase? But the allowed shapes: 'within <N> <unit> of <trigger>', 'by <YYYY-MM-DD>', 'every <N> <unit>', 'during <YYYY-MM-DD>..<YYYY-MM-DD>', or 'before <trigger>' / 'after <trigger>'. The phrase \"For the first sixty (60) minutes of Downtime during Normal Business Hours\" does not match those shapes. However maybe \"first sixty (60) minutes of Downtime\" could be considered a timing phrase? Not matching shapes. The allowed shapes are limited; we need a substring that matches one of them. The segment does not contain any of those shapes. So we cannot produce a valid temporal_raw. The instruction: If no shorter verbatim substring of span_text is a clean timing phrase on its own, omit that candidate from your response entirely. So we should output empty repairs list.\n\nThus output {\"repairs\": []}."
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.048705082,
+          "prompt_tokens": 1761,
+          "prompt_time": 0.042464458,
+          "completion_tokens": 321,
+          "completion_time": 0.381690189,
+          "total_tokens": 2082,
+          "total_time": 0.424154647,
+          "completion_tokens_details": {
+            "reasoning_tokens": 306
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_32df589b64",
+        "x_groq": {
+          "id": "req_01masn2yzsekkbx1zpn5hfa58n",
+          "seed": 1999915683
+        },
+        "service_tier": "on_demand"
+      }
+    }
+  ]
+}

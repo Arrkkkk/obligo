@@ -1,0 +1,97 @@
+{
+  "segment_id": "C20-005",
+  "run": 3,
+  "recorded_at": "2026-12-26T17:12:31+00:00",
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_version": "v3",
+  "segment_sha256": "e0b5118a2bc9f63eadff3fc4d0b1c94d704cfc1c73c69d31a741497a3d1cfaa5",
+  "guideline_version": "v0.68",
+  "responses": [
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-637a90c5-7f24-4087-8f31-7486e62f5462",
+        "object": "chat.completion",
+        "created": 1798305115,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"obligations\":[{\"span_text\":\"a) For the first sixty (60) minutes of Downtime during Normal Business Hours or the first four (4) hours of Downtime outside of Normal Business Hours (\\\"Initial Downtime\\\"), eGain will credit Customer's account for one (1) day of service.\",\"modality\":\"MUST\",\"obligor_alias\":\"eGain\",\"obligee_alias\":\"Customer\",\"action\":\"CREDIT\",\"object_class\":\"service_credit\",\"object_raw_text\":\"Customer's account for one (1) day of service\",\"temporal_raw\":null,\"condition_raws\":[],\"confidence\":0.95}]}",
+              "reasoning": "We need to extract obligations. The segment: \"a) For the first sixty (60) minutes of Downtime during Normal Business Hours or the first four (4) hours of Downtime outside of Normal Business Hours (\"Initial Downtime\"), eGain will credit Customer's account for one (1) day of service.\"\n\nWe need to identify obligation: eGain will credit Customer's account for one day of service. That's a duty (obligation) to credit. Modality: \"will\" indicates MUST? Usually \"shall\" is MUST, \"will\" could be interpreted as obligation but maybe SHOULD? The guidelines: modality must be one of MUST, MUST_NOT, SHOULD, MAY. \"will\" is a future indicative, but in contracts often indicates obligation. I'd map to MUST. So modality: MUST.\n\nObligor_alias: \"eGain\". Obligee_alias: \"Customer\". Action: \"CREDIT\". Object_class: maybe \"account_credit\" or \"service_credit\". Use \"service_credit\". object_raw_text: \"Customer's account for one (1) day of service\". Actually object is the thing being credited: \"Customer's account\". Could include \"for one (1) day of service\". We'll include phrase \"Customer's account for one (1) day of service\". Temporal_raw: there is a leading clause \"For the first sixty (60) minutes of Downtime during Normal Business Hours or the first four (4) hours of Downtime outside of Normal Business Hours (\"Initial Downtime\")\". That's a condition of when the credit applies, not a deadline. It's a condition phrase, not temporal. But it's a leading clause that sets scope. It is not a temporal deadline but a condition. Should we put it in condition_raws? It's a \"for the first ...\". It's not an \"if\". Condition_raws expects \"if\"-type conditional phrases. This is not \"if\". So maybe condition_raws empty. Temporal_raw maybe null because no deadline. The leading clause is not a temporal phrase like \"within\". So temporal_raw null.\n\nBut we must ensure span_text includes the leading clause if we want to capture condition. The clause is part of the sentence. The entire sentence is: \"a) For the first sixty (60) minutes of Downtime during Normal Business Hours or the first four (4) hours of Downtime outside of Normal Business Hours (\"Initial Downtime\"), eGain will credit Customer's account for one (1) day of service.\"\n\nWe need to include the leading clause because it's part of the sentence. The span_text should be the whole sentence. Include the \"a) \" maybe? The clause includes \"a)\". Should we include that? It's part of the text. The obligation is within that sentence. The leading clause is \"For the first ...\". It's not a condition phrase with \"if\". So condition_raws empty.\n\nThus candidate:\n\nspan_text: exactly as in segment: \"a) For the first sixty (60) minutes of Downtime during Normal Business Hours or the first four (4) hours of Downtime outside of Normal Business Hours (\\\"Initial Downtime\\\"), eGain will credit Customer's account for one (1) day of service.\"\n\nMake sure to escape quotes correctly in JSON. The segment includes double quotes around Initial Downtime. In JSON string we need to escape them.\n\nmodality: \"MUST\"\n\nobligor_alias: \"eGain\"\n\nobligee_alias: \"Customer\"\n\naction: \"CREDIT\"\n\nobject_class: \"service_credit\"\n\nobject_raw_text: \"Customer's account for one (1) day of service\"\n\ntemporal_raw: null\n\ncondition_raws: [] (empty list)\n\nconfidence: we need to include confidence field? The example includes confidence. The spec didn't explicitly require confidence but examples have it. The shape described earlier: {\"obligations\": [{\"span_text\":..., \"modality\":..., \"obligor_alias\":..., \"obligee_alias\":..., \"action\":..., \"object_class\":..., \"object_raw_text\":..., \"temporal_raw\":..., \"condition_raws\": [], \"confidence\": 0.9}]} So we should include confidence. Provide a numeric between 0 and 1. Use 0.95.\n\nCheck all fields are substrings of span_text: obligor_alias \"eGain\" appears. obligee_alias \"Customer\" appears. object_raw_text \"Customer's account for one (1) day of service\" appears exactly? In span_text: \"... credit Customer's account for one (1) day of service.\" Yes includes that phrase. Good.\n\nTemporal_raw null is fine.\n\nCondition_raws empty.\n\nReturn JSON compact.\n\n"
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.017490425,
+          "prompt_tokens": 1465,
+          "prompt_time": 0.005558122,
+          "completion_tokens": 1095,
+          "completion_time": 1.391994819,
+          "total_tokens": 2560,
+          "total_time": 1.397552941,
+          "prompt_tokens_details": {
+            "cached_tokens": 1280
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 955
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_a5e2698f4b",
+        "x_groq": {
+          "id": "req_01masnct1mes7agnhffj4smsst",
+          "seed": 654411763
+        },
+        "service_tier": "on_demand"
+      }
+    },
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-6b014668-2968-40df-b4c6-d6e7452ea4d9",
+        "object": "chat.completion",
+        "created": 1798305150,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"repairs\":[{\"index\":0,\"action\":\"PROVIDE\"}]}",
+              "reasoning": "We need to correct the candidate obligation's action field because it's not in allowed list. We must map the clause's governing verb \"will credit\" to one of allowed verbs. The allowed list includes \"PROVIDE\", \"PAY\", \"CREDIT\" not there. Which is closest? \"credit\" is giving a credit to account, akin to \"PROVIDE\" maybe \"PAY\"? Credit is like providing a service credit, maybe \"PROVIDE\". Could also be \"PAY\" but credit is not paying money, it's providing a credit. So choose PROVIDE.\n\nWe must output JSON with repairs array containing index 0, and corrected field(s). Only include fields we correct: action. Also modality is correct? It is \"MUST\" but clause says \"eGain will credit\". That's a future statement, not necessarily mandatory? Usually \"will\" indicates obligation, so MUST is okay. No other fields need correction.\n\nThus output:\n\n{\n \"repairs\": [\n   {\"index\":0, \"action\":\"PROVIDE\"}\n ]\n}\n\nMake sure JSON compact, no extra spaces? It's okay.\n\n"
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.047570233,
+          "prompt_tokens": 1781,
+          "prompt_time": 0.019877032,
+          "completion_tokens": 250,
+          "completion_time": 0.388900118,
+          "total_tokens": 2031,
+          "total_time": 0.40877715,
+          "prompt_tokens_details": {
+            "cached_tokens": 1024
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 225
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_af78941f80",
+        "x_groq": {
+          "id": "req_01masndwtte6hbx018ysb9d8fs",
+          "seed": 526463263
+        },
+        "service_tier": "on_demand"
+      }
+    }
+  ]
+}
