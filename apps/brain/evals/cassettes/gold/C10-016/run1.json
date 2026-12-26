@@ -1,0 +1,91 @@
+{
+  "segment_id": "C10-016",
+  "run": 1,
+  "recorded_at": "2026-12-26T14:02:39+00:00",
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_version": "v3",
+  "segment_sha256": "84b4f8dd681b31f71c86ff8175d4419f9bb53c917932e4ce0faa081245c1f7a6",
+  "guideline_version": "v0.48",
+  "responses": [
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-f4c55fc9-6a03-4e59-b2ac-f56d95b2978c",
+        "object": "chat.completion",
+        "created": 1798293699,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"obligations\":[{\"span_text\":\"Subject to the Distributor fulfilling all the conditions in this clause 10, the Supplier shall indemnify the Distributor, defend and hold harmless against any liability incurred by the Distributor in respect of damage to property, death or personal injury arising from any fault or defect in the design of the Products and any reasonable costs, claims, demands and expenses, including reasonable attorneys' fees, arising out of or in connection with that liability (Relevant Claim), except to the extent the liability arises as a result of the wilful misconduct of the Distributor.\",\"modality\":\"MUST\",\"obligor_alias\":\"the Supplier\",\"obligee_alias\":\"the Distributor\",\"action\":\"INDEMNIFY\",\"object_class\":\"liability\",\"object_raw_text\":\"any liability incurred by the Distributor in respect of damage to property, death or personal injury arising from any fault or defect in the design of the Products and any reasonable costs, claims, demands and expenses, including reasonable attorneys' fees, arising out of or in connection with that liability (Relevant Claim)\",\"temporal_raw\":null,\"condition_raws\":[\"Subject to the Distributor fulfilling all the conditions in this clause 10\"],\"confidence\":0.9},{\"span_text\":\"The Supplier shall add the distributor to their current insurance certificate.\",\"modality\":\"MUST\",\"obligor_alias\":\"The Supplier\",\"obligee_alias\":\"\",\"action\":\"ADD\",\"object_class\":\"insurance_certificate\",\"object_raw_text\":\"the distributor to their current insurance certificate\",\"temporal_raw\":null,\"condition_raws\":[],\"confidence\":0.9}]}",
+              "reasoning": "We need to extract obligations. The segment:\n\n\"10.1 Subject to the Distributor fulfilling all the conditions in this clause 10, the Supplier shall indemnify the Distributor, defend and hold harmless against any liability incurred by the Distributor in respect of damage to property, death or personal injury arising from any fault or defect in the design of the Products and any reasonable costs, claims, demands and expenses, including reasonable attorneys' fees, arising out of or in connection with that liability (Relevant Claim), except to the extent the liability arises as a result of the wilful misconduct of the Distributor. The Supplier shall add the distributor to their current insurance certificate.\"\n\nWe have two obligations:\n\n1. \"Subject to the Distributor fulfilling all the conditions in this clause 10, the Supplier shall indemnify the Distributor, defend and hold harmless against any liability incurred by the Distributor in respect of damage to property, death or personal injury arising from any fault or defect in the design of the Products and any reasonable costs, claims, demands and expenses, including reasonable attorneys' fees, arising out of or in connection with that liability (Relevant Claim), except to the extent the liability arises as a result of the wilful misconduct of the Distributor.\"\n\nThis is a complex clause. The modality: \"shall\" => MUST. Obligor: \"the Supplier\". Obligee: \"the Distributor\". Action: \"INDEMNIFY\" maybe also \"DEFEND\" and \"HOLD_HARMLESS\". The governing verb? The first verb is \"shall indemnify\". Could treat action as INDEMNIFY. Object: \"the Distributor, defend and hold harmless against any liability incurred by the Distributor...\" Actually object is the liability? The indemnify is to indemnify the Distributor against any liability. So object_raw_text maybe \"any liability incurred by the Distributor in respect of damage to property, death or personal injury ...\". That's long. object_class maybe \"liability\". We'll need to include literal substring.\n\nTemporal_raw: none. Condition_raws: there is leading clause \"Subject to the Distributor fulfilling all the conditions in this clause 10\". That's a condition. Also \"except to the extent the liability arises as a result of the wilful misconduct of the Distributor\" is an exception, but it's a condition phrase? It's a limitation, not an \"if\". The rule says condition_raws are list of literal \"if\"-type conditional phrases. This is \"Subject to the Distributor fulfilling all the conditions in this clause 10\". That's not \"if\", but it's a condition phrase. The spec says \"list of literal \"if\"-type conditional phrases\". Might still include \"Subject to the Distributor fulfilling all the conditions in this clause 10\". It's not \"if\". Might be okay to include as condition. But to be safe, we could include it as condition_raws because it's a conditional phrase. The phrase is \"Subject to the Distributor fulfilling all the conditions in this clause 10\". That's a literal substring.\n\nSecond obligation: \"The Supplier shall add the distributor to their current insurance certificate.\"\n\nObligation: Supplier must add the distributor to their current insurance certificate. Modality MUST. Obligor \"The Supplier\". Obligee? Not explicit; maybe to the Distributor? It says \"add the distributor to their current insurance certificate.\" The obligation is to add the distributor (the party) to the certificate; the obligee could be the Distributor, but not explicitly \"to\". Could treat obligee as empty string? The spec expects obligee_alias: the party the obligation is owed to, exactly as appears within span_text. In this sentence, there is no explicit \"to\". So maybe obligee_alias empty. But we could consider the Distributor as the party benefiting, but not explicit. Safer to leave empty string.\n\nAction: \"ADD\". Object_class: \"insurance_certificate\". object_raw_text: \"the distributor to their current insurance certificate\"? Actually the object is \"the distributor to their current insurance certificate\". The verb \"add\" takes object \"the distributor\" and prepositional phrase \"to their current insurance certificate\". The object phrase could be \"the distributor to their current insurance certificate\". We'll quote that.\n\nTemporal_raw: none. Condition_raws: none.\n\nNow need to ensure span_text includes leading clause for first obligation. It already includes \"Subject to the Distributor fulfilling all the conditions in this clause 10, the Supplier shall indemnify ...\". Good.\n\nNow we need to produce JSON with obligations list. Also include confidence field (not required but example includes). The spec didn't mention confidence but example includes. The shape includes confidence. Should we include? The spec says \"extract candidate obligations ... For each candidate obligation you find, extract: ...\". It didn't list confidence, but example includes confidence. Probably we should include confidence. Safer to include confidence numeric like 0.9.\n\nNow construct each candidate.\n\nFirst candidate fields:\n\nspan_text: exactly the whole first sentence (including period). Let's copy exactly:\n\n\"Subject to the Distributor fulfilling all the conditions in this clause 10, the Supplier shall indemnify the Distributor, defend and hold harmless against any liability incurred by the Distributor in respect of damage to property, death or personal injury arising from any fault or defect in the design of the Products and any reasonable costs, claims, demands and expenses, including reasonable attorneys' fees, arising out of or in connection with that liability (Relevant Claim), except to the extent the liability arises as a result of the wilful misconduct of the Distributor.\"\n\nMake sure punctuation matches. The original text: \"10.1 Subject to the Distributor fulfilling all the conditions in this clause 10, the Supplier shall indemnify the Distributor, defend and hold harmless against any liability incurred by the Distributor in respect of damage to property, death or personal injury arising from any fault or defect in the design of the Products and any reasonable costs, claims, demands and expenses, including reasonable attorneys' fees, arising out of or in connection with that liability (Relevant Claim), except to the extent the liability arises as a result of the wilful misconduct of the Distributor. The Supplier shall add the distributor to their current insurance certificate.\"\n\nNote there is \"10.1 \" before the clause. Should we include that? The clause starts with \"Subject to...\". The \"10.1 \" is numbering, not part of obligation. Probably not needed. The span_text should start at \"Subject to...\". So we exclude \"10.1 \". Good.\n\nNow object_raw_text: need literal phrase naming object. Could be \"any liability incurred by the Distributor in respect of damage to property, death or personal injury arising from any fault or defect in the design of the Products and any reasonable costs, claims, demands and expenses, including reasonable attorneys' fees, arising out of or in connection with that liability (Relevant Claim)\". That's a long phrase. Must be substring of span_text. We'll include that.\n\nobject_class: \"liability\". action: \"INDEMNIFY\". modality: \"MUST\". obligor_alias: \"the Supplier\". obligee_alias: \"the Distributor\". condition_raws: list with \"Subject to the Distributor fulfilling all the conditions in this clause 10\". Ensure it's exact substring. Yes.\n\ntemporal_raw: null.\n\nSecond candidate:\n\nspan_text: \"The Supplier shall add the distributor to their current insurance certificate.\"\n\nNote \"distributor\" lower case? In original: \"The Supplier shall add the distributor to their current insurance certificate.\" The word \"distributor\" is lower case. So obligor_alias: \"The Supplier\". obligee_alias: maybe empty string because not explicit. Could also be \"the distributor\"? But it's not \"to\". The phrase \"add the distributor to their current insurance certificate\" - the distributor is object, not obligee. So obligee_alias empty.\n\naction: \"ADD\". object_class: \"insurance_certificate\". object_raw_text: \"the distributor to their current insurance certificate\". Must be substring. Yes.\n\nmodality: \"MUST\". temporal_raw: null. condition_raws: [].\n\nNow produce JSON.\n\nAdd confidence maybe 0.9 for each.\n\nCheck that all fields are literal substrings. For second, object_raw_text includes \"the distributor to their current insurance certificate\". That's exactly in span_text.\n\nNow produce final JSON compact."
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.019284772,
+          "prompt_tokens": 1523,
+          "prompt_time": 0.036328584,
+          "completion_tokens": 2008,
+          "completion_time": 2.347485508,
+          "total_tokens": 3531,
+          "total_time": 2.383814092,
+          "completion_tokens_details": {
+            "reasoning_tokens": 1681
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_f5a72866e5",
+        "x_groq": {
+          "id": "req_01masagcm8e1vvpy99hqxwe85k",
+          "seed": 1873640017
+        },
+        "service_tier": "on_demand"
+      }
+    },
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-a88f8813-6e23-4ca5-a4f4-662b3944df1d",
+        "object": "chat.completion",
+        "created": 1798293758,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"repairs\":[{\"index\":0,\"action\":\"PROVIDE\"}]}",
+              "reasoning": "We need to produce JSON repairs for candidate index 0, correcting only the field \"action\". The candidate's action \"ADD\" is not allowed. We must choose a verb from the closed list that best matches \"add the distributor to their current insurance certificate.\"\n\nThe clause: \"The Supplier shall add the distributor to their current insurance certificate.\"\n\nWhat is the action? Possibly \"PROVIDE\" (provide the distributor to the certificate?), \"INCLUDE\"? Not in list. \"ADD\" could be akin to \"INCLUDE\" which is not in list. Could be \"PROVIDE\" (provide the certificate with distributor added). Or \"MAINTAIN\"? Not exactly. \"ENSURE\"? Not exactly. \"REPORT\"? No. \"GRANT\"? No. \"ESTABLISH\"? No. \"PROCURE\"? No. \"TRANSFER\"? No. \"ASSIGN\"? No. \"RET...\". \"ADD\" maybe maps to \"PROVIDE\" as the supplier provides the certificate with distributor added. Or \"MAINTAIN\" the certificate? The clause says \"add the distributor to their current insurance certificate.\" That's a change to the certificate, maybe \"UPDATE\"? Not in list. \"PROVIDE\" seems plausible: the supplier shall provide the certificate with distributor added. So action = PROVIDE.\n\nCheck modality: \"shall\" => MUST, already correct.\n\nobject_class: \"insurance_certificate\" is fine.\n\nThus we output repair with index 0, action \"PROVIDE\". No other fields.\n\nWe must output JSON exactly: {\"repairs\": [{\"index\": 0, \"action\": \"PROVIDE\"}]}\n\nMake sure no extra spaces? Compact JSON.\n\n"
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.186202191,
+          "prompt_tokens": 1799,
+          "prompt_time": 0.093160097,
+          "completion_tokens": 366,
+          "completion_time": 0.518685429,
+          "total_tokens": 2165,
+          "total_time": 0.611845526,
+          "completion_tokens_details": {
+            "reasoning_tokens": 341
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_4e60736618",
+        "x_groq": {
+          "id": "req_01masaj7bnevf9jg6c65hfw9yq",
+          "seed": 1293535699
+        },
+        "service_tier": "on_demand"
+      }
+    }
+  ]
+}

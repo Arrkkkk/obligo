@@ -1,0 +1,94 @@
+{
+  "segment_id": "C10-016",
+  "run": 2,
+  "recorded_at": "2026-12-26T14:04:15+00:00",
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_version": "v3",
+  "segment_sha256": "84b4f8dd681b31f71c86ff8175d4419f9bb53c917932e4ce0faa081245c1f7a6",
+  "guideline_version": "v0.48",
+  "responses": [
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-142deb2c-dfc0-40f5-bf3f-91905c468f53",
+        "object": "chat.completion",
+        "created": 1798293794,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"obligations\":[{\"span_text\":\"Subject to the Distributor fulfilling all the conditions in this clause 10, the Supplier shall indemnify the Distributor, defend and hold harmless against any liability incurred by the Distributor in respect of damage to property, death or personal injury arising from any fault or defect in the design of the Products and any reasonable costs, claims, demands and expenses, including reasonable attorneys' fees, arising out of or in connection with that liability (Relevant Claim), except to the extent the liability arises as a result of the wilful misconduct of the Distributor.\",\"modality\":\"MUST\",\"obligor_alias\":\"the Supplier\",\"obligee_alias\":\"the Distributor\",\"action\":\"INDEMNIFY\",\"object_class\":\"liability\",\"object_raw_text\":\"any liability incurred by the Distributor in respect of damage to property, death or personal injury arising from any fault or defect in the design of the Products and any reasonable costs, claims, demands and expenses, including reasonable attorneys' fees, arising out of or in connection with that liability (Relevant Claim)\",\"temporal_raw\":null,\"condition_raws\":[\"Subject to the Distributor fulfilling all the conditions in this clause 10\"],\"confidence\":0.9},{\"span_text\":\"The Supplier shall add the distributor to their current insurance certificate.\",\"modality\":\"MUST\",\"obligor_alias\":\"The Supplier\",\"obligee_alias\":\"\",\"action\":\"ADD\",\"object_class\":\"insurance_certificate\",\"object_raw_text\":\"the distributor\",\"temporal_raw\":null,\"condition_raws\":[],\"confidence\":0.9}]}",
+              "reasoning": "We need to extract obligations.\n\nSegment text:\n\n\"10.1 Subject to the Distributor fulfilling all the conditions in this clause 10, the Supplier shall indemnify the Distributor, defend and hold harmless against any liability incurred by the Distributor in respect of damage to property, death or personal injury arising from any fault or defect in the design of the Products and any reasonable costs, claims, demands and expenses, including reasonable attorneys' fees, arising out of or in connection with that liability (Relevant Claim), except to the extent the liability arises as a result of the wilful misconduct of the Distributor. The Supplier shall add the distributor to their current insurance certificate.\"\n\nWe have two sentences (maybe three). First sentence includes a leading clause \"Subject to the Distributor fulfilling all the conditions in this clause 10,\" which is a condition. The obligation: \"the Supplier shall indemnify the Distributor, defend and hold harmless against any liability incurred by the Distributor ...\". So we need to capture the whole clause including leading condition because condition_raws must be literal substring of span_text. So span_text should include the leading \"Subject to the Distributor fulfilling all the conditions in this clause 10, the Supplier shall indemnify the Distributor, defend and hold harmless against any liability incurred by the Distributor in respect of damage to property, death or personal injury arising from any fault or defect in the design of the Products and any reasonable costs, claims, demands and expenses, including reasonable attorneys' fees, arising out of or in connection with that liability (Relevant Claim), except to the extent the liability arises as a result of the wilful misconduct of the Distributor.\"\n\nThat's long. Modality: \"shall\" indicates MUST. So modality MUST.\n\nObligor_alias: \"the Supplier\" appears exactly. Should we include \"the Supplier\" as alias. Yes.\n\nObligee_alias: \"the Distributor\". It appears multiple times; the primary is \"the Distributor\". So we set obligee_alias \"the Distributor\". Action: The governing verb? The clause includes multiple verbs: \"indemnify\", \"defend\", \"hold harmless\". Could choose first main verb \"INDENITFY\"? Actually \"indemnify\" is the primary. Could also treat as multiple obligations but we can capture as one with action \"INDEMNIFY\". object_class: maybe \"liability\". object_raw_text: phrase \"any liability incurred by the Distributor in respect of damage to property, death or personal injury arising from any fault or defect in the design of the Products and any reasonable costs, claims, demands and expenses, including reasonable attorneys' fees, arising out of or in connection with that liability (Relevant Claim)\". That's huge. Must be literal substring. We'll include that.\n\nTemporal_raw: none.\n\ncondition_raws: list includes \"Subject to the Distributor fulfilling all the conditions in this clause 10\". That's a leading clause. It is a condition phrase. Must be literal substring. So include that.\n\nSecond sentence: \"The Supplier shall add the distributor to their current insurance certificate.\" This is another obligation. No leading condition. Modality MUST. Obligor_alias \"The Supplier\". Obligee_alias? Not explicit; maybe to no specific party. Could be implied to Distributor? It says add the distributor to their current insurance certificate. The action benefits Distributor but not explicitly \"to\". The obligee maybe blank. The spec expects obligee_alias string; could be empty string if not present. In example they used \"\" for missing. So we can set obligee_alias \"\".\n\nAction: \"ADD\". object_class: \"insurance_certificate\". object_raw_text: \"the distributor to their current insurance certificate\"? Actually object is \"the distributor to their current insurance certificate\" but that's weird. The verb \"add\" takes object \"the distributor\" and prepositional phrase \"to their current insurance certificate\". The object maybe \"the distributor\". We'll set object_raw_text \"the distributor\". Temporal_raw null. condition_raws empty.\n\nNeed confidence values. Provide maybe 0.9 each.\n\nNow ensure JSON format compact.\n\nCheck that condition_raws substring appears in span_text exactly. The leading clause is \"Subject to the Distributor fulfilling all the conditions in this clause 10\". In the segment, it's \"Subject to the Distributor fulfilling all the conditions in this clause 10,\" includes a comma after. The condition phrase should be literal substring; we can include without comma? Must be substring of span_text. The phrase with comma is part of span_text. If we include without comma, still substring? The phrase without comma appears before comma, so yes substring includes that part. Safer include exactly as appears up to before comma? The phrase \"Subject to the Distributor fulfilling all the conditions in this clause 10\" appears exactly before comma. So include that.\n\nNow construct JSON.\n\n"
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.017411682,
+          "prompt_tokens": 1529,
+          "prompt_time": 0.007118858,
+          "completion_tokens": 1292,
+          "completion_time": 1.594443182,
+          "total_tokens": 2821,
+          "total_time": 1.6015620400000001,
+          "prompt_tokens_details": {
+            "cached_tokens": 1280
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 970
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_f5a72866e5",
+        "x_groq": {
+          "id": "req_01masaka22e729ncnngqet4jp7",
+          "seed": 1638211067
+        },
+        "service_tier": "on_demand"
+      }
+    },
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-0b13d22f-c660-40d9-af24-335360ac8a73",
+        "object": "chat.completion",
+        "created": 1798293853,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"repairs\":[{\"index\":0,\"action\":\"PROVIDE\"}]}",
+              "reasoning": "We need to output repairs JSON with corrected fields for candidate index 0. The failure is action field not in taxonomy. We must choose an appropriate action from list that matches \"add the distributor to their current insurance certificate.\"\n\nThe clause: \"The Supplier shall add the distributor to their current insurance certificate.\"\n\nWhat is the action? \"add\" meaning include the distributor as an insured party on the certificate. Closest verb in list? Possibly \"PROVIDE\" (provide certificate), \"INDEMNIFY\" not, \"REPORT\", \"MAINTAIN\". Could be \"PROVIDE\" (the supplier provides the certificate with distributor added). Or \"ADD\" could map to \"PROVIDE\" or \"MAINTAIN\". The supplier is adding the distributor to the certificate, which is a kind of \"PROVIDE\" the certificate with distributor listed. The action list includes \"PROVIDE\". That seems appropriate.\n\nThus we set action: \"PROVIDE\". Keep other fields unchanged. No temporal_raw needed.\n\nWe must output JSON with repairs array containing object with index 0, action corrected, maybe also modality? Only fields to correct are action. So include only index and action? The spec: \"Include only the fields you are correcting; omit the rest.\" So we include index and action. Possibly also modality if needed? Not needed. So output:\n\n{\"repairs\":[{\"index\":0,\"action\":\"PROVIDE\"}]}\n\nCheck JSON compact."
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.053445005,
+          "prompt_tokens": 1794,
+          "prompt_time": 0.043712873,
+          "completion_tokens": 323,
+          "completion_time": 0.496712948,
+          "total_tokens": 2117,
+          "total_time": 0.540425821,
+          "completion_tokens_details": {
+            "reasoning_tokens": 298
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_e38ea0112b",
+        "x_groq": {
+          "id": "req_01masan4mte8z9802k9mtt65hk",
+          "seed": 1007989342
+        },
+        "service_tier": "on_demand"
+      }
+    }
+  ]
+}
