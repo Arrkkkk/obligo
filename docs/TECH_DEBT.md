@@ -792,6 +792,38 @@ Moved verbatim from `CLAUDE.md` on 2026-12-07 to bring that file under its conte
     - (a) batch 8 preparation: the reviewer draws with a fresh seed; `20260919` must not be reused on the hard side (F31(4)).
     - (b) a read-only scoping brief for a lever-A pipeline change (repair hint or classifier); nothing is applied until batch 8 is frozen.
 
+- **2026-12-28 — BATCH 8 PREPARATION BRIEF AND RULINGS B1-B4 (fact only; no code, gold, scorer, prompt or guideline change). Docs-only (+0), NOT dispatched.**
+  - **Brief:** `apps/brain/evals/recordings/batch08_prep/PREP_BRIEF.md`. It is read-only, with a dated draw-flag correction at its top.
+  - **Pool (UNCONFIRMED lower bound, from the committed `draw.json` queues):**
+    - 163 segments seen in queues, 24 gold, 139 free across the 10 standard documents `C02`, `C03`, `C05`, `C06`, `C11`, `C13`, `C14`, `C17`, `E07`, `E08`.
+    - Hard documents: `C04`, `C10`, `C20`, `C22`, `E01`, `E02`, `E03`.
+    - The draw has no cross-batch dedup (`docs/PROJECT_HISTORY.md:291`), so the reviewer skips already-used segments in the queue.
+  - **Draw flags (verified by the reviewer from `--help`):**
+    - accepted: `--seed`, `--count`, `--hard`, `--write`, `--dest`, `--overdraw`;
+    - `--overdraw` is a queue-length multiple, so `--overdraw 5 --count 10` gives about 50;
+    - `--dest` is not used for the draw.
+  - **Command form (run from `apps/brain`):** `uv run python evals/corpus.py draw --seed <REVIEWER_SEED> --count 10 --hard 0 --overdraw 5 --write evals/goldens/batch08/draw.json`.
+  - **Seeds to avoid:** 20260817, 108325, 80720, 20260919, 6102026, 8122026, 29082026.
+  - **Cap arithmetic:**
+    - 79 items / 48 segments = 1.65 items per segment, so 6 to 7 segments are needed;
+    - 3 runs per segment (`cu12/run_recording.py:66`) gives 18 to 21 runs;
+    - 18 × 1.89 = 34 to 21 × 2.29 = 49 charged calls per pass, with at most 8 overshoot per invocation.
+  - **Mechanics to reuse (`cu12/run_recording.py`):** `PASS_CAP` :67 (ledger :114-116), `MAX_FATAL_SEGMENTS` :70 (:345), `MIXED_STAMP_EXEMPTIONS` :83 (:183), the token regex :141 (:145), `live_gate` :152-161.
+  - **Freeze mechanisms:** `cassette.py:83-117` (segment sha256, model_id, prompt_version, guideline_version); F16 per-item stamps (`run_scoring.py:46-53`); strict replay (`cassette.py:159-180`). **Gap:** nothing pins gold item or registry bytes, and `goldens/holdout/cold_manifest.json` is referenced by no test.
+  - **B1:** batch 8 is recorded at the current pipeline as a baseline before any fix, and recorded again after the fix. Each pass has its own pre-registration, ledger, cap and token; about 34 to 49 calls per pass.
+  - **B2:** batch 8 is scored SEPARATELY. In-force `11/35` is not pooled and does not move.
+  - **B3:** batch 8 is annotated under v0.68 as written. Items touched by an open rule (§3.7 versus §8, F41, F37) are annotated as the text reads and FLAGGED in their notes. No rule is ruled on, and no segment is redrawn for that reason.
+  - **B4:** a hash-pin test for batch 8's items and registries gets its own commit after annotation, with a CI dispatch and a written forecast. It is not part of this entry.
+  - **Open questions:**
+    - 20260919 is batch04's `draw.json` seed, but F31 calls it batch 5's hard-queue seed, and batch05 has no `draw.json`.
+    - What out-of-sample check applies if batch 8 cannot be annotated?
+    - The overdraw size: 5 is the reviewer's working choice, not a protocol.
+  - **Next steps:**
+    - (a) the reviewer runs the draw and annotates 10 items;
+    - (b) batch 8 pre-registration, ledger, cap and token for the baseline pass;
+    - (c) the hash-pin test in its own commit with a CI forecast;
+    - (d) a read-only scoping brief for a lever-A pipeline change, with nothing applied until batch 8 is frozen.
+
 - **§10.1 F31's CONSOLIDATION PASS IS EXECUTED AND DISCHARGED, 2026-10-06, guideline v0.66 (§10.3) — AND ITS STRATUM-ARTIFACT VERDICT IS `NOT MEASURABLE FROM THIS SET`, WHICH F31 PRE-DECLARED A LEGITIMATE VERDICT RATHER THAN A FAILURE TO REACH ONE. NO ITEM ADDED (the set stays at 60), NO ITEM RESTAMPED, NO CASSETTE STALED, NO ANNOTATION RULE CHANGED, AND NO PUBLISHED FIGURE MOVED — in-force criterion 2 `5/10 = 50.0%`, all-items `7/15 = 46.7%`, `K` `14/32`, `A` `7/27`, confirmed by a real `run_scoring.run()` BEFORE AND AFTER rather than hand-computed.** Screens preserved at `apps/brain/evals/goldens/holdout/consolidation/`; 16 new tests at `apps/brain/tests/evals/test_consolidation_f31.py`. **NO BATCH WAS DRAWN and F31(1)/(4) stand** — the Tier-B `v4` probe remains the gate on further conditions-heavy annotation, and seed and stratum split remain the reviewer's with **no ratio supplied here to inherit**.
   - **THE UNATTRIBUTABLE COUNT WAS COMPUTED AND REPORTED BEFORE ANY SPLIT, as F31(e) requires, and the gate fires under BOTH defensible readings of F31's own attribution criterion: 14 of 32 by item/segment LOCUS and 22 of 32 by the stricter OPENED-BY-DRAFTING-WORK test, against a `> 10` threshold fixed before the count was known.** The two readings are **not nested** — `F13` is attributable under one and not the other — so "both agree" is two measurements, not one stated twice. The measured population is the queue **as it stood when the pass ran** (F1–F32); `F33`, which the pass itself opened, is **excluded in code and gated**, because counting a pass's own output in its own denominator is circular.
   - **A SECOND, INDEPENDENT AND STRONGER GROUND: THE TWO READINGS DISAGREE ON THE *SIGN* OF THE BATCHES-1–4 DEVIATION.** Hard share `7/10 = 0.700` (`+0.248` above H₀ `0.452`) under LOCUS against `0/3 = 0.000` (`−0.452` below) under STRICT — both outside F31(c)'s ≤0.20 band, **in opposite directions**: a hard excess under one reading and a total hard absence under the other. A measurement whose sign flips with a defensible re-reading of its own attribution criterion is not measuring the thing it was built to measure, **and that holds even if the unattributable count had come in under the gate**.
