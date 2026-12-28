@@ -60,7 +60,7 @@ Everything in this section is **MEASURED** unless it is marked otherwise.
 
 - **Quarantined in at least one run: 8**, and **7 in every run**: `C04-03`, `C04-15`, `C05-01`, `C10-03`, `C13-01`, `C14-10`, `C14-11`, `C17-03`.
   - Every quarantine on a gold span is `UNMAPPABLE_TEMPORAL`, with cause `REPAIR_MADE_NO_PROGRESS` (25 run-candidates).
-- **First-response action outside the action taxonomy** (`compiler/ast.py` `ACTIONS`): 10 items in at least one run, 7 in every run.
+- **First-response action outside the action taxonomy** (`compiler/ast.py` `ACTIONS`): 10 items in at least one run, 7 in every run. [clarified 2026-12-28, see section 9: first-response verbs; repair usually fixes them]
 - **`temporal_raw` present in at least one run: 9.** In 8 of them, a run carrying `temporal_raw` was quarantined. `C11-01` is the exception.
 - **Modal PARTIAL: 7.** Failed clauses, counted once per item: conditions 5, object_class 3, obligee 3, obligor 2, underspecified 1.
 - **Run-to-run variation: 7** (`C04-02`, `C04-12`, `C04-13`, `C14-09`, `C22-01`, `E01-03`, `E01-05`).
@@ -152,3 +152,46 @@ The reviewer-side expectation was that items with an off-taxonomy emitted verb w
 - The written forecast (`774 passed, 16 skipped, 1 warning`, no pin moved) was met exactly. Baseline: run 50845458301 at `a47bbda`.
 - No test or workflow file changed between `a47bbda` and `63bde75`. The cu12 data commits are covered by this run.
 - The CI-verified terminus is `63bde75`; the close-out commit and later docs-only commits are not dispatched.
+
+## 9. Gap-closure brief and rulings (2026-12-28)
+
+- **Briefs:** `GAP_BRIEF.md` (levers A, B, C) and `ADJUDICATION_BRIEF.md` (the seven gold-null items), both read-only. A replay reproduces in force `11/35`, all-items `15/70`, cassette-unscoreable 9.
+- **Lever A, temporal (MEASURED):**
+  - `_classify_temporal` maps five forms. The SPEC §3 DURING example and prompt v3's worked example ("During the Term") are rejected.
+  - 7 of the 8 quarantined items have gold temporal null.
+  - Repair only asks for a shorter substring, so quarantined candidates never get an action hint.
+- **Lever B, action (MEASURED):**
+  - The repair loop sends all 34 verbs and usually lands on a taxonomy verb. All 13 gold actions are in the taxonomy.
+  - `C02-02`, `C02-03` and `E03-02` were repaired to the gold verb.
+  - Of the 5 off-taxonomy items that are neither quarantined nor fully correct, only `C04-12` fails on action.
+- **Lever C, span (MEASURED):**
+  - `C04-05` is a pairing artifact of byte-identical gold spans [4:207] shared with `C04-04`.
+  - `C04-10` is scored on 1 run because the model returns HTTP 400 json_validate_failed on that segment.
+  - `C14-12` and `E08-03` are span-width misses. `C14-05` has no overlapping candidate.
+- **Adjudication (MEASURED):** all seven items are APPROVED, with gold temporal null and empty known gaps. They fall into three families:
+  - single-period: `C04-15`, `C17-03`, `C14-11`;
+  - event-bounded: `C10-03`;
+  - modifier or condition: `C05-01`, `C14-10`, `C13-01`.
+
+  Three item notes (`C04-15`, `C10-03`, `C14-11`) cite §8.6.1, a WITHIN rule, for null. In-force denominator, as scope arithmetic only: 35 if null is kept; 34 for each item tagged; 28 if all seven are tagged. The numerator is unchanged at 11.
+- **Re-record arithmetic:**
+  - On disk: 141 runs on 48 segments, 286 recorded calls, 2.03 per run.
+  - A prompt change: 268 to 310 calls.
+  - A lever-A code-only change: 24 runs on 8 segments, 46 to 53 calls (INFERRED: replay underflow).
+  - A seven-segment restamp: 21 runs, 40 to 46 calls at 1.9 to 2.2 per run, or 48 at the measured 2.29.
+- **Rulings (reviewer, 2026-12-28):**
+  - R1: batch 8 (10 standard-stratum items, not yet drawn) is annotated and frozen first as the out-of-sample check.
+  - R2: no lever-A change is applied before batch 8 is frozen.
+  - R3: the `C04-04`/`C04-05` duplicate span is an open defect for the freeze pass.
+  - R4: lever B is deprioritised.
+  - R5: `C04-15`, `C17-03` and `C14-11` stay as annotated. The §3.7 versus §8-table tension and the three §8.6.1 citations are queued.
+  - R6: `C05-01`, `C14-10` and `C13-01` stay null; their misses are a pipeline question.
+  - R7: `C10-03` stays null, untagged and in force under F25 NARROW.
+- **Open questions:**
+  - Should a one-slot `during <defined term>` map?
+  - Should UNMAPPABLE_TEMPORAL candidates also get an action hint, or be quarantined immediately?
+  - Is a deterministic verb-normalisation layer allowed, with its rewrites reported separately?
+  - Should span width (`C14-12`, `E08-03`) be addressed in the prompt, the guideline, or not at all?
+  - Does the 2026-08-26 inversion condition apply now?
+  - What out-of-sample check applies if batch 8 cannot be annotated?
+- **Correction:** clarified 2026-12-28: the attribution in section 4 counted a first-response verb outside the taxonomy; the repair loop usually fixes it, so that count is not a count of verbs that persist into scoring.

@@ -763,6 +763,35 @@ Moved verbatim from `CLAUDE.md` on 2026-12-07 to bring that file under its conte
   - **Guideline, as read (no ruling):** one commit in the range touched `docs/eval/GOLD_SET_GUIDELINE.md`, `febea95` (2 insertions, 2 deletions: dated text appended to the ends of rows F25 and F41). The version header still reads v0.68; no version line or section numbering changed.
   - **Chain terminus:** the CI-verified terminus is now `63bde75`, covering the cu12 data commits `582915c`, `e751312`, `00ae57a`, `600c03d`. This close-out commit and anything after it are docs-only and not dispatched.
 
+- **2026-12-28 — GAP-CLOSURE AND ADJUDICATION BRIEFS, RULINGS R1-R7 (fact only; no code, gold, scorer, prompt or guideline change). Docs-only (+0), NOT dispatched.**
+  - **Briefs:** `apps/brain/evals/recordings/cu12/GAP_BRIEF.md` and `apps/brain/evals/recordings/cu12/ADJUDICATION_BRIEF.md`; a summary is in `cu12/RESULTS.md` §9. A replay reproduces in force `11/35`, all-items `15/70`, unscoreable 9.
+  - **Lever A:** 7 of the 8 quarantined items have gold temporal null; the repair hint asks only for a shorter substring.
+  - **Lever B:** repair sends all 34 verbs and usually lands on a taxonomy verb, so `cu12/RESULTS.md` §4's off-taxonomy count is clarified by dated annotation as a first-response count. Only `C04-12` fails on action.
+  - **Lever C:** `C04-05` is a byte-identical-span pairing artifact with `C04-04`. `C04-10` has 1 run (HTTP 400). `C14-12` and `E08-03` are span-width misses.
+  - **Adjudication:** the seven items are all APPROVED, gold null, untagged. The families are single-period (`C04-15`, `C17-03`, `C14-11`), event-bounded (`C10-03`) and modifier or condition (`C05-01`, `C14-10`, `C13-01`). The in-force denominator is 35 if kept, 34 for each item tagged, 28 if all seven are tagged; the numerator is 11.
+  - **R1:** batch 8 (10 standard-stratum items from already-used documents, drawn and annotated by the reviewer) is annotated FIRST and frozen as an untouched out-of-sample check. Fixes are judged on it and on the 35 in-force items. It is not drawn yet and needs its own pre-registration, ledger, cap and token.
+  - **R2:** no classifier, repair, grammar, spec or gold change is applied until batch 8 is frozen.
+  - **R3:** the `C04-04`/`C04-05` byte-identical gold spans [4:207] are an open gold/scorer defect for the freeze pass.
+  - **R4:** lever B is deprioritised. No prompt, taxonomy or normalisation change is scoped until lever A's items are resolved.
+  - **R5:** `C04-15`, `C17-03` and `C14-11` stay as annotated (null, no tag, no guideline change).
+  - **R6:** `C05-01`, `C14-10` and `C13-01` stay null. Their misses are a pipeline question tied to the open repair-hint question.
+  - **R7:** `C10-03` stays null, untagged and in force (F25 NARROW, no tag minted).
+  - **Queued for the freeze pass:**
+    - the §3.7 versus §8-table tension (line 4136; §8.12), with F25's defined-term DURING sizing first;
+    - the three §8.6.1 citations (`C04-15`, `C10-03`, `C14-11`) of a WITHIN rule;
+    - F41's five-item tag question (`C02-06`, `C04-18`, `C14-04`, `C14-10`, `C14-11`);
+    - the `C04-04`/`C04-05` duplicate-span defect.
+  - **Open questions:**
+    - Should a one-slot `during <defined term>` map?
+    - Should UNMAPPABLE_TEMPORAL candidates get an action hint, or be quarantined immediately?
+    - Is a deterministic verb-normalisation layer allowed, with its rewrites reported separately?
+    - Should span width (`C14-12`, `E08-03`) be addressed in the prompt, the guideline, or not at all?
+    - Does the 2026-08-26 inversion condition apply now?
+    - What out-of-sample check applies if batch 8 cannot be annotated?
+  - **Next steps:**
+    - (a) batch 8 preparation: the reviewer draws with a fresh seed; `20260919` must not be reused on the hard side (F31(4)).
+    - (b) a read-only scoping brief for a lever-A pipeline change (repair hint or classifier); nothing is applied until batch 8 is frozen.
+
 - **§10.1 F31's CONSOLIDATION PASS IS EXECUTED AND DISCHARGED, 2026-10-06, guideline v0.66 (§10.3) — AND ITS STRATUM-ARTIFACT VERDICT IS `NOT MEASURABLE FROM THIS SET`, WHICH F31 PRE-DECLARED A LEGITIMATE VERDICT RATHER THAN A FAILURE TO REACH ONE. NO ITEM ADDED (the set stays at 60), NO ITEM RESTAMPED, NO CASSETTE STALED, NO ANNOTATION RULE CHANGED, AND NO PUBLISHED FIGURE MOVED — in-force criterion 2 `5/10 = 50.0%`, all-items `7/15 = 46.7%`, `K` `14/32`, `A` `7/27`, confirmed by a real `run_scoring.run()` BEFORE AND AFTER rather than hand-computed.** Screens preserved at `apps/brain/evals/goldens/holdout/consolidation/`; 16 new tests at `apps/brain/tests/evals/test_consolidation_f31.py`. **NO BATCH WAS DRAWN and F31(1)/(4) stand** — the Tier-B `v4` probe remains the gate on further conditions-heavy annotation, and seed and stratum split remain the reviewer's with **no ratio supplied here to inherit**.
   - **THE UNATTRIBUTABLE COUNT WAS COMPUTED AND REPORTED BEFORE ANY SPLIT, as F31(e) requires, and the gate fires under BOTH defensible readings of F31's own attribution criterion: 14 of 32 by item/segment LOCUS and 22 of 32 by the stricter OPENED-BY-DRAFTING-WORK test, against a `> 10` threshold fixed before the count was known.** The two readings are **not nested** — `F13` is attributable under one and not the other — so "both agree" is two measurements, not one stated twice. The measured population is the queue **as it stood when the pass ran** (F1–F32); `F33`, which the pass itself opened, is **excluded in code and gated**, because counting a pass's own output in its own denominator is circular.
   - **A SECOND, INDEPENDENT AND STRONGER GROUND: THE TWO READINGS DISAGREE ON THE *SIGN* OF THE BATCHES-1–4 DEVIATION.** Hard share `7/10 = 0.700` (`+0.248` above H₀ `0.452`) under LOCUS against `0/3 = 0.000` (`−0.452` below) under STRICT — both outside F31(c)'s ≤0.20 band, **in opposite directions**: a hard excess under one reading and a total hard absence under the other. A measurement whose sign flips with a defensible re-reading of its own attribution criterion is not measuring the thing it was built to measure, **and that holds even if the unattributable count had come in under the gate**.
