@@ -145,3 +145,10 @@ These are unexplained. Only measured facts are recorded, and none was investigat
 ## 7. Correction
 
 The reviewer-side expectation was that items with an off-taxonomy emitted verb would sit outside the in-force set. It did not hold: 13 in-force items emit such a verb. The emitted verb and the gold tag are separate.
+
+## 8. CI close-out (2026-12-27)
+
+- Run 52040245144 (`ci-brain`, `workflow_dispatch`, `evals/batch02-gold-set`) at headSha `63bde752530c3878e65af5bad8e95bf5cbb374d4`: `success`, `774 passed, 16 skipped, 1 warning`, 717s, 1 job, 0 FAILED/ERROR lines.
+- The written forecast (`774 passed, 16 skipped, 1 warning`, no pin moved) was met exactly. Baseline: run 50845458301 at `a47bbda`.
+- No test or workflow file changed between `a47bbda` and `63bde75`. The cu12 data commits are covered by this run.
+- The CI-verified terminus is `63bde75`; the close-out commit and later docs-only commits are not dispatched.
