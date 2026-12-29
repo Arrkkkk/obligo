@@ -136,7 +136,8 @@ def test_exactly_three_items_carry_the_tag(gold_items):
     # instances tagged since the ruling. C14-07 is also the first item ANYWHERE
     # that this tag excludes from the in-force denominator on its own; see
     # test_no_item_gained_the_tag_as_its_ONLY_excluding_tag.
-    assert later == {"C04-16", "C14-07"}, later
+    # 2026-12-30 (batch 8 lock): + C03-06, a NEW batch 8 item carrying temporal_composition; no existing item retro-tagged.
+    assert later == {"C03-06", "C04-16", "C14-07"}, later
 
 
 def test_C02_07_is_in_scope_which_is_what_SLOT_LIMIT_scoping_decides(gold_items):
@@ -186,7 +187,8 @@ def test_no_item_gained_the_tag_as_its_ONLY_excluding_tag(gold_items):
     solo = sorted(i["item_id"] for i in gold_items
                   if TAG in i["known_gaps"]
                   and not excluding_tags([t for t in i["known_gaps"] if t != TAG]))
-    assert solo == ["C14-07"], (
+    # 2026-12-30 (batch 8 lock): + C03-06, a NEW batch 8 item whose only excluding tag is temporal_composition; no existing item retro-tagged.
+    assert solo == ["C03-06", "C14-07"], (
         f"items excluded by {TAG} ALONE changed: {solo}. This is a real cost "
         f"change, not bookkeeping -- each such item is one §8.12 removes from "
         f"§9.1's in-force denominator on its own."

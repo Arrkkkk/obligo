@@ -312,7 +312,7 @@ def test_the_forward_head_only_rule_is_satisfied_by_every_batch_4_item(items):
     # items (C04-17..C04-20, C20-01, C14-10, C05-02, C06-03) carry a head-only member.
     # v0.68 (C14-080 released on the F39 ruling, 2026-12-08): 56/79, +2/+2 in LOCKSTEP -- C14-11
     # ('products'/'product') and C14-12 ('notice') each carry a head-only member.
-    assert (carried, total) == (56, 79)
+    assert (carried, total) == (66, 89)
 
 
 def test_the_head_only_rule_is_forward_only_and_restamped_nothing(items):

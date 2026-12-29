@@ -1,0 +1,51 @@
+{
+  "segment_id": "C03-097",
+  "doc_id": "C03",
+  "schema": "§2.7 (v0.50) -- complete per-sentence segment disposition, against split_sentences() fragments located by execution.",
+  "reconciliation": {
+    "sentences_total": 4,
+    "obligation_bearing_clauses": 1,
+    "items_annotated": 1,
+    "status": "PASS",
+    "note": "Batch 8 lock 2026-12-29: 1 obligation-bearing clause(s), 1 item(s); offsets from PROPOSALS.md (8a38621)."
+  },
+  "dispositions": [
+    {
+      "span_char_start": 0,
+      "span_char_end": 3,
+      "span_text": "(f)",
+      "disposition": "NOT_OBLIGATION_BEARING",
+      "rule": "§2.6 / §2.7",
+      "reason": "List marker (bulk)."
+    },
+    {
+      "span_char_start": 4,
+      "span_char_end": 162,
+      "span_text": "Except as provided in Subsection (d), all reasonable out-of-pocket costs and expenses incurred by AT&T in connection with an AT&T Audit shall be paid by AT&T.",
+      "disposition": "ANNOTATED",
+      "rule": "see each item's rules_cited",
+      "reason": "Passive with agent, active-verb allocation.",
+      "items": [
+        "C03-05"
+      ]
+    },
+    {
+      "span_char_start": 163,
+      "span_char_end": 298,
+      "span_text": "Vendor shall be solely responsible for all costs and expenses incurred by Vendor in connection with its obligations under this Section.",
+      "disposition": "NOT_OBLIGATION_BEARING",
+      "rule": "§8.8.4",
+      "reason": "Copular responsible-for with a cost complement: ABSORB limb (a)."
+    },
+    {
+      "span_char_start": 299,
+      "span_char_end": 561,
+      "span_text": "In the event that either Party requires that an audit be performed by an independent auditor, unless otherwise specified herein, the Party requesting such independent auditor will be responsible for the costs and expenses associated with the independent auditor.",
+      "disposition": "NOT_OBLIGATION_BEARING",
+      "rule": "§8.8.4",
+      "reason": "Copular responsible-for with a cost complement: ABSORB limb (a); role-description subject."
+    }
+  ],
+  "not_annotatable": [],
+  "logged_at": "2026-12-29T12:00:00+00:00"
+}

@@ -837,6 +837,31 @@ Moved verbatim from `CLAUDE.md` on 2026-12-07 to bring that file under its conte
     Not checked for how they treat the new folder, and not run by tests: `verify_recording.py:70`, `batch07/run_recording.py:160`, `cu12/run_recording.py:167`, and about 15 holdout screen scripts.
   - Next: (a) the reviewer annotates; (b) pre-registration, ledger, cap and token for the baseline pass; (c) the hash-pin test in its own commit; (d) the lever-A scoping brief, nothing applied until batch 8 is frozen.
 
+- **2026-12-30 — BATCH 8 LOCKED: 10 ITEMS, 6 SEGMENT RECORDS, 7 EXCLUSIONS; PINNED COUNTS UPDATED (guideline stays v0.68; no code, scorer, prompt or guideline change).**
+  - Lock: `apps/brain/evals/goldens/batch08/items/` holds C14-13..C14-18 and C03-05..C03-08. `segments/` holds C14-122, C14-056, C03-097, C14-132, C03-196 and C14-149. `exclusions.json` holds E07-003, C17-063, C17-050, C05-004, C11-002, C06-087 and C06-071 (scope SEGMENT). Source: `batch08/PROPOSALS.md` (8a38621) and the 2026-12-29 position rulings.
+  - Rulings applied:
+    - Head-only accept-set members added: `waiver` (C14-13), `notice` (C14-14), `costs` (C03-05).
+    - C14-15: obligee resolved, so `underspecified` is false and `missing_fields` is [].
+    - C03-07: WITHIN 10 bd with the anaphor trigger (C03-06's delivery); tags `compound_action` and `within_parenthetical` only, no `relative_trigger_preposition`.
+    - C03-07/C03-08: shared start offset 485 (F37 tie-break risk, recorded in both items' notes; spans not shifted).
+    - E07-003: the batch 7 "zero clauses" rule wording, with the cross-reference ground in `observations`.
+    - C14-149: the frame [8:105] is inside C14-17's span [8:342].
+  - Pinned-test edits:
+    - Six original edits:
+      - `test_harness_run_scoring.py:166-167`: 79/48 -> 89/54;
+      - `test_gold_responsible_for_rule.py:206-207`: 79/48 -> 89/54;
+      - `test_gold_accept_set_rules.py:315`: (56, 79) -> (66, 89);
+      - `test_harness_annotator_agreement.py`: a `batch8` id set added to `added`, and `live` 79 -> 89.
+    - Four ruled pins:
+      - `test_harness_gap_kinds.py:400`: 32 -> 33 (C14-17, empty `known_gaps`);
+      - `test_harness_temporal_composition.py:139` and `:189`: + C03-06 (`temporal_composition`);
+      - `test_harness_within_parenthetical.py:152`: + C03-07 (`within_parenthetical`).
+    - Also `test_harness_gap_kinds.py:441`: 38 -> 40 (C03-08 and C14-17).
+    - No bounded-authority edit was needed. `test_gold_accept_set_rules.py:172` stays ["C22-01"]. tests/evals: 470 passed.
+  - Published figures, from a real `run_scoring.run()` replay: unchanged at in force 11/35 and all-items 15/70. Cassette-unscoreable 9 -> 19 (batch 8 has no cassettes). Gold is 89 items over 54 segments. Selfcheck: 89 items, 0 blocking, 1 non-blocking (C06-02, existing).
+  - Batch 8 in-force scope: 2 of 10 (C03-08, C14-17); the other 8 carry REPRESENTATIONAL or REACHABILITY tags.
+  - OPEN, not decided: B2's separate-scoring mechanism (no per-batch filter exists; `run_scoring.run(goldens_dir=...)` at `run_scoring.py:425` is the only hook), and whether 2 of 10 in force is acceptable for batch 8.
+
 - **§10.1 F31's CONSOLIDATION PASS IS EXECUTED AND DISCHARGED, 2026-10-06, guideline v0.66 (§10.3) — AND ITS STRATUM-ARTIFACT VERDICT IS `NOT MEASURABLE FROM THIS SET`, WHICH F31 PRE-DECLARED A LEGITIMATE VERDICT RATHER THAN A FAILURE TO REACH ONE. NO ITEM ADDED (the set stays at 60), NO ITEM RESTAMPED, NO CASSETTE STALED, NO ANNOTATION RULE CHANGED, AND NO PUBLISHED FIGURE MOVED — in-force criterion 2 `5/10 = 50.0%`, all-items `7/15 = 46.7%`, `K` `14/32`, `A` `7/27`, confirmed by a real `run_scoring.run()` BEFORE AND AFTER rather than hand-computed.** Screens preserved at `apps/brain/evals/goldens/holdout/consolidation/`; 16 new tests at `apps/brain/tests/evals/test_consolidation_f31.py`. **NO BATCH WAS DRAWN and F31(1)/(4) stand** — the Tier-B `v4` probe remains the gate on further conditions-heavy annotation, and seed and stratum split remain the reviewer's with **no ratio supplied here to inherit**.
   - **THE UNATTRIBUTABLE COUNT WAS COMPUTED AND REPORTED BEFORE ANY SPLIT, as F31(e) requires, and the gate fires under BOTH defensible readings of F31's own attribution criterion: 14 of 32 by item/segment LOCUS and 22 of 32 by the stricter OPENED-BY-DRAFTING-WORK test, against a `> 10` threshold fixed before the count was known.** The two readings are **not nested** — `F13` is attributable under one and not the other — so "both agree" is two measurements, not one stated twice. The measured population is the queue **as it stood when the pass ran** (F1–F32); `F33`, which the pass itself opened, is **excluded in code and gated**, because counting a pass's own output in its own denominator is circular.
   - **A SECOND, INDEPENDENT AND STRONGER GROUND: THE TWO READINGS DISAGREE ON THE *SIGN* OF THE BATCHES-1–4 DEVIATION.** Hard share `7/10 = 0.700` (`+0.248` above H₀ `0.452`) under LOCUS against `0/3 = 0.000` (`−0.452` below) under STRICT — both outside F31(c)'s ≤0.20 band, **in opposite directions**: a hard excess under one reading and a total hard absence under the other. A measurement whose sign flips with a defensible re-reading of its own attribution criterion is not measuring the thing it was built to measure, **and that holds even if the unattributable count had come in under the gate**.

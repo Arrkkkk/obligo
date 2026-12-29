@@ -1,0 +1,55 @@
+{
+  "item_id": "C14-16",
+  "segment_id": "C14-132",
+  "doc_id": "C14",
+  "stratum": "standard",
+  "span_char_start": 615,
+  "span_char_end": 758,
+  "span_text": "Upon termination of this Agreement, Contractor shall return any such information to NICE notwithstanding the provisions of Section 10.6. above.",
+  "segment_text": "16.6.2. Upon termination of this Agreement for any reason whatsoever, without derogating from the generality of the aforesaid, NICE shall be entitled to receive from Contractor, at no charge, subject to the confidentiality obligations hereunder and Contractor's Proprietary Information, all information, know-how, samples, documentation and data, in any form or medium, in connection with the Manufacturing Outsourcing Services, whether prepared by NICE or by Contractor, and all NICE Proprietary Information which is in the possession of Contractor or anyone on its behalf, including its Permitted Subcontractors. Upon termination of this Agreement, Contractor shall return any such information to NICE notwithstanding the provisions of Section 10.6. above.",
+  "modality": "MUST",
+  "action": "RETURN",
+  "action_accept_set": [
+    "RETURN",
+    "DELIVER"
+  ],
+  "object_class": "termination_information",
+  "object_class_accept_set": [
+    "termination_information",
+    "information"
+  ],
+  "obligor": "Contractor",
+  "obligor_accept_set": [],
+  "obligee": "NICE",
+  "temporal": {
+    "form": "RELATIVE_TO_TRIGGER",
+    "direction": "after",
+    "trigger": "termination of this Agreement"
+  },
+  "vague_temporal_phrase": null,
+  "redacted_phrase": null,
+  "conditions": [],
+  "known_gaps": [
+    "relative_trigger_preposition"
+  ],
+  "underspecified": true,
+  "missing_fields": [
+    "temporal.trigger"
+  ],
+  "rules_cited": [
+    "2",
+    "2.6",
+    "2.7",
+    "3.4",
+    "3.7",
+    "3.8",
+    "8.8.1",
+    "8.9"
+  ],
+  "annotator_confidence": "CONFIDENT",
+  "reviewer_status": "APPROVED",
+  "adjudicated_by": "reviewer",
+  "guideline_version": "v0.68",
+  "annotated_at": "2026-12-29T12:00:00+00:00",
+  "annotator_notes": "Position 8 ruling 2026-12-29. Anaphoric object resolves in segment (2.6). Precedence phrase is not a condition (3.8). Preceding entitlement sentence is NOT_OBLIGATION_BEARING (8.8.1) in the segment record."
+}

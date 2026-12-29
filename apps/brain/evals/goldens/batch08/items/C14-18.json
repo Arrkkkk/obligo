@@ -1,0 +1,47 @@
+{
+  "item_id": "C14-18",
+  "segment_id": "C14-149",
+  "doc_id": "C14",
+  "stratum": "standard",
+  "span_char_start": 185,
+  "span_char_end": 342,
+  "span_text": "NICE shall continue to perform its obligations hereunder during any litigation, mediation or legal proceedings commenced pursuant to this Section 17.9. above",
+  "segment_text": "17.9.3. Without derogating from rights of termination as detailed in this Agreement, it is clarified that Contractor will continue to provide the Manufacturing Outsourcing Services and NICE shall continue to perform its obligations hereunder during any litigation, mediation or legal proceedings commenced pursuant to this Section 17.9. above and the existence of a Dispute shall not enable Contractor to stop work or services or otherwise not timely perform its obligations or enable NICE to stop payments or otherwise not timely perform its obligations.",
+  "modality": "MUST",
+  "action": "COMPLY",
+  "action_accept_set": [
+    "COMPLY"
+  ],
+  "object_class": "contract_obligations",
+  "object_class_accept_set": [
+    "contract_obligations",
+    "obligations"
+  ],
+  "obligor": "NICE",
+  "obligor_accept_set": [],
+  "obligee": "ABSENT",
+  "temporal": null,
+  "vague_temporal_phrase": null,
+  "redacted_phrase": null,
+  "conditions": [],
+  "known_gaps": [
+    "action_not_in_taxonomy"
+  ],
+  "underspecified": true,
+  "missing_fields": [
+    "obligee"
+  ],
+  "rules_cited": [
+    "2.7",
+    "3.7",
+    "8.8",
+    "8.6.1",
+    "14.3"
+  ],
+  "annotator_confidence": "AMBIGUOUS",
+  "reviewer_status": "APPROVED",
+  "adjudicated_by": "reviewer",
+  "guideline_version": "v0.68",
+  "annotated_at": "2026-12-29T12:00:00+00:00",
+  "annotator_notes": "Position 13 ruling 2026-12-29 (second duty): real verb perform, a genuine gap per 8.8; nearest COMPLY. Different obligors from C14-17, not 8.4 mutual. FLAGS: F25; section 3.7 versus section 8 tension (B3)."
+}

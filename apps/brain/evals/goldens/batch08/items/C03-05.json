@@ -1,0 +1,51 @@
+{
+  "item_id": "C03-05",
+  "segment_id": "C03-097",
+  "doc_id": "C03",
+  "stratum": "standard",
+  "span_char_start": 4,
+  "span_char_end": 162,
+  "span_text": "Except as provided in Subsection (d), all reasonable out-of-pocket costs and expenses incurred by AT&T in connection with an AT&T Audit shall be paid by AT&T.",
+  "segment_text": "(f) Except as provided in Subsection (d), all reasonable out-of-pocket costs and expenses incurred by AT&T in connection with an AT&T Audit shall be paid by AT&T. Vendor shall be solely responsible for all costs and expenses incurred by Vendor in connection with its obligations under this Section. In the event that either Party requires that an audit be performed by an independent auditor, unless otherwise specified herein, the Party requesting such independent auditor will be responsible for the costs and expenses associated with the independent auditor.",
+  "modality": "MUST",
+  "action": "PAY",
+  "action_accept_set": [
+    "PAY"
+  ],
+  "object_class": "audit_costs",
+  "object_class_accept_set": [
+    "audit_costs",
+    "audit_expenses",
+    "costs"
+  ],
+  "obligor": "AT&T",
+  "obligor_accept_set": [],
+  "obligee": "ABSENT",
+  "temporal": null,
+  "vague_temporal_phrase": null,
+  "redacted_phrase": null,
+  "conditions": [
+    "Except as provided in Subsection (d)"
+  ],
+  "known_gaps": [
+    "exception_unsupported"
+  ],
+  "underspecified": true,
+  "missing_fields": [
+    "obligee"
+  ],
+  "rules_cited": [
+    "2",
+    "2.7",
+    "3.5",
+    "3.8",
+    "8",
+    "8.8.4"
+  ],
+  "annotator_confidence": "AMBIGUOUS",
+  "reviewer_status": "APPROVED",
+  "adjudicated_by": "reviewer",
+  "guideline_version": "v0.68",
+  "annotated_at": "2026-12-29T12:00:00+00:00",
+  "annotator_notes": "Position 4 ruling 2026-12-29: passive with agent is an active-verb allocation outside 8.8.4 copular precondition; carve-out kept as a condition, tagged exception_unsupported. Cross-reference sits inside a verbatim condition (2, v0.28). Head-only member costs added at lock."
+}

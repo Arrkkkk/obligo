@@ -573,10 +573,13 @@ def test_new_items_are_outside_the_published_run_and_would_have_moved_K(cold):
     # v0.68 (C14-080 released on the F39 ruling, 2026-12-08): TWO items on a SEVENTH batch-7
     # segment the cold run never saw.
     batch7 |= {"C14-11", "C14-12"}
+    # 2026-12-30 (batch 8 lock): ten items on SIX segments the cold run never saw.
+    batch8 = {"C14-13", "C14-14", "C14-15", "C03-05", "C14-16", "C03-06", "C03-07",
+              "C03-08", "C14-17", "C14-18"}
     assert added == ({"C11-02", "C04-06", "C11-03", "C14-06"}
-                     | batch4 | batch5 | batch6 | batch7), added
+                     | batch4 | batch5 | batch6 | batch7 | batch8), added
     assert len(published) == 32
-    assert len(live) == 79
+    assert len(live) == 89
 
     # Batch 4 is the first ADDITION WITH NO COLD COUNTERPART AT ALL, and that is
     # a stronger fact than `C14-06`'s. The 2026-08-29 cold run annotated the 22

@@ -163,8 +163,8 @@ def test_the_real_gold_set_has_consistent_segments_and_a_refused_mixed_stamp():
     # v0.68 (C14-080 released on the F39 ruling, 2026-12-08): 79 items over 48 segments. C14-080 has no
     # cassette (recording deferred by ruling); C14 HAS a registry, so both new items are
     # cassette-unscoreable only.
-    assert len(items) == 79
-    assert len(rs.segments_from_items(items)) == 48
+    assert len(items) == 89
+    assert len(rs.segments_from_items(items)) == 54
     with pytest.raises(ValueError, match="conforming pass"):
         rs.guideline_version_from_items(items)
 

@@ -1,0 +1,47 @@
+{
+  "item_id": "C14-15",
+  "segment_id": "C14-056",
+  "doc_id": "C14",
+  "stratum": "standard",
+  "span_char_start": 133,
+  "span_char_end": 270,
+  "span_text": "Contractor shall at once, exercise its best reasonable commercial measures to minimize the possible delay, at no additional cost to NICE.",
+  "segment_text": "5.2. DELAYS. Immediately upon learning of any possible delays, Contractor will notify NICE as to the cause and extent of such delay. Contractor shall at once, exercise its best reasonable commercial measures to minimize the possible delay, at no additional cost to NICE. Such measures may include, inter alia, acceleration of payments to Contractor's vendors if necessary.",
+  "modality": "MUST",
+  "action": "CURE",
+  "action_accept_set": [
+    "CURE"
+  ],
+  "object_class": "delay_mitigation",
+  "object_class_accept_set": [
+    "delay_mitigation",
+    "delay"
+  ],
+  "obligor": "Contractor",
+  "obligor_accept_set": [],
+  "obligee": "NICE",
+  "temporal": null,
+  "vague_temporal_phrase": "at once",
+  "redacted_phrase": null,
+  "conditions": [],
+  "known_gaps": [
+    "action_not_in_taxonomy"
+  ],
+  "underspecified": false,
+  "missing_fields": [],
+  "rules_cited": [
+    "2.7",
+    "3.4",
+    "3.5",
+    "8.8",
+    "15.2",
+    "16.2",
+    "16.3"
+  ],
+  "annotator_confidence": "UNCERTAIN",
+  "reviewer_status": "APPROVED",
+  "adjudicated_by": "reviewer",
+  "guideline_version": "v0.68",
+  "annotated_at": "2026-12-29T12:00:00+00:00",
+  "annotator_notes": "Position 2 ruling 2026-12-29 (item 2b): CURE tagged action_not_in_taxonomy (real verb minimize); obligee ruled as the party named in the cost phrase, so underspecified false and missing_fields empty. Efforts standard has no IR field (16.3)."
+}

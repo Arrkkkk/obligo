@@ -1,0 +1,49 @@
+{
+  "item_id": "C14-13",
+  "segment_id": "C14-122",
+  "doc_id": "C14",
+  "stratum": "standard",
+  "span_char_start": 6,
+  "span_char_end": 237,
+  "span_text": "NICE shall include in its property policies a waiver of subrogation clause against the Contractor, its directors and any one on its behalf, provided that such waiver will not be valid towards a person which caused malicious damage.",
+  "segment_text": "13.5. NICE shall include in its property policies a waiver of subrogation clause against the Contractor, its directors and any one on its behalf, provided that such waiver will not be valid towards a person which caused malicious damage.",
+  "modality": "MUST",
+  "action": "PROCURE",
+  "action_accept_set": [
+    "PROCURE"
+  ],
+  "object_class": "waiver_of_subrogation_clause",
+  "object_class_accept_set": [
+    "waiver_of_subrogation_clause",
+    "subrogation_waiver",
+    "waiver"
+  ],
+  "obligor": "NICE",
+  "obligor_accept_set": [],
+  "obligee": "Contractor",
+  "temporal": null,
+  "vague_temporal_phrase": null,
+  "redacted_phrase": null,
+  "conditions": [],
+  "known_gaps": [
+    "action_not_in_taxonomy"
+  ],
+  "underspecified": false,
+  "missing_fields": [],
+  "rules_cited": [
+    "2.7",
+    "3.2",
+    "3.4",
+    "3.5",
+    "3.6",
+    "3.8",
+    "8.8",
+    "14.1"
+  ],
+  "annotator_confidence": "UNCERTAIN",
+  "reviewer_status": "APPROVED",
+  "adjudicated_by": "reviewer",
+  "guideline_version": "v0.68",
+  "annotated_at": "2026-12-29T12:00:00+00:00",
+  "annotator_notes": "Position 1 ruling 2026-12-29. Real verb is include (a waiver clause in its policies); nearest taxonomy member PROCURE, tagged per 8.8. Proviso narrows the waiver (object scope, 3.8), not a condition. Head-only member waiver added at lock (3.6 forward rule)."
+}

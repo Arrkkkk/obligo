@@ -1,0 +1,44 @@
+{
+  "segment_id": "C14-149",
+  "doc_id": "C14",
+  "schema": "§2.7 (v0.50) -- complete per-sentence segment disposition, against split_sentences() fragments located by execution.",
+  "reconciliation": {
+    "sentences_total": 3,
+    "obligation_bearing_clauses": 2,
+    "items_annotated": 2,
+    "status": "PASS",
+    "note": "Batch 8 lock 2026-12-29: 2 obligation-bearing clause(s), 2 item(s); offsets from PROPOSALS.md (8a38621)."
+  },
+  "dispositions": [
+    {
+      "span_char_start": 0,
+      "span_char_end": 7,
+      "span_text": "17.9.3.",
+      "disposition": "NOT_OBLIGATION_BEARING",
+      "rule": "§2.6 / §2.7",
+      "reason": "Section number (bulk)."
+    },
+    {
+      "span_char_start": 8,
+      "span_char_end": 342,
+      "span_text": "Without derogating from rights of termination as detailed in this Agreement, it is clarified that Contractor will continue to provide the Manufacturing Outsourcing Services and NICE shall continue to perform its obligations hereunder during any litigation, mediation or legal proceedings commenced pursuant to this Section 17.9. above",
+      "disposition": "ANNOTATED",
+      "rule": "see each item's rules_cited",
+      "reason": "Two coordinated continuation duties; clarifying frame included per position 13 ruling 2026-12-29.",
+      "items": [
+        "C14-17",
+        "C14-18"
+      ]
+    },
+    {
+      "span_char_start": 347,
+      "span_char_end": 555,
+      "span_text": "the existence of a Dispute shall not enable Contractor to stop work or services or otherwise not timely perform its obligations or enable NICE to stop payments or otherwise not timely perform its obligations.",
+      "disposition": "NOT_OBLIGATION_BEARING",
+      "rule": "§3.5 / §8.8",
+      "reason": "Non-party subject stating a status."
+    }
+  ],
+  "not_annotatable": [],
+  "logged_at": "2026-12-29T12:00:00+00:00"
+}

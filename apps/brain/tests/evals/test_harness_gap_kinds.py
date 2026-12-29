@@ -397,7 +397,8 @@ def test_the_legacy_denominator_is_still_computable_and_differs(gold_items):
     # action_not_in_taxonomy or mutual_obligation (both REPRESENTATIONAL).
     # v0.68 (C14-080 released on the F39 ruling, 2026-12-08): 32. The +2 is EXACTLY C14-11 and C14-12,
     # both with an EMPTY `known_gaps` (C14-11's temporal is null with NO tag, amendment B1).
-    assert live.legacy_no_known_gaps_denominator == 32
+    # 2026-12-30 (batch 8 lock): 33. The +1 is EXACTLY C14-17, the only one of batch 8's ten items with an EMPTY `known_gaps`.
+    assert live.legacy_no_known_gaps_denominator == 33
     # v0.65+ (batch 5, 2026-09-25): 27. BOTH scopes move by exactly +1 and the
     # +1 is `C10-03` in both -- it carries no tag at all, so nothing excludes it
     # from either. THE OTHER THREE ARE THE INTERESTING HALF, and they are the
@@ -437,7 +438,8 @@ def test_the_legacy_denominator_is_still_computable_and_differs(gold_items):
     # C04-20 and C14-10, which carry no tag at all.
     # v0.68 (C14-080 released on the F39 ruling, 2026-12-08): 38 -- BOTH scopes move +2 by the SAME two
     # items, C14-11 and C14-12, which carry no tag at all.
-    assert live.criterion2_no_known_gaps[1] == 38
+    # 2026-12-30 (batch 8 lock): 40 -- the +2 is EXACTLY C03-08 (shared_subject_split, ANNOTATION_CONVENTION) and C14-17 (no tag).
+    assert live.criterion2_no_known_gaps[1] == 40
     assert live.criterion2_no_known_gaps[1] > live.legacy_no_known_gaps_denominator, (
         "the two scopes must still differ -- that difference IS F17"
     )

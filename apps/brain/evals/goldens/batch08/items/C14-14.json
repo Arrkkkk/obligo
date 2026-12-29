@@ -1,0 +1,55 @@
+{
+  "item_id": "C14-14",
+  "segment_id": "C14-056",
+  "doc_id": "C14",
+  "stratum": "standard",
+  "span_char_start": 13,
+  "span_char_end": 132,
+  "span_text": "Immediately upon learning of any possible delays, Contractor will notify NICE as to the cause and extent of such delay.",
+  "segment_text": "5.2. DELAYS. Immediately upon learning of any possible delays, Contractor will notify NICE as to the cause and extent of such delay. Contractor shall at once, exercise its best reasonable commercial measures to minimize the possible delay, at no additional cost to NICE. Such measures may include, inter alia, acceleration of payments to Contractor's vendors if necessary.",
+  "modality": "MUST",
+  "action": "NOTIFY",
+  "action_accept_set": [
+    "NOTIFY",
+    "REPORT"
+  ],
+  "object_class": "delay_cause_and_extent",
+  "object_class_accept_set": [
+    "delay_cause_and_extent",
+    "delay_notice",
+    "notice"
+  ],
+  "obligor": "Contractor",
+  "obligor_accept_set": [],
+  "obligee": "NICE",
+  "temporal": {
+    "form": "RELATIVE_TO_TRIGGER",
+    "direction": "after",
+    "trigger": "learning of any possible delays"
+  },
+  "vague_temporal_phrase": "Immediately",
+  "redacted_phrase": null,
+  "conditions": [],
+  "known_gaps": [
+    "relative_trigger_preposition"
+  ],
+  "underspecified": true,
+  "missing_fields": [
+    "temporal.trigger"
+  ],
+  "rules_cited": [
+    "2.7",
+    "3.2",
+    "3.4",
+    "3.7",
+    "3.9",
+    "8.9",
+    "15.5"
+  ],
+  "annotator_confidence": "CONFIDENT",
+  "reviewer_status": "APPROVED",
+  "adjudicated_by": "reviewer",
+  "guideline_version": "v0.68",
+  "annotated_at": "2026-12-29T12:00:00+00:00",
+  "annotator_notes": "Position 2 ruling 2026-12-29 (item 2a). 15.5 Immediately-upon bullet: trigger decides the form, vague word recorded. Preposition upon, 8.9. Head-only member notice added at lock."
+}

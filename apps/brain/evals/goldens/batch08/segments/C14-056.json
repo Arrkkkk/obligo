@@ -1,0 +1,54 @@
+{
+  "segment_id": "C14-056",
+  "doc_id": "C14",
+  "schema": "§2.7 (v0.50) -- complete per-sentence segment disposition, against split_sentences() fragments located by execution.",
+  "reconciliation": {
+    "sentences_total": 4,
+    "obligation_bearing_clauses": 2,
+    "items_annotated": 2,
+    "status": "PASS",
+    "note": "Batch 8 lock 2026-12-29: 2 obligation-bearing clause(s), 2 item(s); offsets from PROPOSALS.md (8a38621)."
+  },
+  "dispositions": [
+    {
+      "span_char_start": 0,
+      "span_char_end": 13,
+      "span_text": "5.2. DELAYS. ",
+      "disposition": "NOT_OBLIGATION_BEARING",
+      "rule": "§2.6 / §2.7",
+      "reason": "Section number and heading (bulk)."
+    },
+    {
+      "span_char_start": 13,
+      "span_char_end": 132,
+      "span_text": "Immediately upon learning of any possible delays, Contractor will notify NICE as to the cause and extent of such delay.",
+      "disposition": "ANNOTATED",
+      "rule": "see each item's rules_cited",
+      "reason": "Notice duty.",
+      "items": [
+        "C14-14"
+      ]
+    },
+    {
+      "span_char_start": 133,
+      "span_char_end": 270,
+      "span_text": "Contractor shall at once, exercise its best reasonable commercial measures to minimize the possible delay, at no additional cost to NICE.",
+      "disposition": "ANNOTATED",
+      "rule": "see each item's rules_cited",
+      "reason": "Mitigation duty.",
+      "items": [
+        "C14-15"
+      ]
+    },
+    {
+      "span_char_start": 271,
+      "span_char_end": 372,
+      "span_text": "Such measures may include, inter alia, acceleration of payments to Contractor's vendors if necessary.",
+      "disposition": "NOT_OBLIGATION_BEARING",
+      "rule": "§3.5",
+      "reason": "Illustrative may-include with a non-party subject; grants no party a permission."
+    }
+  ],
+  "not_annotatable": [],
+  "logged_at": "2026-12-29T12:00:00+00:00"
+}

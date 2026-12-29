@@ -1,1 +1,115 @@
-[]
+[
+  {
+    "doc_id": "E07",
+    "exclusion_log_id": "E07-003",
+    "logged_at": "2026-12-29T12:00:00+00:00",
+    "observations": [
+      "EXCLUDE WHOLE at zero clauses (batch 7 wording); ground is section 2 scored-field cross-reference dependence.",
+      "Running page header at the segment start (section 8.7)."
+    ],
+    "reason": "Sole candidate depends on an out-of-segment reference for its action and object.",
+    "rule": "section 2 (no obligation-bearing clause -- zero clauses; REVIEWER-RULED 2026-12-29, position 3)",
+    "scope": "SEGMENT",
+    "segment_id": "E07-003",
+    "segment_text": "-------------------------------------------------------------------------------- 98-9-14 TIBCO Maintenance Agreement Page 1 CONFIDENTIAL INFORMATION B. Remedial Support. Upon receipt by TIBCO of notice from Client through the Support Center HOTLINE of an error, defect, malfunction or nonconformity in the Covered Software, TIBCO shall respond as provided below:",
+    "span_char_end": 362,
+    "span_char_start": 0,
+    "span_text": "-------------------------------------------------------------------------------- 98-9-14 TIBCO Maintenance Agreement Page 1 CONFIDENTIAL INFORMATION B. Remedial Support. Upon receipt by TIBCO of notice from Client through the Support Center HOTLINE of an error, defect, malfunction or nonconformity in the Covered Software, TIBCO shall respond as provided below:"
+  },
+  {
+    "doc_id": "C17",
+    "exclusion_log_id": "C17-063",
+    "logged_at": "2026-12-29T12:00:00+00:00",
+    "observations": [
+      "Zero obligation-bearing clauses."
+    ],
+    "reason": "Both sentences are present-tense performatives whose content allocates the mode of trial.",
+    "rule": "section 3.2.1 and section 2.8 (performatives; forum-type allocation; REVIEWER-RULED 2026-12-29, position 5)",
+    "scope": "SEGMENT",
+    "segment_id": "C17-063",
+    "segment_text": "(b) The Parties each hereby waive, to the fullest extent permitted by Law, any right to trial by jury of any claim, demand, action, or cause of action (i) arising under this Agreement or (ii) in any way connected with or related or incidental to the dealings of the Parties hereto in respect of this Agreement or any of the transactions related hereto, in each case whether now existing or hereafter arising, and whether in contract, tort, equity, or otherwise. The Parties to this Agreement each hereby agree and consent that any such claim, demand, action, or cause of action shall be decided by court trial without a jury and that the parties to this Agreement may file an original counterpart of a copy of this Agreement with any court as written evidence of the consent of the Parties hereto to the waiver of their right to trial by jury.",
+    "span_char_end": 843,
+    "span_char_start": 0,
+    "span_text": "(b) The Parties each hereby waive, to the fullest extent permitted by Law, any right to trial by jury of any claim, demand, action, or cause of action (i) arising under this Agreement or (ii) in any way connected with or related or incidental to the dealings of the Parties hereto in respect of this Agreement or any of the transactions related hereto, in each case whether now existing or hereafter arising, and whether in contract, tort, equity, or otherwise. The Parties to this Agreement each hereby agree and consent that any such claim, demand, action, or cause of action shall be decided by court trial without a jury and that the parties to this Agreement may file an original counterpart of a copy of this Agreement with any court as written evidence of the consent of the Parties hereto to the waiver of their right to trial by jury."
+  },
+  {
+    "doc_id": "C17",
+    "exclusion_log_id": "C17-050",
+    "logged_at": "2026-12-29T12:00:00+00:00",
+    "observations": [
+      "Zero obligation-bearing clauses."
+    ],
+    "reason": "Status, negated entitlement and a performative waiver; no duty.",
+    "rule": "section 8.8.1 and section 3.2.1 (copular status; performative; REVIEWER-RULED 2026-12-29, position 7)",
+    "scope": "SEGMENT",
+    "segment_id": "C17-050",
+    "segment_text": "Section 9.2 Exclusive Remedy. The indemnities provided for in Section 9.1 shall be the sole and exclusive monetary remedy of the Parties hereto and their Affiliates and their respective officers, directors, employees, agents, representatives, successors and permitted assigns for any breach of or inaccuracy in any representation or warranty or any breach, nonfulfillment or default in the performance of any of the covenants or agreements contained in this Agreement, and the Parties shall not be entitled to a rescission of this Agreement or to any further indemnification rights or claims of any nature whatsoever in respect thereof (including any common law rights of contribution), all of which the Parties hereto hereby waive.",
+    "span_char_end": 732,
+    "span_char_start": 0,
+    "span_text": "Section 9.2 Exclusive Remedy. The indemnities provided for in Section 9.1 shall be the sole and exclusive monetary remedy of the Parties hereto and their Affiliates and their respective officers, directors, employees, agents, representatives, successors and permitted assigns for any breach of or inaccuracy in any representation or warranty or any breach, nonfulfillment or default in the performance of any of the covenants or agreements contained in this Agreement, and the Parties shall not be entitled to a rescission of this Agreement or to any further indemnification rights or claims of any nature whatsoever in respect thereof (including any common law rights of contribution), all of which the Parties hereto hereby waive."
+  },
+  {
+    "doc_id": "C05",
+    "exclusion_log_id": "C05-004",
+    "logged_at": "2026-12-29T12:00:00+00:00",
+    "observations": [
+      "Zero obligation-bearing clauses."
+    ],
+    "reason": "A definition.",
+    "rule": "section 2 (definitions -- no obligation-bearing sentences; REVIEWER-RULED 2026-12-29, position 10)",
+    "scope": "SEGMENT",
+    "segment_id": "C05-004",
+    "segment_text": "1.3 \"Biocept Trademarks\" shall mean Biocept, Inc., \"OncoCEE-LU \", \"OncoCEE™\", \"CEE-Sure \", CEE- Enhanced™\", and/or such other trademarks and trade names owned or licensed, and used, by Biocept and/or its Affiliates in the Territory to identify the Tests, in each case, whether or not registered.",
+    "span_char_end": 295,
+    "span_char_start": 0,
+    "span_text": "1.3 \"Biocept Trademarks\" shall mean Biocept, Inc., \"OncoCEE-LU \", \"OncoCEE™\", \"CEE-Sure \", CEE- Enhanced™\", and/or such other trademarks and trade names owned or licensed, and used, by Biocept and/or its Affiliates in the Territory to identify the Tests, in each case, whether or not registered."
+  },
+  {
+    "doc_id": "C11",
+    "exclusion_log_id": "C11-002",
+    "logged_at": "2026-12-29T12:00:00+00:00",
+    "observations": [
+      "Zero obligation-bearing clauses."
+    ],
+    "reason": "A lettered recital.",
+    "rule": "section 2 (recitals -- no obligation-bearing sentences; REVIEWER-RULED 2026-12-29, position 11)",
+    "scope": "SEGMENT",
+    "segment_id": "C11-002",
+    "segment_text": "B. The Franchisee possesses knowledge and market information concerning the operation of Burger King Restaurants in the Republic of Poland and the Franchisee recognizes that BKC has not made any representations concerning the level and extent of the awareness of the Burger King Marks or the Burger King System or the likelihood that any such awareness can or will be established in Poland or as to the availability of local sources of supply in Poland or the ability of any supplier to meet standards for approval by BKC. The Franchisee has requested a license to operate a Burger King Restaurant. The Franchisee represents that BKC has not made, and the Franchisee is not relying upon, any representation as to the profits and/or sales volumes which Franchisee might be expected to realize, or costs or levels of costs which Franchisee might be expected to incur, or the prospects of success for Franchisee or Burger King Restaurants in Poland.",
+    "span_char_end": 946,
+    "span_char_start": 0,
+    "span_text": "B. The Franchisee possesses knowledge and market information concerning the operation of Burger King Restaurants in the Republic of Poland and the Franchisee recognizes that BKC has not made any representations concerning the level and extent of the awareness of the Burger King Marks or the Burger King System or the likelihood that any such awareness can or will be established in Poland or as to the availability of local sources of supply in Poland or the ability of any supplier to meet standards for approval by BKC. The Franchisee has requested a license to operate a Burger King Restaurant. The Franchisee represents that BKC has not made, and the Franchisee is not relying upon, any representation as to the profits and/or sales volumes which Franchisee might be expected to realize, or costs or levels of costs which Franchisee might be expected to incur, or the prospects of success for Franchisee or Burger King Restaurants in Poland."
+  },
+  {
+    "doc_id": "C06",
+    "exclusion_log_id": "C06-087",
+    "logged_at": "2026-12-29T12:00:00+00:00",
+    "observations": [
+      "Reserve position 12."
+    ],
+    "reason": "Four party-subject obligation-bearing clauses.",
+    "rule": "section 2 (exceeds the 1-3 obligation-bearing clause band -- FOUR clauses; REVIEWER-RULED 2026-12-29, position 12)",
+    "scope": "SEGMENT",
+    "segment_id": "C06-087",
+    "segment_text": "12.2 Merchant's Casualty Insurance. Until the Designation Rights Termination Date or as otherwise directed by Purchaser or set forth in this Agreement, Merchant shall continue to maintain, subject to the Wind-Down Budget and the Wind-Down Cap, all of its presently existing property casualty coverage related to the Assets (including but not limited to fire, flood, wind, hail, natural disaster, theft, and extended coverage casualty insurance) until the sale or other disposition of all Assets covered by such policies. From and after the date of this Agreement, all such policies will also name Purchaser as an additional named insured or loss payee, as applicable (as its interest may appear). In the event of a loss to the Assets on or after the date of this Agreement, all proceeds of such insurance shall constitute Proceeds hereunder. Merchant shall deliver to Purchaser certificates evidencing such insurance, setting forth the duration thereof and naming Purchaser as an additional insured or loss payee, as applicable, in form and substance reasonably satisfactory to Purchaser. All such policies shall require at least thirty (30) days' prior notice to Purchaser of cancellation, non-renewal or material change. Merchant shall not make any change in the amount of any deductibles or self-insurance amounts on or after the date of this Agreement without Purchaser's prior written consent. Upon the sale, conveyance, or other disposition of any Asset specifically identified in any of Merchant's casualty insurance policies, Merchant, if reasonably requested by Purchaser, shall cancel the casualty coverage specifically applicable to such Asset.",
+    "span_char_end": 1655,
+    "span_char_start": 0,
+    "span_text": "12.2 Merchant's Casualty Insurance. Until the Designation Rights Termination Date or as otherwise directed by Purchaser or set forth in this Agreement, Merchant shall continue to maintain, subject to the Wind-Down Budget and the Wind-Down Cap, all of its presently existing property casualty coverage related to the Assets (including but not limited to fire, flood, wind, hail, natural disaster, theft, and extended coverage casualty insurance) until the sale or other disposition of all Assets covered by such policies. From and after the date of this Agreement, all such policies will also name Purchaser as an additional named insured or loss payee, as applicable (as its interest may appear). In the event of a loss to the Assets on or after the date of this Agreement, all proceeds of such insurance shall constitute Proceeds hereunder. Merchant shall deliver to Purchaser certificates evidencing such insurance, setting forth the duration thereof and naming Purchaser as an additional insured or loss payee, as applicable, in form and substance reasonably satisfactory to Purchaser. All such policies shall require at least thirty (30) days' prior notice to Purchaser of cancellation, non-renewal or material change. Merchant shall not make any change in the amount of any deductibles or self-insurance amounts on or after the date of this Agreement without Purchaser's prior written consent. Upon the sale, conveyance, or other disposition of any Asset specifically identified in any of Merchant's casualty insurance policies, Merchant, if reasonably requested by Purchaser, shall cancel the casualty coverage specifically applicable to such Asset."
+  },
+  {
+    "doc_id": "C06",
+    "exclusion_log_id": "C06-071",
+    "logged_at": "2026-12-29T12:00:00+00:00",
+    "observations": [
+      "Reserve position 14."
+    ],
+    "reason": "Closing-condition list item whose governing stem is outside the segment.",
+    "rule": "section 2.6 (orphan list fragment; REVIEWER-RULED 2026-12-29, position 14)",
+    "scope": "SEGMENT",
+    "segment_id": "C06-071",
+    "segment_text": "(ii) All representations and warranties of Purchaser hereunder shall be true and correct in all material respects as of the Closing, and Purchaser shall have in all material respects performed the obligations and complied with the covenants required by this Agreement to be performed or complied with by it prior to the Closing; and",
+    "span_char_end": 332,
+    "span_char_start": 0,
+    "span_text": "(ii) All representations and warranties of Purchaser hereunder shall be true and correct in all material respects as of the Closing, and Purchaser shall have in all material respects performed the obligations and complied with the covenants required by this Agreement to be performed or complied with by it prior to the Closing; and"
+  }
+]

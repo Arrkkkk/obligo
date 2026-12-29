@@ -149,7 +149,8 @@ def test_the_calendar_days_gap_is_NOT_a_tag_and_that_is_deliberate():
 
 def test_E02_02_is_the_sets_first_and_only_carrier_of_the_tag(gold_items):
     carriers = sorted(i["item_id"] for i in gold_items if "within_parenthetical" in i["known_gaps"])
-    assert carriers == ["E02-02"]
+    # 2026-12-30 (batch 8 lock): + C03-07, a NEW batch 8 item carrying within_parenthetical; E02-02 stays the first carrier.
+    assert carriers == ["C03-07", "E02-02"]
 
 
 def test_C11_03_is_NOT_restamped_and_keeps_within_preposition_alone(gold_items):

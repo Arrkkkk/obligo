@@ -203,8 +203,8 @@ def test_the_set_is_48_items_over_28_segments():
     # v0.68 (C14-080 released on the F39 ruling, 2026-12-08): 79 items over 48 segments (+2 items,
     # +1 segment). C14-080's 'for which NICE shall be responsible' is ABSORB under §8.8.4 and
     # is recorded NOT_OBLIGATION_BEARING in the segment file; no locked item §8.8.4 names is touched.
-    assert len(items) == 79
-    assert len(rs.segments_from_items(items)) == 48
+    assert len(items) == 89
+    assert len(rs.segments_from_items(items)) == 54
 
 
 # --- (3) the evidence the rule rests on --------------------------------------

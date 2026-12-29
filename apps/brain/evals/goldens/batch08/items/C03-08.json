@@ -1,0 +1,45 @@
+{
+  "item_id": "C03-08",
+  "segment_id": "C03-196",
+  "doc_id": "C03",
+  "stratum": "standard",
+  "span_char_start": 485,
+  "span_char_end": 782,
+  "span_text": "Thereafter, Vendor shall return or destroy, as directed by AT&T, all copies of the AT&T Data and AT&T Derived Data in Vendor's possession or under Vendor's control within ten (10) business days and deliver to AT&T written certification of such return or destruction signed by an officer of Vendor.",
+  "segment_text": "(iii) Vendor shall promptly deliver AT&T Data and AT&T Derived Data to AT&T at no cost to AT&T, and in the format, on the media and in the timing prescribed by AT&T (i) at any time at AT&T's request, (ii) at the expiration or termination of this Agreement and the completion of any requested termination assistance services or (iii) with respect to particular AT&T Data or AT&T Derived Data, at such earlier date that such data is no longer required by Vendor to perform the Services. Thereafter, Vendor shall return or destroy, as directed by AT&T, all copies of the AT&T Data and AT&T Derived Data in Vendor's possession or under Vendor's control within ten (10) business days and deliver to AT&T written certification of such return or destruction signed by an officer of Vendor.",
+  "modality": "MUST",
+  "action": "DELIVER",
+  "action_accept_set": [
+    "DELIVER",
+    "PROVIDE"
+  ],
+  "object_class": "return_or_destruction_certificate",
+  "object_class_accept_set": [
+    "return_or_destruction_certificate",
+    "certification"
+  ],
+  "obligor": "Vendor",
+  "obligor_accept_set": [],
+  "obligee": "AT&T",
+  "temporal": null,
+  "vague_temporal_phrase": null,
+  "redacted_phrase": null,
+  "conditions": [],
+  "known_gaps": [
+    "shared_subject_split"
+  ],
+  "underspecified": false,
+  "missing_fields": [],
+  "rules_cited": [
+    "2.7",
+    "3.7",
+    "4.3",
+    "14.3"
+  ],
+  "annotator_confidence": "AMBIGUOUS",
+  "reviewer_status": "APPROVED",
+  "adjudicated_by": "reviewer",
+  "guideline_version": "v0.68",
+  "annotated_at": "2026-12-29T12:00:00+00:00",
+  "annotator_notes": "Position 9 ruling 2026-12-29 (item 9c): separate item, second verb with its own object (4.3). Span not shifted by ruling. FLAG F37 tie-break risk: start offset 485 shared with C03-07; spans not byte-identical."
+}

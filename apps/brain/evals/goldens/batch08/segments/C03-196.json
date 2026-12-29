@@ -1,0 +1,47 @@
+{
+  "segment_id": "C03-196",
+  "doc_id": "C03",
+  "schema": "§2.7 (v0.50) -- complete per-sentence segment disposition, against split_sentences() fragments located by execution.",
+  "reconciliation": {
+    "sentences_total": 3,
+    "obligation_bearing_clauses": 3,
+    "items_annotated": 3,
+    "status": "PASS",
+    "note": "Batch 8 lock 2026-12-29: 3 obligation-bearing clause(s), 3 item(s); offsets from PROPOSALS.md (8a38621)."
+  },
+  "dispositions": [
+    {
+      "span_char_start": 0,
+      "span_char_end": 5,
+      "span_text": "(iii)",
+      "disposition": "NOT_OBLIGATION_BEARING",
+      "rule": "§2.6 / §2.7",
+      "reason": "List marker (bulk)."
+    },
+    {
+      "span_char_start": 6,
+      "span_char_end": 484,
+      "span_text": "Vendor shall promptly deliver AT&T Data and AT&T Derived Data to AT&T at no cost to AT&T, and in the format, on the media and in the timing prescribed by AT&T (i) at any time at AT&T's request, (ii) at the expiration or termination of this Agreement and the completion of any requested termination assistance services or (iii) with respect to particular AT&T Data or AT&T Derived Data, at such earlier date that such data is no longer required by Vendor to perform the Services.",
+      "disposition": "ANNOTATED",
+      "rule": "see each item's rules_cited",
+      "reason": "Delivery duty.",
+      "items": [
+        "C03-06"
+      ]
+    },
+    {
+      "span_char_start": 485,
+      "span_char_end": 782,
+      "span_text": "Thereafter, Vendor shall return or destroy, as directed by AT&T, all copies of the AT&T Data and AT&T Derived Data in Vendor's possession or under Vendor's control within ten (10) business days and deliver to AT&T written certification of such return or destruction signed by an officer of Vendor.",
+      "disposition": "ANNOTATED",
+      "rule": "see each item's rules_cited",
+      "reason": "Return-or-destroy duty and certification duty, split per 4.3.",
+      "items": [
+        "C03-07",
+        "C03-08"
+      ]
+    }
+  ],
+  "not_annotatable": [],
+  "logged_at": "2026-12-29T12:00:00+00:00"
+}
