@@ -64,7 +64,7 @@ import glob
 import json
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Sequence
+from typing import Collection, Sequence
 from uuid import UUID
 
 from evals.harness import cassette as cassette_mod
@@ -123,16 +123,45 @@ class SegmentRun:
     # type system.
 
 
-def load_gold_items(goldens_dir: Path = GOLDENS_DIR) -> list[dict]:
+# 2026-12-30 (B2): batch filter. Batch 8 is scored SEPARATELY from the published
+# in-force set. `exclude_batches` / `only_batches` select batch FOLDERS (the
+# `goldens/<batch>/` name of each file); the defaults select every batch, so the
+# glob, its sort order and its results are unchanged.
+def _batch_filter(goldens_dir: Path, exclude_batches: Collection[str],
+                  only_batches: Collection[str] | None):
+    if exclude_batches and only_batches is not None:
+        raise ValueError("exclude_batches and only_batches are mutually exclusive")
+    for b in (*exclude_batches, *(only_batches or ())):
+        if not (goldens_dir / b).is_dir():
+            raise ValueError(f"unknown batch folder: {b}")
+    excl, only = frozenset(exclude_batches), (
+        None if only_batches is None else frozenset(only_batches))
+
+    def keep(p: str) -> bool:
+        b = Path(p).parent.parent.name
+        return b not in excl and (only is None or b in only)
+    return keep
+
+
+def load_gold_items(goldens_dir: Path = GOLDENS_DIR, *,
+                    exclude_batches: Collection[str] = (),
+                    only_batches: Collection[str] | None = None) -> list[dict]:
+    keep = _batch_filter(goldens_dir, exclude_batches, only_batches)
     return [json.loads(Path(p).read_text())
-            for p in sorted(glob.glob(str(goldens_dir / "*/items/*.json")))]
+            for p in sorted(glob.glob(str(goldens_dir / "*/items/*.json"))) if keep(p)]
 
 
-def load_not_annotatable(goldens_dir: Path = GOLDENS_DIR) -> dict[str, list[tuple[int, int]]]:
+def load_not_annotatable(goldens_dir: Path = GOLDENS_DIR, *,
+                         exclude_batches: Collection[str] = (),
+                         only_batches: Collection[str] | None = None,
+                         ) -> dict[str, list[tuple[int, int]]]:
     """Section 21 R6. Present for 1 of 12 segments today; absent is not an error,
     it is the known one-directional UNEXPECTED over-count report.py already caveats."""
+    keep = _batch_filter(goldens_dir, exclude_batches, only_batches)
     out: dict[str, list[tuple[int, int]]] = {}
     for p in sorted(glob.glob(str(goldens_dir / "*/segments/*.json"))):
+        if not keep(p):
+            continue
         d = json.loads(Path(p).read_text())
         out[d["segment_id"]] = [
             (int(s["span_char_start"]), int(s["span_char_end"]))
@@ -423,7 +452,10 @@ def active_prompt_version() -> str:
 def run(*, model_id: str,
         prompt_version: str | None = None,
         goldens_dir: Path = GOLDENS_DIR, cassette_root: Path | None = None,
-        verbose: bool = True) -> tuple[report_mod.Report, str, dict]:
+        verbose: bool = True,
+        exclude_batches: Collection[str] = (),
+        only_batches: Collection[str] | None = None,
+        ) -> tuple[report_mod.Report, str, dict]:
     """The whole scoring pass. Returns (report, condition-check rendering, compile stats).
 
     F16 (§10.1) fix: guideline_version is no longer a single run-wide value
@@ -440,7 +472,8 @@ def run(*, model_id: str,
     is dropped, weakened, or restamped -- see cassette_unscoreable_reason and
     ItemRunAvailability above."""
     prompt_version = prompt_version or active_prompt_version()
-    items = load_gold_items(goldens_dir)
+    items = load_gold_items(goldens_dir, exclude_batches=exclude_batches,
+                            only_batches=only_batches)
 
     # A document with no scoring registry committed yet (batch 3, never spent
     # on this front either -- see the cassette case below) is a distinct,
@@ -451,7 +484,8 @@ def run(*, model_id: str,
     scoreable_items, cassette_unscoreable_items = registry_backed_items(items)
 
     segments = segments_from_items(scoreable_items)
-    not_annotatable = load_not_annotatable(goldens_dir)
+    not_annotatable = load_not_annotatable(goldens_dir, exclude_batches=exclude_batches,
+                                           only_batches=only_batches)
 
     by_segment: dict[str, list[dict]] = {}
     for it in scoreable_items:
@@ -611,6 +645,20 @@ def run(*, model_id: str,
     }
     checks, summary = conditions_mod.check(items, cassettes_by_segment)
     return rep, conditions_mod.render(checks, summary), compile_success_not_criterion_1b(all_runs)
+
+
+# 2026-12-30 (B2): the published criterion-2 figure excludes batch 8, which is
+# scored separately as an out-of-sample figure. run() itself stays neutral;
+# this wrapper is the one place the published scope is fixed.
+PUBLISHED_EXCLUDE = frozenset({"batch08"})
+
+
+def run_published(**kwargs) -> tuple[report_mod.Report, str, dict]:
+    """run() over the published scope: every batch except PUBLISHED_EXCLUDE."""
+    if "exclude_batches" in kwargs or "only_batches" in kwargs:
+        raise ValueError("run_published fixes the batch scope; "
+                         "pass exclude_batches/only_batches to run() instead")
+    return run(exclude_batches=PUBLISHED_EXCLUDE, **kwargs)
 
 
 def main() -> int:
