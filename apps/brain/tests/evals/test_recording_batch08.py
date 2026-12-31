@@ -46,8 +46,10 @@ def test_every_segment_stamp_matches_and_baseline_root_is_unrecorded(rr):
     got = rr.verify_stamps(items=items)
     assert sorted(got) == sorted(SEGS)
     assert sum(len(v) for v in got.values()) == 10
-    for seg in SEGS:
-        assert list((rr.ROOT_BASELINE / seg).glob("run*.json")) == []
+    # 2026-12-31: baseline recorded (18 runs over 6 segments); the cassettes are frozen.
+    files = sorted(str(p.relative_to(rr.ROOT_BASELINE))
+                   for p in rr.ROOT_BASELINE.rglob("*") if p.is_file())
+    assert files == sorted(f"{seg}/run{n}.json" for seg in SEGS for n in (1, 2, 3))
 
 
 @pytest.mark.parametrize("sub,prior,spent,want", [

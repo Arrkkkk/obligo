@@ -1,0 +1,94 @@
+{
+  "segment_id": "C14-122",
+  "run": 3,
+  "recorded_at": "2026-12-31T18:04:36+00:00",
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_version": "v3",
+  "segment_sha256": "911b9cfe2229db5e13d8b399ed1d1425a13879d7fecdc128b853ea67bc4116a1",
+  "guideline_version": "v0.68",
+  "responses": [
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-158251af-8813-4d23-970c-beef0ecc3ff3",
+        "object": "chat.completion",
+        "created": 1798740240,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"obligations\":[{\"span_text\":\"NICE shall include in its property policies a waiver of subrogation clause against the Contractor, its directors and any one on its behalf, provided that such waiver will not be valid towards a person which caused malicious damage.\",\"modality\":\"MUST\",\"obligor_alias\":\"NICE\",\"obligee_alias\":\"\",\"action\":\"INCLUDE\",\"object_class\":\"waiver_of_subrogation_clause\",\"object_raw_text\":\"a waiver of subrogation clause\",\"temporal_raw\":null,\"condition_raws\":[\"provided that such waiver will not be valid towards a person which caused malicious damage\"],\"confidence\":0.9}]}",
+              "reasoning": "We need to extract obligations. The segment: \"13.5. NICE shall include in its property policies a waiver of subrogation clause against the Contractor, its directors and any one on its behalf, provided that such waiver will not be valid towards a person which caused malicious damage.\"\n\nWe need to identify obligation: \"NICE shall include in its property policies a waiver of subrogation clause against the Contractor, its directors and any one on its behalf, provided that such waiver will not be valid towards a person which caused malicious damage.\"\n\nModality: \"shall\" => MUST.\n\nObligor_alias: \"NICE\" appears exactly.\n\nObligee_alias: Who is the obligee? The clause says \"include ... a waiver ... against the Contractor...\" The obligation is to include a waiver clause in its policies. The obligee is not explicitly mentioned; maybe the clause is for the Contractor? The waiver is \"against the Contractor\". The obligation is to include a waiver of subrogation clause against the Contractor. The party benefiting is maybe the Contractor? But the text does not explicitly say \"to Contractor\". The phrase \"against the Contractor\" indicates the waiver is directed against Contractor. The obligee could be the Contractor? The instruction: obligee_alias: the party the obligation is owed to, exactly as appears within span_text. The text does not have a phrase like \"to Contractor\". So maybe we leave obligee_alias empty string? In examples, they sometimes leave empty if not present. So we can set obligee_alias to \"\".\n\nAction: governing verb: \"INCLUDE\". Upper case.\n\nObject_class: something like \"waiver_of_subrogation_clause\". Use snake_case.\n\nobject_raw_text: \"a waiver of subrogation clause\". Must be literal substring. Yes.\n\ntemporal_raw: none.\n\ncondition_raws: there is a conditional phrase \"provided that such waiver will not be valid towards a person which caused malicious damage.\" That's a condition. It starts with \"provided that\". That's a conditional phrase. Must be literal substring. So condition_raws list includes \"provided that such waiver will not be valid towards a person which caused malicious damage\". Ensure it's exactly as in span_text. The span_text includes that phrase after a comma. So include that.\n\nCheck that condition_raw is substring of span_text. Yes.\n\nNow need to ensure span_text includes leading clause if any. The clause is whole sentence. So span_text: \"NICE shall include in its property policies a waiver of subrogation clause against the Contractor, its directors and any one on its behalf, provided that such waiver will not be valid towards a person which caused malicious damage.\"\n\nMake sure includes \"13.5.\"? The clause includes numbering. The obligation phrase starts after \"13.5.\" The numbering is not part of the clause? It is part of the text. Should we include it? The obligation is the sentence after number. The number is not part of the clause but it's part of the segment. The instruction: span_text is the exact substring that states the obligation. Could include the number if it's part of the same sentence? Usually the number is separate token before the sentence. The sentence begins after \"13.5. \". The number is not part of the obligation clause. But we could include it; it's still part of the text. However the obligation phrase includes \"NICE shall...\". The number is not needed. Safer to start at \"NICE\". So span_text as above.\n\nNow produce JSON with confidence maybe 0.9.\n\nReturn {\"obligations\": [ ... ]}. Ensure compact JSON.\n\n"
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.279545222,
+          "prompt_tokens": 1460,
+          "prompt_time": 0.127862207,
+          "completion_tokens": 877,
+          "completion_time": 1.126425942,
+          "total_tokens": 2337,
+          "total_time": 1.254288149,
+          "completion_tokens_details": {
+            "reasoning_tokens": 734
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_99ca07f5c3",
+        "x_groq": {
+          "id": "req_01mb6mbrw9ea8as5bp01680nvm",
+          "seed": 1230935198
+        },
+        "service_tier": "on_demand"
+      }
+    },
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-980f45ea-339e-4d93-a965-8cfdbcc65c43",
+        "object": "chat.completion",
+        "created": 1798740275,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"repairs\":[{\"index\":0,\"action\":\"PROVIDE\"}]}",
+              "reasoning": "We need to correct the candidate. Only field to correct is \"action\". Must choose from allowed list. The clause: \"NICE shall include in its property policies a waiver of subrogation clause...\" The verb \"include\" is not in list. Closest verb? Possibly \"PROVIDE\" (to include a clause in policy) or \"ESTABLISH\". \"Include\" could be \"PROVIDE\" or \"ESTABLISH\". The clause is about including a waiver clause in policies. \"PROVIDE\" is about giving something. \"ESTABLISH\" is about setting up. I'd choose \"PROVIDE\" as the verb for providing a clause. Could also be \"WAIVE\" but that's the object. The action is to include a clause, which is to \"PROVIDE\". So set action to \"PROVIDE\". Also modality is \"MUST\" already correct. object_class is \"waiver_of_subrogation_clause\" fine. No temporal needed.\n\nThus output JSON with index 0, action corrected.\n\nWe must include only corrected fields: action. The JSON shape: {\"repairs\": [{\"index\":0,\"action\":\"PROVIDE\"}]}\n\nCheck format: compact, no extra spaces? It's okay.\n\nReturn that."
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.052145806,
+          "prompt_tokens": 1773,
+          "prompt_time": 0.019193514,
+          "completion_tokens": 284,
+          "completion_time": 0.384672452,
+          "total_tokens": 2057,
+          "total_time": 0.403865966,
+          "prompt_tokens_details": {
+            "cached_tokens": 1024
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 259
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_0be54467ae",
+        "x_groq": {
+          "id": "req_01mb6mcvnme8tth239dwe45f1b",
+          "seed": 284317380
+        },
+        "service_tier": "on_demand"
+      }
+    }
+  ]
+}

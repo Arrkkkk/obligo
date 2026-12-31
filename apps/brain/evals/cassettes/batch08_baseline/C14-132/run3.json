@@ -1,0 +1,97 @@
+{
+  "segment_id": "C14-132",
+  "run": 3,
+  "recorded_at": "2026-12-31T18:08:58+00:00",
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_version": "v3",
+  "segment_sha256": "0224ddac4bb8ed06d25491cb2152cc3b74e9da1928bbb82f8af16c15b7cc37e8",
+  "guideline_version": "v0.68",
+  "responses": [
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-7cfa6929-3967-4065-a63e-db3ff58ce321",
+        "object": "chat.completion",
+        "created": 1798740502,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"obligations\":[{\"span_text\":\"Upon termination of this Agreement, Contractor shall return any such information to NICE notwithstanding the provisions of Section 10.6. above.\",\"modality\":\"MUST\",\"obligor_alias\":\"Contractor\",\"obligee_alias\":\"NICE\",\"action\":\"RETURN\",\"object_class\":\"information\",\"object_raw_text\":\"any such information\",\"temporal_raw\":\"Upon termination of this Agreement\",\"condition_raws\":[],\"confidence\":0.95}]}",
+              "reasoning": "We need to extract obligations. The segment contains two sentences:\n\n1. \"Upon termination of this Agreement for any reason whatsoever, without derogating from the generality of the aforesaid, NICE shall be entitled to receive from Contractor, at no charge, subject to the confidentiality obligations hereunder and Contractor's Proprietary Information, all information, know-how, samples, documentation and data, in any form or medium, in connection with the Manufacturing Outsourcing Services, whether prepared by NICE or by Contractor, and all NICE Proprietary Information which is in the possession of Contractor or anyone on its behalf, including its Permitted Subcontractors.\"\n\nThis is an entitlement, not a duty. \"shall be entitled to receive\" is a right, not an obligation. The obligation is perhaps that Contractor must provide that information? The clause says NICE shall be entitled to receive from Contractor... That implies Contractor must deliver. But the clause itself is about entitlement, not a direct \"shall deliver\". However we can treat as an obligation on Contractor to provide? The text does not explicitly say Contractor shall deliver, but entitlement implies they can demand. Might be considered a permission for NICE, not an obligation. The second sentence: \"Upon termination of this Agreement, Contractor shall return any such information to NICE notwithstanding the provisions of Section 10.6. above.\"\n\nThat is a clear obligation: Contractor shall return any such information to NICE.\n\nWe need to capture obligations. The first maybe not, but we could still extract as \"NICE shall be entitled to receive\" which is a right, not a duty. The instruction says obligations include duty, prohibition, permission, expectation. Permission maybe \"MAY\". But \"shall be entitled to receive\" is a right, not a permission. Could be considered a \"MUST\" for Contractor? Not explicit. Safer to only extract the clear obligation: Contractor shall return any such information to NICE.\n\nLet's extract that.\n\nSpan_text must include leading clause \"Upon termination of this Agreement\". So full sentence: \"Upon termination of this Agreement, Contractor shall return any such information to NICE notwithstanding the provisions of Section 10.6. above.\"\n\nCheck punctuation: original: \"Upon termination of this Agreement, Contractor shall return any such information to NICE notwithstanding the provisions of Section 10.6. above.\"\n\nYes.\n\nmodality: MUST (shall)\n\nobligor_alias: \"Contractor\"\n\nobligee_alias: \"NICE\"\n\naction: RETURN\n\nobject_class: maybe \"information\" or \"proprietary_information\". Use \"information\". object_raw_text: \"any such information\"\n\ntemporal_raw: \"Upon termination of this Agreement\" (literal substring). Include that.\n\ncondition_raws: none.\n\nconfidence: maybe 0.95.\n\nNow ensure all fields are literal substrings of span_text.\n\nspan_text includes \"Upon termination of this Agreement, Contractor shall return any such information to NICE notwithstanding the provisions of Section 10.6. above.\"\n\ntemporal_raw \"Upon termination of this Agreement\" is substring.\n\nobject_raw_text \"any such information\" substring.\n\nobligor_alias \"Contractor\" substring.\n\nobligee_alias \"NICE\" substring.\n\nAll good.\n\nNow produce JSON.\n\n"
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.049017375,
+          "prompt_tokens": 1549,
+          "prompt_time": 0.007764099,
+          "completion_tokens": 752,
+          "completion_time": 0.965477325,
+          "total_tokens": 2301,
+          "total_time": 0.973241424,
+          "prompt_tokens_details": {
+            "cached_tokens": 1280
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 647
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_28a29178df",
+        "x_groq": {
+          "id": "req_01mb6mks8pe4yaxgexm01q3q9w",
+          "seed": 1172342255
+        },
+        "service_tier": "on_demand"
+      }
+    },
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-9c467df3-d602-491d-b947-cbe33f2203e5",
+        "object": "chat.completion",
+        "created": 1798740537,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"repairs\": []}",
+              "reasoning": "We need to produce JSON with repairs array. Only one candidate index 0, need to correct temporal_raw. The span_text: \"Upon termination of this Agreement, Contractor shall return any such information to NICE notwithstanding the provisions of Section 10.6. above.\"\n\nWe need a shorter contiguous substring of span_text that is the timing phrase on its own. The phrase \"Upon termination of this Agreement\" is the timing phrase but it's not in supported shapes. We need a shorter substring that is a timing phrase on its own. Could we extract \"termination of this Agreement\"? That's still not matching shapes. The allowed shapes: 'within <N> <unit> of <trigger>', 'by <YYYY-MM-DD>', 'every <N> <unit>', 'during <YYYY-MM-DD>..<YYYY-MM-DD>', or 'before <trigger>' / 'after <trigger>'. So we could use \"after termination of this Agreement\"? But we need substring from span_text exactly. The span_text contains \"Upon termination of this Agreement\". Could we extract \"termination of this Agreement\"? That's a substring but still not matching shapes. The allowed shapes include \"before <trigger>\" or \"after <trigger>\". The phrase \"termination of this Agreement\" could be considered a trigger, but we need \"before <trigger>\" or \"after <trigger>\" forms. The span_text does not contain \"before termination...\" or \"after termination...\". So we cannot produce a valid temporal_raw that matches shapes. The instruction: If no shorter verbatim substring of span_text is a clean timing phrase on its own, omit that candidate from response entirely. So we should omit candidate because we cannot fix temporal_raw.\n\nThus output {\"repairs\": []}."
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.05212397,
+          "prompt_tokens": 1758,
+          "prompt_time": 0.01817672,
+          "completion_tokens": 361,
+          "completion_time": 0.489874784,
+          "total_tokens": 2119,
+          "total_time": 0.508051504,
+          "prompt_tokens_details": {
+            "cached_tokens": 1024
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 346
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_0be54467ae",
+        "x_groq": {
+          "id": "req_01mb6mmw1zet8rmjrsycwpv4n0",
+          "seed": 329645621
+        },
+        "service_tier": "on_demand"
+      }
+    }
+  ]
+}

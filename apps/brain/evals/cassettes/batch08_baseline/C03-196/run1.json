@@ -1,0 +1,94 @@
+{
+  "segment_id": "C03-196",
+  "run": 1,
+  "recorded_at": "2026-12-31T17:49:51+00:00",
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_version": "v3",
+  "segment_sha256": "d2d1d3eefae38493677d31fc3192555d4bbcba1185e209779f99b1a02d85bcbb",
+  "guideline_version": "v0.68",
+  "responses": [
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-9f633580-accf-402b-8ede-df06b8fe35c6",
+        "object": "chat.completion",
+        "created": 1798739332,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"obligations\":[{\"span_text\":\"Vendor shall promptly deliver AT&T Data and AT&T Derived Data to AT&T at no cost to AT&T, and in the format, on the media and in the timing prescribed by AT&T (i) at any time at AT&T's request, (ii) at the expiration or termination of this Agreement and the completion of any requested termination assistance services or (iii) with respect to particular AT&T Data or AT&T Derived Data, at such earlier date that such data is no longer required by Vendor to perform the Services.\",\"modality\":\"MUST\",\"obligor_alias\":\"Vendor\",\"obligee_alias\":\"AT&T\",\"action\":\"DELIVER\",\"object_class\":\"at&t_data\",\"object_raw_text\":\"AT&T Data and AT&T Derived Data\",\"temporal_raw\":\"promptly\",\"condition_raws\":[],\"confidence\":0.9},{\"span_text\":\"Vendor shall return or destroy, as directed by AT&T, all copies of the AT&T Data and AT&T Derived Data in Vendor's possession or under Vendor's control within ten (10) business days\",\"modality\":\"MUST\",\"obligor_alias\":\"Vendor\",\"obligee_alias\":\"AT&T\",\"action\":\"RETURN_OR_DESTROY\",\"object_class\":\"at&t_data_copies\",\"object_raw_text\":\"all copies of the AT&T Data and AT&T Derived Data\",\"temporal_raw\":\"within ten (10) business days\",\"condition_raws\":[],\"confidence\":0.9},{\"span_text\":\"Vendor shall deliver to AT&T written certification of such return or destruction signed by an officer of Vendor.\",\"modality\":\"MUST\",\"obligor_alias\":\"Vendor\",\"obligee_alias\":\"AT&T\",\"action\":\"DELIVER\",\"object_class\":\"certification\",\"object_raw_text\":\"written certification of such return or destruction signed by an officer of Vendor\",\"temporal_raw\":null,\"condition_raws\":[],\"confidence\":0.9}]}",
+              "reasoning": "We need to extract obligations. The segment contains two main obligations:\n\n1. \"Vendor shall promptly deliver AT&T Data and AT&T Derived Data to AT&T at no cost to AT&T, and in the format, on the media and in the timing prescribed by AT&T (i) at any time at AT&T's request, (ii) at the expiration or termination of this Agreement and the completion of any requested termination assistance services or (iii) with respect to particular AT&T Data or AT&T Derived Data, at such earlier date that such data is no longer required by Vendor to perform the Services.\"\n\nThat's a delivery obligation. Modality: MUST (shall). Obligor: Vendor. Obligee: AT&T. Action: DELIVER. Object: AT&T Data and AT&T Derived Data. object_raw_text: \"AT&T Data and AT&T Derived Data\". Temporal: \"promptly\" maybe? Also there are timing conditions: \"at any time at AT&T's request\", \"at the expiration or termination of this Agreement...\", \"at such earlier date that such data is no longer required by Vendor to perform the Services\". These are conditionals? They are \"i) at any time at AT&T's request, (ii) at the expiration...\", etc. They are not \"if\" but they are conditions. The spec says condition_raws are list of literal \"if\"-type conditional phrases. It says \"list of literal \"if\"-type conditional phrases\". So only include those that start with \"if\". Here there is no \"if\". So condition_raws empty.\n\nTemporal_raw: \"promptly\". That's a literal substring. Include.\n\n2. \"Vendor shall return or destroy, as directed by AT&T, all copies of the AT&T Data and AT&T Derived Data in Vendor's possession or under Vendor's control within ten (10) business days and deliver to AT&T written certification ...\". This is a return/destroy obligation plus deliver certification. Could be two obligations, but we can treat as one combined: \"Vendor shall return or destroy ... within ten (10) business days and deliver to AT&T written certification ...\". Might be two actions: RETURN/DESTROY and DELIVER certification. Could split but we need separate obligations each with single action. Let's split:\n\n2a: Return or destroy copies within ten business days. Action: RETURN or DESTROY? Could choose RETURN_OR_DESTROY? The spec expects a single verb. Could choose RETURN. But the clause says \"return or destroy\". Might treat as \"RETURN_OR_DESTROY\". But better to capture as \"RETURN\" with object \"all copies of the AT&T Data and AT&T Derived Data\". However \"or destroy\" is also part. Might create two obligations: one to return, one to destroy. But both are alternatives. Might be okay to capture as \"RETURN_OR_DESTROY\". Let's choose \"RETURN_OR_DESTROY\". object_class: \"at&t_data_copies\". object_raw_text: \"all copies of the AT&T Data and AT&T Derived Data\". temporal_raw: \"within ten (10) business days\". condition_raws: none (though \"as directed by AT&T\" is a condition but not \"if\". So empty.\n\nObligor: Vendor. Obligee: AT&T (as directed by AT&T). The phrase \"as directed by AT&T\" is within clause but not needed.\n\n2b: Deliver certification. Action: DELIVER. object_raw_text: \"written certification of such return or destruction signed by an officer of Vendor\". object_class: \"certification\". temporal_raw: maybe same \"within ten (10) business days\"? Actually the clause says \"and deliver to AT&T written certification ...\". The timing is same as previous? The phrase \"within ten (10) business days\" applies to return/destroy, but also likely to deliver certification. Could include same temporal. We'll include \"within ten (10) business days\". Condition none.\n\nNow need to ensure span_text includes any leading clause for temporal. For first obligation, span_text should include \"Vendor shall promptly deliver AT&T Data and AT&T Derived Data to AT&T at no cost to AT&T, and in the format, on the media and in the timing prescribed by AT&T (i) at any time at AT&T's request, (ii) at the expiration or termination of this Agreement and the completion of any requested termination assistance services or (iii) with respect to particular AT&T Data or AT&T Derived Data, at such earlier date that such data is no longer required by Vendor to perform the Services.\"\n\nThat's the whole sentence. It includes \"promptly\". Good.\n\nSecond obligation span_text: \"Vendor shall return or destroy, as directed by AT&T, all copies of the AT&T Data and AT&T Derived Data in Vendor's possession or under Vendor's control within ten (10) business days\". That's one sentence. Then \"and deliver to AT&T written certification of such return or destruction signed by an officer of Vendor.\" Actually it's same sentence with \"and\". Could split but we need separate span_text for each. For return/destroy, we can take up to \"within ten (10) business days\". That includes temporal. For deliver certification, we need span_text that includes \"Vendor shall ... and deliver to AT&T written certification ...\". Could include whole sentence but then action ambiguous. Better to have separate: \"Vendor shall deliver to AT&T written certification of such return or destruction signed by an officer of Vendor.\" But the original sentence includes \"and deliver\". The phrase \"Vendor shall return or destroy ... within ten (10) business days and deliver to AT&T written certification...\" So we can split after \"and\". The second part: \"Vendor shall deliver to AT&T written certification of such return or destruction signed by an officer of Vendor.\" That includes \"deliver\". Temporal maybe not explicit; could inherit \"within ten (10) business days\" but not in that clause. Since not present, temporal_raw null.\n\nBut the spec: temporal_raw must be literal substring of span_text. If we set null, fine.\n\nThus produce three obligations.\n\nNow fill fields.\n\nFirst:\n\nspan_text: exactly as in segment. Need to copy verbatim. Let's copy:\n\n\"Vendor shall promptly deliver AT&T Data and AT&T Derived Data to AT&T at no cost to AT&T, and in the format, on the media and in the timing prescribed by AT&T (i) at any time at AT&T's request, (ii) at the expiration or termination of this Agreement and the completion of any requested termination assistance services or (iii) with respect to particular AT&T Data or AT&T Derived Data, at such earlier date that such data is no longer required by Vendor to perform the Services.\"\n\nMake sure punctuation matches. The segment includes a period at end? Yes after \"Services.\" So include period.\n\nmodality: MUST (shall). obligor_alias: \"Vendor\". obligee_alias: \"AT&T\". action: \"DELIVER\". object_class: maybe \"at&t_data\". object_raw_text: \"AT&T Data and AT&T Derived Data\". temporal_raw: \"promptly\". condition_raws: [].\n\nSecond (return/destroy):\n\nspan_text: \"Vendor shall return or destroy, as directed by AT&T, all copies of the AT&T Data and AT&T Derived Data in Vendor's possession or under Vendor's control within ten (10) business days\". Include period? In segment, after \"days\" there is \"and deliver...\" So the sentence continues. To isolate, we may need to include up to \"days\". The original text: \"... within ten (10) business days and deliver to AT&T written certification...\" So we need to cut before \"and\". The span_text must be verbatim substring; we can cut at \"days\". That substring ends before \" and\". That's okay. It ends with \"days\". No period. That's fine.\n\nmodality: MUST. obligor_alias: \"Vendor\". obligee_alias: \"AT&T\". action: \"RETURN_OR_DESTROY\". object_class: \"at&t_data_copies\". object_raw_text: \"all copies of the AT&T Data and AT&T Derived Data\". temporal_raw: \"within ten (10) business days\". condition_raws: [] (though \"as directed by AT&T\" is not an if). Could include but not required.\n\nThird (deliver certification):\n\nspan_text: \"Vendor shall deliver to AT&T written certification of such return or destruction signed by an officer of Vendor.\" Need to ensure period. In segment, after \"Vendor.\" there is period. Yes.\n\nmodality: MUST. obligor_alias: \"Vendor\". obligee_alias: \"AT&T\". action: \"DELIVER\". object_class: \"certification\". object_raw_text: \"written certification of such return or destruction signed by an officer of Vendor\". temporal_raw: null. condition_raws: [].\n\nNow produce JSON with confidence maybe 0.9 each.\n\nCheck that all substrings exist exactly. Ensure object_raw_text matches substring within span_text. For first: \"AT&T Data and AT&T Derived Data\" appears. Yes.\n\nSecond: \"all copies of the AT&T Data and AT&T Derived Data\" appears exactly. Yes.\n\nThird: \"written certification of such return or destruction signed by an officer of Vendor\" appears exactly. Yes.\n\nTemporal_raw \"promptly\" appears. Yes.\n\nTemporal_raw \"within ten (10) business days\" appears exactly. Yes.\n\nNow produce JSON."
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.048947247,
+          "prompt_tokens": 1583,
+          "prompt_time": 0.008440673,
+          "completion_tokens": 2332,
+          "completion_time": 2.82902328,
+          "total_tokens": 3915,
+          "total_time": 2.837463953,
+          "prompt_tokens_details": {
+            "cached_tokens": 1280
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 1933
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_28a29178df",
+        "x_groq": {
+          "id": "req_01mb6kg0r8ekxvc40ndggpdvr5",
+          "seed": 150538190
+        },
+        "service_tier": "on_demand"
+      }
+    },
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-61b9181e-b3cf-4ce1-9a0d-5cbd3cee6448",
+        "object": "chat.completion",
+        "created": 1798739391,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"repairs\": []}",
+              "reasoning": "We need to produce repairs JSON with corrected fields.\n\nWe have two candidates, each with failure on temporal_raw.\n\nWe must provide a shorter contiguous substring of span_text that is the timing phrase on its own.\n\nFirst candidate span_text: \"Vendor shall promptly deliver AT&T Data and AT&T Derived Data to AT&T at no cost to AT&T, and in the format, on the media and in the timing prescribed by AT&T (i) at any time at AT&T's request, (ii) at the expiration or termination of this Agreement and the completion of any requested termination assistance services or (iii) with respect to particular AT&T Data or AT&T Derived Data, at such earlier date that such data is no longer required by Vendor to perform the Services.\"\n\nTemporal phrase currently \"promptly\". Need a shorter contiguous substring that is a timing phrase on its own. \"promptly\" is a timing phrase but not matching supported shapes. The supported shapes are specific patterns: within N unit of trigger, by date, every N unit, during date range, before/after trigger. \"promptly\" does not match. We need to find a substring that matches one of those shapes. In the clause, there is \"at any time at AT&T's request\", \"at the expiration or termination of this Agreement\", \"at such earlier date that such data is no longer required\". Those are timing phrases. Need a contiguous substring that is the timing phrase on its own. For example \"at any time at AT&T's request\". That's a phrase. Does it match supported shapes? Not exactly; shape not listed. The shapes are specific: \"within <N> <unit> of <trigger>\", \"by <YYYY-MM-DD>\", \"every <N> <unit>\", \"during <YYYY-MM-DD>..<YYYY-MM-DD>\", \"before <trigger>\" / \"after <trigger>\". \"at any time at AT&T's request\" does not match. \"at the expiration or termination of this Agreement\" also not match. \"at such earlier date that such data is no longer required by Vendor to perform the Services\" also not match.\n\nThus maybe there is no substring that matches supported shapes. If no shorter contiguous substring of span_text is a clean timing phrase on its own, we must omit that candidate from response entirely. The instruction: \"If no shorter verbatim substring of span_text is a clean timing phrase on its own, omit that candidate from your response entirely.\"\n\nThus for index 0, we cannot provide a temporal_raw that matches shapes, so we must omit candidate entirely (i.e., not include a repair for index 0). However we could still correct other fields? The failure only about temporal_raw. If we cannot fix temporal_raw, we must omit candidate. So we will not include index 0.\n\nSecond candidate: span_text: \"Vendor shall return or destroy, as directed by AT&T, all copies of the AT&T Data and AT&T Derived Data in Vendor's possession or under Vendor's control within ten (10) business days\"\n\nTemporal phrase \"within ten (10) business days\". Does this match supported shapes? The shape \"within <N> <unit> of <trigger>\" expects \"within 10 days of X\". Here it's \"within ten (10) business days\" without a trigger. Not matching. Need a shorter substring that is a timing phrase on its own matching shapes. Could we extract \"within ten (10) business days\"? Not matching shape. Could we extract \"ten (10) business days\"? Not matching shape. Could we extract \"within ten (10) business days\" still not shape. No date. So likely no matching shape. So we must omit candidate 1 as well.\n\nThus no repairs possible. Return {\"repairs\": []}.\n\nCheck JSON format: compact.\n\n"
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.31665263,
+          "prompt_tokens": 2192,
+          "prompt_time": 0.053515553,
+          "completion_tokens": 789,
+          "completion_time": 0.938820606,
+          "total_tokens": 2981,
+          "total_time": 0.992336159,
+          "completion_tokens_details": {
+            "reasoning_tokens": 774
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_32df589b64",
+        "x_groq": {
+          "id": "req_01mb6khvbqe0rrte2gvrs9tza7",
+          "seed": 2015074947
+        },
+        "service_tier": "on_demand"
+      }
+    }
+  ]
+}

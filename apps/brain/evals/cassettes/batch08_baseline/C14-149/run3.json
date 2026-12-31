@@ -1,0 +1,97 @@
+{
+  "segment_id": "C14-149",
+  "run": 3,
+  "recorded_at": "2026-12-31T18:12:34+00:00",
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_version": "v3",
+  "segment_sha256": "bfd106c440c3f7ac8af3c8803f37f5bee8018b1bd569312282b64f014b12e006",
+  "guideline_version": "v0.68",
+  "responses": [
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-d5e210d8-e3b7-4a77-b8c8-217029b54268",
+        "object": "chat.completion",
+        "created": 1798740694,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"obligations\":[{\"span_text\":\"it is clarified that Contractor will continue to provide the Manufacturing Outsourcing Services\",\"modality\":\"MUST\",\"obligor_alias\":\"Contractor\",\"obligee_alias\":\"\",\"action\":\"PROVIDE\",\"object_class\":\"manufacturing_outsourcing_services\",\"object_raw_text\":\"the Manufacturing Outsourcing Services\",\"temporal_raw\":null,\"condition_raws\":[],\"confidence\":0.9},{\"span_text\":\"NICE shall continue to perform its obligations hereunder during any litigation, mediation or legal proceedings commenced pursuant to this Section 17.9. above\",\"modality\":\"MUST\",\"obligor_alias\":\"NICE\",\"obligee_alias\":\"\",\"action\":\"PERFORM\",\"object_class\":\"obligations\",\"object_raw_text\":\"its obligations hereunder\",\"temporal_raw\":\"during any litigation, mediation or legal proceedings commenced pursuant to this Section 17.9. above\",\"condition_raws\":[],\"confidence\":0.9}]}",
+              "reasoning": "We need to parse the segment. The text:\n\n\"17.9.3. Without derogating from rights of termination as detailed in this Agreement, it is clarified that Contractor will continue to provide the Manufacturing Outsourcing Services and NICE shall continue to perform its obligations hereunder during any litigation, mediation or legal proceedings commenced pursuant to this Section 17.9. above and the existence of a Dispute shall not enable Contractor to stop work or services or otherwise not timely perform its obligations or enable NICE to stop payments ...\"\n\nWe need to extract obligations. There are obligations: Contractor will continue to provide the Manufacturing Outsourcing Services. NICE shall continue to perform its obligations hereunder. Also \"the existence of a Dispute shall not enable Contractor to stop work or services or otherwise not timely perform its obligations or enable NICE to stop payments or otherwise not timely perform its obligations.\" That's a prohibition: Contractor shall not stop work; NICE shall not stop payments. But the clause is phrased as \"shall not enable Contractor to stop work ... or enable NICE to stop payments\". That's a prohibition on enabling, not directly on Contractor. Might be considered an obligation: Contractor must not stop work. But the phrasing is \"shall not enable Contractor to stop work\". That's a bit indirect. Probably we can extract two obligations: Contractor will continue to provide services (MUST). NICE shall continue to perform its obligations (MUST). Also maybe \"the existence of a Dispute shall not enable Contractor to stop work ... or enable NICE to stop payments\". That's a prohibition: Contractor must not stop work; NICE must not stop payments. But the clause says \"shall not enable Contractor to stop work\". The obligor is the existence of a Dispute? Not a party. So maybe we skip that.\n\nThus we have two obligations.\n\nNow need to fill fields.\n\nFirst obligation:\n\nspan_text: need to include any leading clause that sets timing/conditions. The clause: \"it is clarified that Contractor will continue to provide the Manufacturing Outsourcing Services\". The leading clause \"it is clarified that\" is part of the sentence. The whole sentence includes also \"and NICE shall continue to perform its obligations hereunder during any litigation, mediation or legal proceedings commenced pursuant to this Section 17.9. above\". That's a combined sentence with two obligations. We could split into two obligations each with its own span_text. For each, we need to include leading clause if needed. For Contractor's obligation, we could have span_text: \"it is clarified that Contractor will continue to provide the Manufacturing Outsourcing Services\". That includes leading clause. Does it contain temporal or condition? No explicit temporal. Condition maybe \"without derogating from rights of termination as detailed in this Agreement\". That's a leading clause before the sentence: \"Without derogating from rights of termination as detailed in this Agreement, it is clarified that Contractor will continue...\" So we need to include that leading clause if we want to capture condition. The condition phrase is \"Without derogating from rights of termination as detailed in this Agreement\". That's a condition? It's a phrase but not an \"if\". The rule says condition_raws are list of literal \"if\"-type conditional phrases. This is not an \"if\". So we can ignore condition. Temporal none.\n\nThus span_text could be \"it is clarified that Contractor will continue to provide the Manufacturing Outsourcing Services\". That is verbatim substring? Yes appears. The original text: \"... it is clarified that Contractor will continue to provide the Manufacturing Outsourcing Services and NICE shall continue ...\". So that substring exists.\n\nNow fields:\n\nmodality: \"will continue to provide\" indicates obligation, likely MUST. Use \"MUST\". The verb: CONTINUE? The governing verb maybe \"PROVIDE\". Use upper case \"PROVIDE\". object_class: \"manufacturing_outsourcing_services\". object_raw_text: \"the Manufacturing Outsourcing Services\". obligor_alias: \"Contractor\". obligee_alias: maybe none? The clause doesn't specify to whom. Could be implied to the other party, but not explicit. The instruction says obligee_alias must be exactly as appears. There's no explicit obligee. So we can set empty string? In example they used \"\" for missing. So obligee_alias: \"\".\n\ntemporal_raw: null.\n\ncondition_raws: [].\n\nSecond obligation:\n\nspan_text: \"NICE shall continue to perform its obligations hereunder\". Include leading clause? The same sentence includes \"and NICE shall continue to perform its obligations hereunder during any litigation, mediation or legal proceedings commenced pursuant to this Section 17.9. above\". Actually the phrase \"during any litigation, mediation or legal proceedings commenced pursuant to this Section 17.9. above\" is a temporal phrase. It should be included in span_text to capture temporal_raw. So we need span_text that includes that temporal phrase. So maybe: \"NICE shall continue to perform its obligations hereunder during any litigation, mediation or legal proceedings commenced pursuant to this Section 17.9. above\". That is verbatim substring.\n\nNow fields:\n\nmodality: MUST (shall continue). action: PERFORM. object_class: \"obligations\". object_raw_text: \"its obligations hereunder\". obligor_alias: \"NICE\". obligee_alias: \"\" (none). temporal_raw: \"during any litigation, mediation or legal proceedings commenced pursuant to this Section 17.9. above\". condition_raws: [].\n\nCheck that temporal_raw is substring of span_text: yes.\n\nNow produce JSON with two obligations, include confidence maybe 0.9 each.\n\nMake sure JSON compact.\n\n"
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.04919266,
+          "prompt_tokens": 1506,
+          "prompt_time": 0.006688,
+          "completion_tokens": 1338,
+          "completion_time": 1.7089009910000001,
+          "total_tokens": 2844,
+          "total_time": 1.715588991,
+          "prompt_tokens_details": {
+            "cached_tokens": 1280
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 1134
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_28a29178df",
+        "x_groq": {
+          "id": "req_01mb6msm20eq08g9pxc17vzjs8",
+          "seed": 991319634
+        },
+        "service_tier": "on_demand"
+      }
+    },
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-850da2a9-1fec-4a6d-abf0-b56f6704b99a",
+        "object": "chat.completion",
+        "created": 1798740753,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"repairs\": []}",
+              "reasoning": "We need to produce JSON with repairs array. Only one candidate index 0, field to correct temporal_raw. Need to find a shorter contiguous substring of span_text that is a timing phrase on its own. The span_text: \"NICE shall continue to perform its obligations hereunder during any litigation, mediation or legal proceedings commenced pursuant to this Section 17.9. above\"\n\nWe need a substring that is a timing phrase. The original temporal_raw is \"during any litigation, mediation or legal proceedings commenced pursuant to this Section 17.9. above\". That's long and not matching supported shapes. We need a shorter substring that is a timing phrase on its own. The phrase \"during any litigation, mediation or legal proceedings\" could be considered a timing phrase? It still doesn't match shapes but maybe acceptable as a contiguous substring. The rule: must be a timing phrase on its own, but the supported shapes are limited. However they said if no shorter substring is a clean timing phrase, omit candidate. But we can try to extract \"during any litigation, mediation or legal proceedings\". That's a substring of span_text. Does it match any of the five shapes? The shapes: 'within <N> <unit> of <trigger>', 'by <YYYY-MM-DD>', 'every <N> <unit>', 'during <YYYY-MM-DD>..<YYYY-MM-DD>', or 'before <trigger>' / 'after <trigger>'. Our substring \"during any litigation, mediation or legal proceedings\" does not match any shape because shape expects \"during <date range>\" not \"during any litigation\". So still not matching. Another possible substring: maybe just \"during litigation\" but still not shape. The only shapes that could match are \"before <trigger>\" or \"after <trigger>\" where trigger could be \"any litigation, mediation or legal proceedings\". Could we use \"before litigation\"? Not present. So likely no acceptable substring. The instruction: If no shorter contiguous substring of span_text is a clean timing phrase on its own, omit that candidate from response entirely. So we should output empty repairs list.\n\nThus output {\"repairs\": []}."
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.049119027,
+          "prompt_tokens": 1750,
+          "prompt_time": 0.019026621,
+          "completion_tokens": 445,
+          "completion_time": 0.627626395,
+          "total_tokens": 2195,
+          "total_time": 0.646653016,
+          "prompt_tokens_details": {
+            "cached_tokens": 1024
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 430
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_0308783bbe",
+        "x_groq": {
+          "id": "req_01mb6mvemxe7jrwqmyh33r3vfm",
+          "seed": 971928152
+        },
+        "service_tier": "on_demand"
+      }
+    }
+  ]
+}

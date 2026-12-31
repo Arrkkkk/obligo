@@ -1,0 +1,15 @@
+{
+  "pass": "batch08-baseline",
+  "pass_cap": 54,
+  "pass_calls_used": 38,
+  "sessions": {
+    "session1-attempt1": {
+      "guideline_version": "v0.68",
+      "recording_calls": 38,
+      "catalogue_calls_charged": 0,
+      "invocations": 18,
+      "isolated": {},
+      "halted": null
+    }
+  }
+}

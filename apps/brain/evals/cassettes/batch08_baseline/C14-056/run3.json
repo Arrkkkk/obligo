@@ -1,0 +1,91 @@
+{
+  "segment_id": "C14-056",
+  "run": 3,
+  "recorded_at": "2026-12-31T18:05:47+00:00",
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_version": "v3",
+  "segment_sha256": "b99ba3e36a89dec86e4bc6f155adc064d8a951faaecd12fdf1994225852ac512",
+  "guideline_version": "v0.68",
+  "responses": [
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-0c909119-0b64-4a80-b432-062160383a35",
+        "object": "chat.completion",
+        "created": 1798740312,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"obligations\":[{\"span_text\":\"Immediately upon learning of any possible delays, Contractor will notify NICE as to the cause and extent of such delay.\",\"modality\":\"MUST\",\"obligor_alias\":\"Contractor\",\"obligee_alias\":\"NICE\",\"action\":\"NOTIFY\",\"object_class\":\"delay\",\"object_raw_text\":\"the cause and extent of such delay\",\"temporal_raw\":\"Immediately upon learning of any possible delays\",\"condition_raws\":[],\"confidence\":0.9},{\"span_text\":\"Contractor shall at once, exercise its best reasonable commercial measures to minimize the possible delay, at no additional cost to NICE.\",\"modality\":\"MUST\",\"obligor_alias\":\"Contractor\",\"obligee_alias\":\"NICE\",\"action\":\"EXERCISE\",\"object_class\":\"commercial_measures\",\"object_raw_text\":\"its best reasonable commercial measures\",\"temporal_raw\":\"at once\",\"condition_raws\":[],\"confidence\":0.9}]}",
+              "reasoning": "We need to extract obligations.\n\nSegment text:\n\n\"5.2. DELAYS. Immediately upon learning of any possible delays, Contractor will notify NICE as to the cause and extent of such delay. Contractor shall at once, exercise its best reasonable commercial measures to minimize the possible delay, at no additional cost to NICE. Such measures may include, inter alia, acceleration of payments to Contractor's vendors if necessary.\"\n\nWe need to find sentences that impose duty, prohibition, permission, expectation.\n\nFirst sentence: \"Immediately upon learning of any possible delays, Contractor will notify NICE as to the cause and extent of such delay.\"\n\nObligation: Contractor will notify NICE. Modality: \"will\" indicates a duty, likely MUST? In legal language \"shall\" is mandatory, \"will\" can be considered obligation but maybe SHOULD? The guidelines: modality must be one of MUST, MUST_NOT, SHOULD, MAY. \"will\" is not a modal verb; we need to interpret. Usually \"will\" indicates a promise, akin to MUST. I'd choose MUST.\n\nObligor: Contractor. Obligee: NICE.\n\nAction: NOTIFY.\n\nObject_class: maybe \"cause_and_extent_of_delay\" or \"delay\". Use \"delay\". object_raw_text: \"the cause and extent of such delay\". That's literal.\n\nTemporal_raw: \"Immediately upon learning of any possible delays\". That's a leading clause. Must include it in span_text. So span_text should be the whole sentence including leading clause: \"Immediately upon learning of any possible delays, Contractor will notify NICE as to the cause and extent of such delay.\"\n\nTemporal_raw: \"Immediately upon learning of any possible delays\". That's substring.\n\nCondition_raws: none.\n\nSecond sentence: \"Contractor shall at once, exercise its best reasonable commercial measures to minimize the possible delay, at no additional cost to NICE.\"\n\nObligation: Contractor shall exercise ... measures to minimize the possible delay. Modality: SHALL => MUST.\n\nObligor: Contractor. Obligee: maybe NICE? The clause says \"at no additional cost to NICE\". The obligation is to exercise measures, not directly to NICE, but the benefit is to NICE. Obligee maybe NICE? Usually the party receiving the benefit is NICE. We'll set obligee_alias: NICE.\n\nAction: EXERCISE (verb). Could also be MINIMIZE, but the governing verb is \"exercise\". We'll use EXERCISE.\n\nObject_class: \"commercial_measures\". object_raw_text: \"its best reasonable commercial measures\". That's literal.\n\nTemporal_raw: \"at once\". That's part of sentence. Include.\n\nCondition_raws: none.\n\nThird sentence: \"Such measures may include, inter alia, acceleration of payments to Contractor's vendors if necessary.\"\n\nObligation? It's a permission: may include. It's describing possible measures. Not a duty. Could be considered a permission (MAY). Obligor: Contractor? Actually \"Such measures may include...\" refers to measures, not a party. Not a clear obligation. Probably not include.\n\nThus we have two obligations.\n\nNow construct JSON.\n\nNeed confidence field? The example includes confidence. Not required? The spec didn't mention confidence but examples include. The shape includes confidence. Should we include? The spec didn't require but examples have it. Safer to include confidence numeric.\n\nWe'll include confidence 0.9 for each.\n\nNow ensure fields are literal substrings.\n\nFirst obligation:\n\nspan_text: \"Immediately upon learning of any possible delays, Contractor will notify NICE as to the cause and extent of such delay.\"\n\nCheck object_raw_text: \"the cause and extent of such delay\" appears exactly.\n\ntemporal_raw: \"Immediately upon learning of any possible delays\" appears.\n\nSecond:\n\nspan_text: \"Contractor shall at once, exercise its best reasonable commercial measures to minimize the possible delay, at no additional cost to NICE.\"\n\nobject_raw_text: \"its best reasonable commercial measures\" appears.\n\ntemporal_raw: \"at once\" appears.\n\nNow produce JSON compact.\n\n"
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.28671524,
+          "prompt_tokens": 1488,
+          "prompt_time": 0.034485648,
+          "completion_tokens": 1005,
+          "completion_time": 1.235595425,
+          "total_tokens": 2493,
+          "total_time": 1.270081073,
+          "completion_tokens_details": {
+            "reasoning_tokens": 805
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_fd94a72f1e",
+        "x_groq": {
+          "id": "req_01mb6mdyfre7mbw4c4jr8vvb3t",
+          "seed": 2030685761
+        },
+        "service_tier": "on_demand"
+      }
+    },
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-47dbcf12-f6f6-4603-ac1f-965ae1d14b58",
+        "object": "chat.completion",
+        "created": 1798740347,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"repairs\": []}",
+              "reasoning": "We need to produce JSON repairs for each candidate where we can correct the temporal_raw field.\n\nWe must provide a shorter contiguous substring of span_text that is the timing phrase on its own. The original temporal_raw is \"Immediately upon learning of any possible delays\". The span_text: \"Immediately upon learning of any possible delays, Contractor will notify NICE as to the cause and extent of such delay.\"\n\nWe need a substring that is a timing phrase on its own, matching one of the supported shapes? Actually requirement: \"If a SHORTER contiguous substring of span_text is the timing phrase on its own, return exactly that substring\". The phrase \"Immediately upon learning of any possible delays\" is a timing phrase but not matching supported shapes. We need a shorter substring that is the timing phrase on its own. Could be \"Immediately\" maybe? That's a timing phrase but still not matching shapes. The rule: we must return a substring that is the timing phrase on its own, but the system will still check that it matches one of the five supported shapes? The failure reason says UNMAPPABLE_TEMPORAL because does not match shapes. The instruction says: \"If a SHORTER contiguous substring of span_text is the timing phrase on its own, return exactly that substring, copied character for character. Do not rewrite it into one of those shapes.\" So we need to find a substring that is a timing phrase and presumably matches the shapes? Actually they say \"does not match any of the five supported shapes\". So we need to find a substring that does match one of those shapes. The shapes are specific: 'within <N> <unit> of <trigger>', 'by <YYYY-MM-DD>', 'every <N> <unit>', 'during <YYYY-MM-DD>..<YYYY-MM-DD>', or 'before <trigger>' / 'after <trigger>'. The phrase \"Immediately upon learning of any possible delays\" does not match. Could we find a substring like \"upon learning of any possible delays\"? Still not matching. \"upon learning\" no. \"immediately\" no. So maybe we cannot produce a valid temporal_raw; then we should omit the candidate entirely? The instruction: \"If no shorter verbatim substring of span_text is a clean timing phrase on its own, omit that candidate from your response entirely.\" So we need to see if any substring qualifies as a clean timing phrase on its own. The supported shapes are very specific; none of these phrases match. So we cannot fix; we must omit candidate 0.\n\nCandidate 1: temporal_raw \"at once\". Span_text: \"Contractor shall at once, exercise its best reasonable commercial measures to minimize the possible delay, at no additional cost to NICE.\"\n\nWe need a shorter substring that is a timing phrase on its own and matches shapes. \"at once\" does not match shapes. Any substring? maybe \"once\"? Not matching. So cannot fix; omit candidate 1.\n\nThus no repairs. Return {\"repairs\": []}."
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.048885548,
+          "prompt_tokens": 1988,
+          "prompt_time": 0.045318782,
+          "completion_tokens": 618,
+          "completion_time": 0.773630395,
+          "total_tokens": 2606,
+          "total_time": 0.818949177,
+          "completion_tokens_details": {
+            "reasoning_tokens": 603
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_0308783bbe",
+        "x_groq": {
+          "id": "req_01mb6mf18se6bargw1smjy2ry9",
+          "seed": 892129443
+        },
+        "service_tier": "on_demand"
+      }
+    }
+  ]
+}
