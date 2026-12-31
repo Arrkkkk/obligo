@@ -170,3 +170,19 @@ The approval-token line is added in the approval commit, not before.
   - the recorder writes only under the baseline root;
   - it refuses to run live when this file has zero token lines;
   - it refuses a token equal to `PENDING` (belt and braces).
+
+## Approval 2026-12-31
+
+- **Approved:** ONE live baseline session for batch 8, by the reviewer on 2026-12-31. The reviewer runs it in their own terminal, once.
+- **Terms:**
+  - 6 segments × 3 runs = 18 runs;
+  - `openai/gpt-oss-120b`, prompt `v3`, guideline v0.68;
+  - expected 37 to 41 provider calls;
+  - hard cap 54, with an overshoot margin of 8, so a worst case of 62 charged calls.
+- **Cassette root:** `apps/brain/evals/cassettes/batch08_baseline/<segment_id>/run<N>.json` only. The gold root stays byte-unchanged.
+- **No resume.** A halted or partial pass is not resumed under this token; the recorder's no-resume guard (`guard_no_resume`) enforces this. Any top-up is its own pass, with its own pre-registration, ledger, cap and token. This sentence and the guard supersede the "resume only on explicit reviewer approval" wording in two halt messages of `run_recording.py` (lines 317 and 393).
+- **Mock-pipeline run (2026-12-31):** 18 recorded, 18/54 mock calls, teardown clean, working tree clean. It closed the two UNVERIFIED items in §11: pool membership and text equality, and C14 and C03 fixtures reachable.
+- **Scoring afterwards:** `run(only_batches={"batch08"}, cassette_root=apps/brain/evals/cassettes/batch08_baseline, ...)`. The published figures under `run_published()` are unchanged: 11/35, 15/70, 9.
+- **The token.** The token below is not a secret and not an approval by itself. It only makes an accidental live start impossible.
+
+APPROVAL_TOKEN: B8-BASELINE-20261231
