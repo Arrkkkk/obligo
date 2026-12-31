@@ -145,7 +145,7 @@ A cassettes commit adds data files and +0 tests unless a pinned count moves. §7
   - The batch 8 recorder must therefore refuse a token equal to `PENDING` before comparing. That is one added check beyond the copied constants.
   - Until then, no `--live` invocation may be made.
 
-APPROVAL_TOKEN: PENDING
+The approval-token line is added in the approval commit, not before.
 
 ## 11. Preconditions still unmet when this was written
 
@@ -155,3 +155,18 @@ APPROVAL_TOKEN: PENDING
 - **Segment pool membership.** UNVERIFIED: that the six batch 8 segments are in the pool that `record_session` loads through `batch0506/run_recording.py:107-115` (pool gate 1547), and that their pool text equals each item's `segment_text`. The recorder asserts this at start. It was not checked here, because checking it would mean opening the corpus module this task forbids.
 - **Database fixtures.** UNVERIFIED: that the live path's document fixtures (`fixtures.document_fixtures`) are reachable for C14 and C03. They need the database, which this task did not use.
 - **Registries.** `C14.json` and `C03.json` exist, which `verify_stamps` requires: met.
+
+## Amendment 2026-12-31
+
+- **(i) Token line.** This file carries zero approval-token lines until the reviewer approves a live session. The gate (`cu12/run_recording.py:141-163`) accepts any value equal to the line, including the literal `PENDING`, so a placeholder line is itself a usable token. With zero lines, `read_approval_token` refuses (`:144-149`), which makes zero lines the safe default. This follows the cu12 precedent. A later commit adds the real token at approval.
+- **(ii) Cassette root.** Each pass has its own cassette root.
+  - Baseline root: `apps/brain/evals/cassettes/batch08_baseline/<segment_id>/run<N>.json`.
+  - The gold root `apps/brain/evals/cassettes/gold` stays byte-unchanged.
+  - Scoring call for this pass: `run(only_batches={"batch08"}, cassette_root=<baseline root>, ...)`.
+  - This SUPERSEDES the §3 cassette destination and the §7 statement about the default `run()` for this pass.
+- **(iii) After-fix pass.** It writes to a different root, named in its own pre-registration. So the resume rule at `harness/record.py:178-186`, which skips any cassette that already verifies, cannot skip baseline runs.
+- **(iv) Figures.** Under this amendment the default `run()` is unchanged: cassette-unscoreable stays 19, and gold stays 89 items over 54 segments. Under `run_published()` the figures stay 11/35, 15/70 and 9.
+- **(v) §11 gains three recorder preconditions:**
+  - the recorder writes only under the baseline root;
+  - it refuses to run live when this file has zero token lines;
+  - it refuses a token equal to `PENDING` (belt and braces).
