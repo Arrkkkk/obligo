@@ -62,6 +62,10 @@
       "type": "array",
       "items": { "type": "string" },
       "description": "Named paths of fields the typechecker could not resolve (e.g. \"temporal.unit\", \"obligor\"). The exact path-naming convention is a typechecker-design detail for the next checkpoint, not frozen by this spec -- examples in this package use a plausible convention illustratively."
+    },
+    "unmapped_temporal_raw": {
+      "type": "string",
+      "description": "Grammar 1.1.0 (2027-01-01), optional: the verbatim temporal phrase the compiler could not map to one of the five Temporal forms, present only when compiled under the opt-in 'flag' policy (temporal is then null). Unscored and outside ir_hash; omitted when absent."
     }
   },
   "$defs": {

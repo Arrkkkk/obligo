@@ -284,9 +284,15 @@ class Obligation:
     # Always False/() out of this checkpoint's parser, by construction.
     underspecified: bool = False
     missing_fields: tuple[str, ...] = field(default_factory=tuple)
+    # 2027-01-01 (grammar 1.1.0, O3b): the verbatim temporal phrase the
+    # compiler could not map to one of the five frozen Temporal forms, set
+    # only under the opt-in "flag" compile policy (temporal is then None).
+    # Unscored, outside ir_hash, and omitted from to_dict() when None so
+    # every pre-1.1.0 IR serializes byte-identically.
+    unmapped_temporal_raw: str | None = None
 
     def to_dict(self) -> dict:
-        return {
+        d = {
             "grammar_version": GRAMMAR_VERSION,
             "modality": self.modality,
             "obligor": self.obligor.to_dict(),
@@ -300,3 +306,6 @@ class Obligation:
             "underspecified": self.underspecified,
             "missing_fields": list(self.missing_fields),
         }
+        if self.unmapped_temporal_raw is not None:
+            d["unmapped_temporal_raw"] = self.unmapped_temporal_raw
+        return d

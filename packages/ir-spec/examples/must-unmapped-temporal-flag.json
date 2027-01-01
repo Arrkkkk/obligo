@@ -1,0 +1,23 @@
+{
+  "source_text": "Vendor must deliver the Deliverables promptly after the kickoff meeting.",
+  "notes": "Grammar 1.1.0 (2027-01-01): compiled under the opt-in 'flag' policy. The temporal phrase matches none of the five frozen Temporal forms, so `temporal` is null and the verbatim phrase is carried in the optional, unscored, hash-excluded `unmapped_temporal_raw`. Not buildable from the DSL alone; its test attaches the field after parse().",
+  "ir": {
+    "grammar_version": "1.1.0",
+    "modality": "MUST",
+    "obligor": { "status": "UNRESOLVED", "alias": "Vendor" },
+    "obligee": { "status": "UNRESOLVED", "alias": "Customer" },
+    "action": "DELIVER",
+    "object": { "class": "deliverables", "raw_text": "the Deliverables" },
+    "temporal": null,
+    "conditions": [],
+    "source": {
+      "segment_id": "00000000-0000-0000-0000-000000000010",
+      "char_start": 0,
+      "char_end": 72
+    },
+    "confidence": 0.9,
+    "underspecified": false,
+    "missing_fields": [],
+    "unmapped_temporal_raw": "promptly after the kickoff meeting"
+  }
+}
