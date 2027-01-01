@@ -13,6 +13,7 @@ Each file (except `not-supported/`) has the shape `{ source_text, notes, ir }`. 
 | `must-if-condition.json` | A compound (`AND`) predicate inside one `IF` condition |
 | `underspecified-missing-unit.json` | `temporal: null` + `underspecified: true` — the blueprint's own "promptly is not a deadline" example |
 | `underspecified-missing-anchor.json` | A recognized `BY` shape whose `DateRef` is `UNRESOLVED` — a different underspecification mechanism than the missing-unit case |
+| `must-unmapped-temporal-flag.json` | Grammar 1.1.0: `temporal: null` + optional `unmapped_temporal_raw` under the opt-in `"flag"` policy (not buildable from the DSL) |
 
 Together, these nine cover all four modalities, all five frozen temporal forms, both `PartyRef` states, and both underspecification mechanisms.
 
