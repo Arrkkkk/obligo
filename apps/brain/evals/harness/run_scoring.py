@@ -288,11 +288,44 @@ def registry_backed_items(
     return scoreable, unscoreable
 
 
+# 2027-01-01: an after-change cassette root carries a policy marker at its top
+# level. The cassette loader reads only <segment_id>/run<N>.json, so it never
+# sees this file. A root WITHOUT a marker (every legacy gold root) is replayed
+# exactly as before.
+POLICY_MARKER_NAME = "_policy_marker.json"
+
+
+def read_policy_marker(root: Path | None) -> dict | None:
+    marker = (root or cassette_mod.CASSETTE_DIR) / POLICY_MARKER_NAME
+    if not marker.exists():
+        return None
+    data = json.loads(marker.read_text())
+    if not isinstance(data, dict) or "unmapped_temporal_policy" not in data:
+        raise ValueError(f"policy marker {marker} has no unmapped_temporal_policy key")
+    return data
+
+
+def check_policy_marker(root: Path | None, unmapped_temporal_policy: str) -> None:
+    """Raise if `root` carries a policy marker naming a different policy."""
+    data = read_policy_marker(root)
+    if data is None:
+        return
+    want = data["unmapped_temporal_policy"]
+    validate_unmapped_temporal_policy(want)
+    if want != unmapped_temporal_policy:
+        raise ValueError(
+            f"cassette root {root} was recorded under unmapped_temporal_policy={want!r} "
+            f"(its {POLICY_MARKER_NAME}); refusing to replay it under "
+            f"{unmapped_temporal_policy!r}. Pass unmapped_temporal_policy={want!r}."
+        )
+
+
 def replay_segment(segment_id: str, segment_text: str, run: int, *,
                    segment_uuid: str, org_id: str, root: Path | None = None,
                    unmapped_temporal_policy: str = DEFAULT_UNMAPPED_TEMPORAL_POLICY,
                    ) -> SegmentRun:
     """One cassette -> one pipeline execution. Strict in both directions."""
+    check_policy_marker(root, unmapped_temporal_policy)
     from obligo_brain.graphs.pipeline import run_pipeline
     from obligo_brain.platform.tenancy.context import TenantContext
 
@@ -496,6 +529,7 @@ def run(*, model_id: str,
     the gold cassette root replays under it) or "flag" (opt-in). Threaded
     unchanged to compilation; an unknown value raises ValueError."""
     validate_unmapped_temporal_policy(unmapped_temporal_policy)
+    check_policy_marker(cassette_root, unmapped_temporal_policy)
     prompt_version = prompt_version or active_prompt_version()
     items = load_gold_items(goldens_dir, exclude_batches=exclude_batches,
                             only_batches=only_batches)
