@@ -7,4 +7,4 @@ construct) is a 2.0.0-class change, per packages/ir-spec/SPEC.md section 10
 recompile job over affected obligations.
 """
 
-GRAMMAR_VERSION = "1.0.0"
+GRAMMAR_VERSION = "1.1.0"

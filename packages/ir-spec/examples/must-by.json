@@ -2,7 +2,7 @@
   "source_text": "Vendor must deliver the Deliverables to Customer by March 1, 2027.",
   "notes": "MUST + BY. Both parties UNRESOLVED (pre-typecheck default -- symbol resolution hasn't run yet).",
   "ir": {
-    "grammar_version": "1.0.0",
+    "grammar_version": "1.1.0",
     "modality": "MUST",
     "obligor": { "status": "UNRESOLVED", "alias": "Vendor" },
     "obligee": { "status": "UNRESOLVED", "alias": "Customer" },

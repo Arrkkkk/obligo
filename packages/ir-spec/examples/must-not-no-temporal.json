@@ -2,7 +2,7 @@
   "source_text": "Vendor must not disclose Confidential Information to any third party.",
   "notes": "MUST_NOT with no temporal constraint at all -- demonstrates `temporal` present-but-null (the grammar's `temporal?` slot is optional). Both parties RESOLVED, showing the post-typecheck PartyRef state.",
   "ir": {
-    "grammar_version": "1.0.0",
+    "grammar_version": "1.1.0",
     "modality": "MUST_NOT",
     "obligor": {
       "status": "RESOLVED",

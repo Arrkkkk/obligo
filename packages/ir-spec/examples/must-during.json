@@ -2,7 +2,7 @@
   "source_text": "Vendor must maintain the Software for Customer in accordance with the SLA during the Term.",
   "notes": "MUST + DURING, with a concrete resolved interval (showing DateRef's RESOLVED variant on both interval bounds, as a contrast to the UNRESOLVED defined-term references used elsewhere in this example set).",
   "ir": {
-    "grammar_version": "1.0.0",
+    "grammar_version": "1.1.0",
     "modality": "MUST",
     "obligor": { "status": "UNRESOLVED", "alias": "Vendor" },
     "obligee": { "status": "UNRESOLVED", "alias": "Customer" },

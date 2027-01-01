@@ -23,7 +23,7 @@
     "grammar_version": {
       "type": "string",
       "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
-      "const": "1.0.0",
+      "const": "1.1.0",
       "description": "Semver of the grammar this IR instance was compiled under. A grammar bump triggers a recompile job over affected obligations (blueprint SS6.2) -- IR is never silently reinterpreted under a new grammar version."
     },
     "modality": { "$ref": "#/$defs/Modality" },

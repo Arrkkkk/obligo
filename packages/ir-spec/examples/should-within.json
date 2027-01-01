@@ -2,7 +2,7 @@
   "source_text": "Vendor should notify Customer within 5 business days of discovering a Security Incident.",
   "notes": "SHOULD + WITHIN...OF. `bd` (business days) is the unit that requires a jurisdiction to resolve a calendar (type rule 6) -- not modeled in this example since that's a typechecker concern, not an IR-shape one.",
   "ir": {
-    "grammar_version": "1.0.0",
+    "grammar_version": "1.1.0",
     "modality": "SHOULD",
     "obligor": { "status": "UNRESOLVED", "alias": "Vendor" },
     "obligee": { "status": "UNRESOLVED", "alias": "Customer" },

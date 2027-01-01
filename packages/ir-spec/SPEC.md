@@ -117,6 +117,8 @@ Before this spec was considered done, both machine-checkable artifacts were run 
 
 `grammar_version` (semver) is recorded on every compiled obligation. v1 is `1.0.0`. A grammar bump triggers a recompile job over affected obligations (blueprint §6.2) — the IR is never silently reinterpreted under a new grammar version. Adding a temporal form, a modality, or the exception construct this checkpoint deliberately excluded would all be breaking, `2.0.0`-class changes, not patch bumps.
 
+**2027-01-01 — `1.1.0` (minor bump).** Adds one additive, optional string field, `unmapped_temporal_raw`. It is omitted from the serialized IR when absent, so existing IRs are otherwise unchanged. It is outside `ir_hash`. No rule text changes beyond this.
+
 `ir_hash` (the dedupe/idempotency key referenced throughout blueprint §6, e.g. the `obligations(org_id, ir_hash)` unique index and the hash-stability property test) is a **derived** value — a canonicalization-then-hash function over a compiled IR instance — not a field this schema defines directly. One forward-looking note worth recording now rather than rediscovering later: canonicalization must hash the *resolved* form of a `PartyRef` (`party_id`) where one exists, not the raw `alias` — otherwise two obligations that are semantically identical except for which alias of the same party was used in the source text would hash differently, which is exactly the failure the hash-stability property test (§19.3) exists to catch.
 
 ## 11. Explicitly out of scope for this spec
