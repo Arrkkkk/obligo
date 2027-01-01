@@ -1132,3 +1132,8 @@ Rulings 1-3 (reviewer, 2027-01-01). (1) The gold after-change settings are accep
 - Approval for `batch08-after-fix` recorded in `apps/brain/evals/recordings/batch08_after/PREREGISTRATION.md`, token `B8-AFTER-20270101`, approval commit `855df1f`. It covers session 1 only: 6 segments × 3 runs, policy `"flag"`, cap 54, worst case 62 charged calls. The reviewer runs it in their own terminal. No outcome is stated.
 - CI run 53144923046 on `855df1f`: success, `949 passed, 16 skipped`, matching the written forecast.
 - The "resume" wording in the `effective_cap` docstring (`batch08_after/run_recording.py` line 102) is a harmless template comment. Not edited.
+
+### 2027-01-01 (later) — batch08-after-fix scored once
+
+- `run(only_batches={"batch08"}, cassette_root=apps/brain/evals/cassettes/batch08_after, unmapped_temporal_policy="flag")` was run exactly once at `1ecab07` (data `2e203ed`). Figures, per-item outcomes and counts are in `apps/brain/evals/recordings/batch08_after/RESULTS.md`, as a separate `batch08_after` line. They are never pooled with the baseline or the published figures. No interpretation here.
+- `run_published()` unchanged before and after: 11/35, 15/70, 9, over 79 items and 48 segments.
