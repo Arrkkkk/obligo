@@ -91,3 +91,9 @@ As in the template: the last green CI figure plus tests added minus tests remove
 
 - The recorder defaults to a plan-only dry run. It reaches the live path only with `--live` and an `--approval-token` equal to the single token line of this committed file. A token equal to `PENDING` is refused.
 - **This file carries zero approval-token lines.** A later approval commit adds the token, once the reviewer approves. Approving the live run also approves the provider reachability request inside the live path (`catalogue_check`).
+
+## Reviewer rulings 2027-01-01
+
+- **Ruling 1: settings accepted as pre-registered.** `MAX_FATAL_SEGMENTS` 5; the mixed-stamp exemptions at each segment's existing gold stamp (`C04-117` v0.48, `C11-094` v0.28, `C14-076` v0.28, `E02-006` v0.64); 8 sessions by stamp (cu12 precedent); cap 234.
+- **Ruling 2: offline copy step.** Of the 64 byte-copied cassettes, 9 have a guideline stamp that matches only some items (3) or no item (6). These 9 are COPIED AND DISCLOSED under the F16 rule: not refused and not re-recorded. The gold scope stays the 26 segments in §1.
+- No approval token exists for this pass; it gets its own token in a later approval commit.
