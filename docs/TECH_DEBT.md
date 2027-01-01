@@ -1126,3 +1126,9 @@ C02-045 1 C02-04 []; C02-047 3 C02-05, C02-06, C02-07 [C02-05]; C04-017 2 C04-14
 ### 2027-01-01 (later) — reviewer rulings on the after-change passes
 
 Rulings 1-3 (reviewer, 2027-01-01). (1) The gold after-change settings are accepted as pre-registered: `MAX_FATAL_SEGMENTS` 5, mixed-stamp exemptions at each segment's existing gold stamp (`C04-117` v0.48, `C11-094` v0.28, `C14-076` v0.28, `E02-006` v0.64), 8 sessions by stamp, cap 234. (2) In the offline copy step, the 9 of 64 cassettes whose guideline stamp matches some (3) or no (6) items are copied and disclosed under F16, not refused and not re-recorded; the gold scope stays 26 segments. (3) The batch 8 after-fix live session (`batch08-after-fix`, session 1, 6 segments × 3 runs, policy `"flag"`, cap 54, worst case 62 charged calls) is approved with a fresh token, added in its own commit; the baseline token is consumed and is never reused. The gold after-change pass gets its own token later. Rulings recorded as appended text in `apps/brain/evals/recordings/gold_after/PREREGISTRATION.md`.
+
+### 2027-01-01 (later) — batch08-after-fix approval recorded
+
+- Approval for `batch08-after-fix` recorded in `apps/brain/evals/recordings/batch08_after/PREREGISTRATION.md`, token `B8-AFTER-20270101`, approval commit `855df1f`. It covers session 1 only: 6 segments × 3 runs, policy `"flag"`, cap 54, worst case 62 charged calls. The reviewer runs it in their own terminal. No outcome is stated.
+- CI run 53144923046 on `855df1f`: success, `949 passed, 16 skipped`, matching the written forecast.
+- The "resume" wording in the `effective_cap` docstring (`batch08_after/run_recording.py` line 102) is a harmless template comment. Not edited.
