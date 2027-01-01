@@ -1,0 +1,93 @@
+# Gold after-change recording pass: pre-registration
+
+Written 2027-01-01 at `789dc93`, before this pass's recorder exists. It re-records the 26 gold segments affected by the O3b change under the opt-in compile policy `unmapped_temporal_policy="flag"` (commits `9330345`, `f195b87`). Its template is `../batch08_after/PREREGISTRATION.md`. Nothing in this file authorises a live call; see §10.
+
+## Rulings
+
+- **Pass id:** `gold-after-change`. It has its own pre-registration (this file), ledger, cap, cassette root, policy marker and approval token.
+- **Policy:** `"flag"`, passed explicitly by the recorder to `run_pipeline` and by the caller to the scorer. The gold root `apps/brain/evals/cassettes/gold` is unchanged and keeps replaying under the legacy default `"quarantine"`.
+- **Ordering, pre-committed whatever the outcome:** the batch 8 after-fix pass (`../batch08_after/`) runs first, and this pass follows whatever that pass shows. There is no outcome-conditioned stopping rule, no extension and no early stop for either pass.
+- **Re-recording is mandatory** for all 26 affected segments, all 3 runs each, whether or not a run was affected. A verifying-but-stale cassette is never accepted for an affected segment.
+- **Guideline** stays v0.68 and unchanged. No gold item, tag, registry or existing cassette is edited.
+
+## 1. Scope: 26 segments × 3 runs = 78 runs
+
+`C02-045`, `C02-047`, `C04-017`, `C04-045`, `C04-063`, `C04-072`, `C04-087`, `C04-117`, `C05-027`, `C06-018`, `C10-025`, `C11-094`, `C13-017`, `C13-041`, `C14-040`, `C14-044`, `C14-076`, `C14-080`, `C17-006`, `C17-021`, `C20-005`, `C22-022`, `E02-006`, `E03-005`, `E03-022`, `E07-010`.
+
+- Affected segment-runs under the legacy replay: 64. The count is 1 for `C02-045`, `C04-117`, `C06-018`, `C14-076`, `C17-021` and `C20-005`; 2 for `C04-017` and `E07-010`; 3 for the rest.
+- All 78 runs are recorded regardless. `C17-021` has no run 3 in the gold root; this pass records it.
+- The recorder refuses any other segment set or run count.
+
+## 2. Sessions and cap
+
+Following the cu12 precedent, there is one session per item stamp. Each segment is recorded at the stamp of its existing gold cassettes, so the same items verify against it. The four mixed-stamp segments carry exemptions: `C04-117` at v0.48, `C11-094` at v0.28, `C14-076` at v0.28, `E02-006` at v0.64.
+
+| # | stamp | segments | runs | sub-cap |
+|---|---|---|---|---|
+| 1 | v0.28 | `C04-087`, `C11-094`, `C14-076`, `C17-021`, `E03-005`, `E07-010` | 18 | 54 |
+| 2 | v0.38 | `C22-022` | 3 | 9 |
+| 3 | v0.41 | `C02-045`, `C05-027`, `C13-017`, `C13-041`, `C14-044` | 15 | 45 |
+| 4 | v0.48 | `C04-117` | 3 | 9 |
+| 5 | v0.62 | `C02-047`, `C04-072` | 6 | 18 |
+| 6 | v0.64 | `E02-006` | 3 | 9 |
+| 7 | v0.65 | `C10-025`, `E03-022` | 6 | 18 |
+| 8 | v0.68 | `C04-017`, `C04-045`, `C04-063`, `C06-018`, `C14-040`, `C14-080`, `C17-006`, `C20-005` | 24 | 72 |
+
+- **Pass cap 234** (78 runs × 3). The sub-caps sum to 234.
+- **Effective cap** per invocation is `min(sub_cap − this session's earlier spend, 234 − total spent)`, identical to the batch 8 after-fix rule. The sub-cap is not refreshed.
+- **Overshoot:** the budget is checked only at the start of a run, and a run can charge up to 9 calls (`MAX_ATTEMPTS_PER_RUN` 3 × up to 3 calls each). So one invocation can exceed its effective cap by at most 8 calls, and the worst case is 242 charged calls.
+- **Call-rate reasoning, from recorded rates only:** gold 2.028 calls per run, cu12 1.889, the lever-A segments 2.286, with an allowed maximum of 9 per run. 78 × 2.286 ≈ 178, inside 234.
+
+## 3. Ledger, root and marker
+
+- **Ledger:** `apps/brain/evals/recordings/gold_after/_spend_gold_after.json`, pass `gold-after-change`, `pass_cap` 234. A ledger with any other `pass` or `pass_cap` is refused.
+- **Cassette root:** `apps/brain/evals/cassettes/gold_after/<segment_id>/run<N>.json`. It is never `gold`, `batch08_baseline` or `batch08_after`.
+- **Policy marker:** `apps/brain/evals/cassettes/gold_after/_policy_marker.json`, holding `{"pass": "gold-after-change", "unmapped_temporal_policy": "flag"}`. It is written before the first call. The cassette loader ignores it.
+- The scorer refuses to replay this root under any policy other than the marker's.
+
+## 4. Byte-copy of the unaffected segments
+
+- The 22 gold segments NOT in §1 are byte-copied from the gold root into this pass's root by a separate offline subcommand of the recorder. It makes no model call and imports no corpus code. The reviewer runs it; it is not run when it is built.
+- At `789dc93` that is 64 cassettes. Missing runs stay missing: `C04-144` has run 1 only, and runs 2 and 3 are not filled. Nothing is recorded outside §1.
+- **Refusals:** the copy refuses to overwrite any existing file. It also refuses if a copied file differs byte-for-byte from its source afterwards, or if a cassette header's `segment_id`, `run`, `model_id`, `prompt_version` or `segment_sha256` disagrees with the committed items.
+- **Disclosure, not refusal:** `guideline_version` is checked against the segment's item stamps and reported by count (matches all items, some, or none). The scorer already handles a guideline-only mismatch per item (F16). Measured at `789dc93` over the 64: 55 all, 3 some, 6 none.
+
+## 5. Fixed settings and guards
+
+- `MODEL_ID` `openai/gpt-oss-120b`, `PROMPT_VERSION` `v3`, `RUNS` 3, `EXPECTED_TPM` 8000. `MAX_FATAL_SEGMENTS` 5 (about 2 of 6, as in the template, scaled to 26). `KNOWN_FATAL` is empty.
+- **Guards** carried from the batch 8 after-fix recorder:
+  - foreign cassettes in scope refuse a live start;
+  - no resume: a root cassette for a scope segment, or any ledger invocation or spend, refuses;
+  - the gold, `batch08_baseline` and `batch08_after` roots are refused as this pass's root;
+  - a mock cassette in the gold root or in this root refuses a live start;
+  - a marker for another policy or pass, or any stray file, refuses;
+  - the PENDING refusal and the exactly-one-token-line gate;
+  - the TPM gate;
+  - fixed scope.
+- **Stray files:** the root may hold only this pass's marker, scope cassettes and the byte-copied cassettes of the 22 unaffected segments.
+- A halted pass is not resumed; a top-up is its own pass.
+
+## 6. Sampling caveat
+
+Every re-recorded cassette is a fresh model sample. Differences from the gold root therefore mix the code effect of `"flag"` with sampling variation, and this pass cannot separate the two. Every report of this pass states that.
+
+## 7. Scoring and reporting
+
+- Scoring call: `run_published(cassette_root=apps/brain/evals/cassettes/gold_after, unmapped_temporal_policy="flag", ...)`.
+- It is reported as a separate line under this root's own name (`gold_after`), with the sampling caveat. It is never pooled with the published criterion-2 figures.
+- The published figures stay defined on the gold root and never move: in force 11/35, all-items 15/70, cassette-unscoreable 9, over 79 items and 48 segments.
+- **Open item:** this root may change which items are cassette-unscoreable, while the published figures stay defined on the gold root.
+
+## 8. Post-recording verification and pins (later tasks)
+
+- Replaying the byte-copied segments under `"flag"` must equal their legacy replay. A mismatch is a STOP.
+- The cassettes, the ledger and the marker are hash-pinned in their own commit after recording.
+
+## 9. CI forecast rule
+
+As in the template: the last green CI figure plus tests added minus tests removed, with the skip count, written before dispatch.
+
+## 10. Live gate and approval token
+
+- The recorder defaults to a plan-only dry run. It reaches the live path only with `--live` and an `--approval-token` equal to the single token line of this committed file. A token equal to `PENDING` is refused.
+- **This file carries zero approval-token lines.** A later approval commit adds the token, once the reviewer approves. Approving the live run also approves the provider reachability request inside the live path (`catalogue_check`).

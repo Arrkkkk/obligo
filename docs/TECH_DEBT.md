@@ -1115,3 +1115,10 @@ C02-045 1 C02-04 []; C02-047 3 C02-05, C02-06, C02-07 [C02-05]; C04-017 2 C04-14
 - The recorder is a copy-and-edit of `apps/brain/evals/recordings/batch08/run_recording.py`, in its own later commit. The template's two stale halt messages (lines 317 and 393, "resume only on explicit reviewer approval") are corrected in the NEW copy only. The baseline recorder and its pre-registration are unchanged.
 - Both after-change passes are pre-committed whatever the outcome: this pass first, then the gold after-change pass (26 segments, 78 runs, cap 234). There is no outcome-conditioned stopping.
 - `packages/ir-spec/examples/README.md` gains the row for `must-unmapped-temporal-flag.json`.
+
+### 2027-01-01 (later) — gold after-change pass: pre-registration written (build only, nothing recorded)
+
+- Pre-registration: `apps/brain/evals/recordings/gold_after/PREREGISTRATION.md`. Pass `gold-after-change`, policy `"flag"`, 26 segments × 3 runs = 78 runs, cap 234 (worst case 242 charged), 8 sessions (one per stamp, cu12 precedent). Zero approval-token lines.
+- Root `apps/brain/evals/cassettes/gold_after/`, ledger `_spend_gold_after.json`, marker `_policy_marker.json`. The 22 unaffected segments (64 cassettes at `789dc93`) are byte-copied by an offline subcommand, run by the reviewer. Gaps `C04-144` runs 2-3 are left unfilled. Header checks at `789dc93`: `segment_sha256`, model, prompt and segment/run match 64/64; `guideline_version` matches all items on the segment 55, some items 3, none 6 (disclosed, not refused; F16).
+- The batch 8 after-fix pass runs first; this pass follows whatever it shows. There is no outcome-conditioned stopping. After recording, replaying the byte-copied segments under `"flag"` must equal their legacy replay (a mismatch is a STOP), and pins go in their own commit.
+- Not ruled, proposed in the pre-registration: `MAX_FATAL_SEGMENTS` 5, and the mixed-stamp exemptions at each segment's existing gold cassette stamp (`C04-117` v0.48, `C11-094` v0.28, `C14-076` v0.28, `E02-006` v0.64).
