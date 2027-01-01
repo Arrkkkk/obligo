@@ -104,3 +104,12 @@ As in the template: the last green CI figure plus tests added minus tests remove
 - The pass-wide cap arithmetic is unchanged: the effective cap is the minimum of session N's sub-cap remaining and the pass cap (234) remaining.
 - The change (`guard_no_resume` in `run_recording.py`) was made before any live call of this pass.
 - The reviewer's plan and mock runs (plan, session 1, session 8) were clean and are unaffected; the mock path does not reach this guard.
+
+## Approval (2027-01-02)
+
+- **Pass:** `gold-after-change`; 8 sessions by stamp; 26 segments x 3 runs = 78 runs; policy `"flag"`; pass cap 234 calls, worst case 242 charged calls.
+- **Execution:** by the reviewer in his own terminal, one session at a time, with a paste-back check between sessions. The offline copy step (`--copy-unaffected`) is run by the reviewer before session 1.
+- **No resume** (per session, see the 2027-01-02 clarification above): a halted session is not re-run under this token. No outcome-conditioned stopping.
+- **Scope:** this approval covers this pass only. The token below is fresh; `B8-BASELINE-20261231` and `B8-AFTER-20270101` are consumed and never reused. It is not a secret; it only makes an accidental live start impossible.
+
+APPROVAL_TOKEN: G-AFTER-20270102

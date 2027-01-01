@@ -86,10 +86,15 @@ def test_marker_and_policy(rr):
     assert "resume only on explicit reviewer approval" not in (REC / "run_recording.py").read_text().lower()
 
 
-def test_preregistration_has_zero_token_lines():
-    # 2027-01-01: zero lines until the approval commit, which must update this test.
+def test_preregistration_has_exactly_the_approved_token_line(rr):
+    # 2027-01-02: the approval commit adds exactly one fresh token for the whole pass.
     text = (REC / "PREREGISTRATION.md").read_text()
-    assert [ln for ln in text.splitlines() if ln.startswith("APPROVAL_TOKEN")] == []
+    lines = [ln for ln in text.splitlines() if ln.startswith("APPROVAL_TOKEN")]
+    assert lines == ["APPROVAL_TOKEN: G-AFTER-20270102"]
+    tok = rr.read_approval_token(REC / "PREREGISTRATION.md")
+    assert tok == "G-AFTER-20270102"
+    assert tok != "PENDING"
+    assert tok not in ("B8-BASELINE-20261231", "B8-AFTER-20270101")
 
 
 def test_live_gate(rr, tmp_path):
