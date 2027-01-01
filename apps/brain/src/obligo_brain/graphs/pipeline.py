@@ -43,7 +43,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 
 from obligo_brain.compiler import ast
-from obligo_brain.compiler.ir_compile import compile_candidates
+from obligo_brain.compiler.ir_compile import DEFAULT_UNMAPPED_TEMPORAL_POLICY, compile_candidates
 from obligo_brain.compiler.typecheck import typecheck
 from obligo_brain.graphs.extraction import run_extraction
 from obligo_brain.graphs.repair import QuarantinedCandidate, run_repair
@@ -83,6 +83,7 @@ def run_pipeline(
     org_id: str,
     *,
     chat_model: ChatModel = groq_provider.complete,
+    unmapped_temporal_policy: str = DEFAULT_UNMAPPED_TEMPORAL_POLICY,
 ) -> PipelineResult:
     """The whole extraction -> ground -> compile -> repair -> typecheck
     path for one segment.
@@ -105,7 +106,9 @@ def run_pipeline(
     """
     extraction = run_extraction(segment_id, org_id, chat_model=chat_model)
 
-    compiled, failures = compile_candidates(extraction.grounded)
+    compiled, failures = compile_candidates(
+        extraction.grounded, unmapped_temporal_policy=unmapped_temporal_policy
+    )
 
     repair = run_repair(
         extraction.segment,
@@ -113,6 +116,7 @@ def run_pipeline(
         failures,
         chat_model=chat_model,
         parent_run_id=extraction.agent_run_id,
+        unmapped_temporal_policy=unmapped_temporal_policy,
     )
 
     typechecked = [typecheck(obligation) for obligation in [*compiled, *repair.compiled]]

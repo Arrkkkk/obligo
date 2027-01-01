@@ -73,7 +73,7 @@ from __future__ import annotations
 import json
 import re
 from collections.abc import Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from enum import Enum
 
 from obligo_brain.compiler import ast
@@ -177,12 +177,33 @@ def canonical_object_class(raw: str) -> str:
     return re.sub(r"\s+", "_", raw.strip().lower())
 
 
+# 2027-01-01 (O3b, grammar 1.1.0): what to do with a temporal_raw that
+# matches none of the five frozen forms. "quarantine" is the legacy
+# behaviour (CompileFailure UNMAPPABLE_TEMPORAL, the failure-discipline
+# paragraph in this module's docstring) and the DEFAULT everywhere; "flag"
+# is opt-in: compile with temporal=None and carry the verbatim phrase in
+# ast.Obligation.unmapped_temporal_raw.
+UNMAPPED_TEMPORAL_POLICIES = ("quarantine", "flag")
+DEFAULT_UNMAPPED_TEMPORAL_POLICY = "quarantine"
+
+
+def validate_unmapped_temporal_policy(policy: str) -> str:
+    if policy not in UNMAPPED_TEMPORAL_POLICIES:
+        raise ValueError(
+            f"unknown unmapped_temporal_policy {policy!r}; "
+            f"expected one of {UNMAPPED_TEMPORAL_POLICIES}"
+        )
+    return policy
+
+
 class CompileFailureReason(str, Enum):
     """Why a GroundedCandidate never became an ast.Obligation. Recorded,
     never silently dropped -- same discipline as
     graphs.state.RejectionReason.
     """
 
+    # 2027-01-01: historical under the legacy policy -- produced only under
+    # unmapped_temporal_policy="quarantine" (the default); never under "flag".
     UNMAPPABLE_TEMPORAL = "UNMAPPABLE_TEMPORAL"  # temporal_raw matched none of the 5 frozen forms
     PARSE_ERROR = "PARSE_ERROR"  # DSL built, but grammar/obligation.lark rejected it
 
@@ -222,8 +243,13 @@ def _classify_temporal(temporal_raw: str) -> str | None:
     return None
 
 
-def _build_dsl(candidate: GroundedCandidate) -> str | CompileFailure:
+def _build_dsl(
+    candidate: GroundedCandidate, *, unmapped_temporal_policy: str = DEFAULT_UNMAPPED_TEMPORAL_POLICY
+) -> tuple[str, str | None] | CompileFailure:
+    """Returns (dsl, unmapped_temporal_raw) or a CompileFailure. The second
+    element is always None under the "quarantine" policy."""
     llm = candidate.llm_candidate
+    unmapped: str | None = None
 
     modality = canonical_modality(llm.modality)
     action = canonical_action(llm.action)
@@ -241,12 +267,20 @@ def _build_dsl(candidate: GroundedCandidate) -> str | CompileFailure:
     if llm.temporal_raw is not None:
         temporal_dsl = _classify_temporal(llm.temporal_raw.strip())
         if temporal_dsl is None:
-            return CompileFailure(
-                reason=CompileFailureReason.UNMAPPABLE_TEMPORAL,
-                detail=f"temporal_raw {llm.temporal_raw!r} matches none of the 5 frozen Temporal forms",
-                candidate=candidate,
-            )
-        parts.append(temporal_dsl)
+            if unmapped_temporal_policy == "quarantine":
+                return CompileFailure(
+                    reason=CompileFailureReason.UNMAPPABLE_TEMPORAL,
+                    detail=f"temporal_raw {llm.temporal_raw!r} matches none of the 5 frozen Temporal forms",
+                    candidate=candidate,
+                )
+            # "flag": skip the temporal part and carry the phrase verbatim.
+            # Precedence change (2027-01-01): under "flag" a candidate that
+            # ALSO has another fault no longer stops here as
+            # UNMAPPABLE_TEMPORAL; it reaches parse() and reports that fault
+            # (PARSE_ERROR) instead.
+            unmapped = llm.temporal_raw
+        else:
+            parts.append(temporal_dsl)
 
     for condition_raw in llm.condition_raws:
         parts.append(f"IF {_q(condition_raw)}")
@@ -256,10 +290,14 @@ def _build_dsl(candidate: GroundedCandidate) -> str | CompileFailure:
     parts.append(str(candidate.source.char_end))
     parts.append(format_confidence(llm.confidence))
 
-    return " ".join(parts)
+    return " ".join(parts), unmapped
 
 
-def compile_candidate(candidate: GroundedCandidate) -> ast.Obligation | CompileFailure:
+def compile_candidate(
+    candidate: GroundedCandidate,
+    *,
+    unmapped_temporal_policy: str = DEFAULT_UNMAPPED_TEMPORAL_POLICY,
+) -> ast.Obligation | CompileFailure:
     """Deterministically builds a DSL string from `candidate` and parses it
     via the real grammar (parser.parse()) -- the grammar itself is the
     closed-taxonomy authority for modality/action/object_class, so this
@@ -268,23 +306,34 @@ def compile_candidate(candidate: GroundedCandidate) -> ast.Obligation | CompileF
     grammar rejection (PARSE_ERROR) -- symmetric with
     graphs.state.RejectedCandidate's "always accounted for, never silently
     dropped" shape.
+
+    unmapped_temporal_policy (2027-01-01): "quarantine" (default, legacy,
+    byte-identical behaviour) or "flag" (opt-in; see _build_dsl). Any other
+    value raises ValueError.
     """
-    dsl_or_failure = _build_dsl(candidate)
+    validate_unmapped_temporal_policy(unmapped_temporal_policy)
+    dsl_or_failure = _build_dsl(candidate, unmapped_temporal_policy=unmapped_temporal_policy)
     if isinstance(dsl_or_failure, CompileFailure):
         return dsl_or_failure
+    dsl, unmapped = dsl_or_failure
 
     try:
-        return parse(dsl_or_failure)
+        ob = parse(dsl)
     except ObligationParseError as exc:
         return CompileFailure(
             reason=CompileFailureReason.PARSE_ERROR,
             detail=str(exc),
             candidate=candidate,
         )
+    if unmapped is not None:
+        ob = replace(ob, unmapped_temporal_raw=unmapped)
+    return ob
 
 
 def compile_candidates(
     candidates: Sequence[GroundedCandidate],
+    *,
+    unmapped_temporal_policy: str = DEFAULT_UNMAPPED_TEMPORAL_POLICY,
 ) -> tuple[list[ast.Obligation], list[CompileFailure]]:
     """Batch form, mirroring extraction.ground_candidates()'s shape: every
     input ends up in exactly one of the two lists.
@@ -292,7 +341,7 @@ def compile_candidates(
     compiled: list[ast.Obligation] = []
     failed: list[CompileFailure] = []
     for candidate in candidates:
-        result = compile_candidate(candidate)
+        result = compile_candidate(candidate, unmapped_temporal_policy=unmapped_temporal_policy)
         if isinstance(result, CompileFailure):
             failed.append(result)
         else:

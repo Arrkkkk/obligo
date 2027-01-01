@@ -120,6 +120,13 @@ and MEASURE it (the eval harness, §19.7) rather than assuming it works; if
 it lands near zero on real cassettes, demoting UNMAPPABLE_TEMPORAL to
 quarantine-immediately is the right follow-up.
 
+2027-01-01 (O3b): the paragraph above is historical under the legacy
+policy -- it describes unmapped_temporal_policy="quarantine" (the default).
+Under the opt-in "flag" policy compile_candidate never returns
+UNMAPPABLE_TEMPORAL, so this branch (derive_hints, repair.py:246-261) is
+unreachable there; the policy is threaded unchanged through
+repair_candidates() and run_repair() to every recompile.
+
 Grounding rejections are NOT repairable and never enter this loop, per
 blueprint's own instruction: §6.3 stage 2 is "Hard discard", §3.9 routes
 span-not-found straight to DISCARD + log FP.
@@ -178,6 +185,7 @@ from sqlalchemy.engine import Connection
 
 from obligo_brain.compiler import ast
 from obligo_brain.compiler.ir_compile import (
+    DEFAULT_UNMAPPED_TEMPORAL_POLICY,
     CompileFailure,
     CompileFailureReason,
     canonical_action,
@@ -244,6 +252,8 @@ def derive_hints(failure: CompileFailure) -> list[RepairHint]:
     """
     llm = failure.candidate.llm_candidate
 
+    # 2027-01-01: historical under the legacy policy -- reached only when
+    # compiling under unmapped_temporal_policy="quarantine" (the default).
     if failure.reason is CompileFailureReason.UNMAPPABLE_TEMPORAL:
         return [
             RepairHint(
@@ -483,6 +493,7 @@ def repair_candidates(
     model_id: str,
     temperature: float = 0.0,
     max_repairs: int = MAX_REPAIRS,
+    unmapped_temporal_policy: str = DEFAULT_UNMAPPED_TEMPORAL_POLICY,
 ) -> RepairLoopResult:
     """The whole bounded loop, with LLM calls but NO database access --
     mirroring extraction.py's own split between extract_candidates() (model,
@@ -584,7 +595,9 @@ def repair_candidates(
                 )
                 continue
 
-            compiled_or_failure = compile_candidate(grounded[0])
+            compiled_or_failure = compile_candidate(
+                grounded[0], unmapped_temporal_policy=unmapped_temporal_policy
+            )
             if isinstance(compiled_or_failure, ast.Obligation):
                 outcomes.append({"index": p.index, "outcome": "compiled"})
                 result_compiled.append(compiled_or_failure)
@@ -825,6 +838,7 @@ def run_repair(
     *,
     chat_model: ChatModel = groq_provider.complete,
     parent_run_id: str | None = None,
+    unmapped_temporal_policy: str = DEFAULT_UNMAPPED_TEMPORAL_POLICY,
 ) -> RepairResult:
     """The end-to-end repair stage for one segment: run the bounded loop,
     record one agent_runs row per LLM call, and persist every quarantined
@@ -869,6 +883,7 @@ def run_repair(
         prompt=prompt,
         model_id=model_id,
         temperature=temperature,
+        unmapped_temporal_policy=unmapped_temporal_policy,
     )
 
     with tenant_scope() as conn:

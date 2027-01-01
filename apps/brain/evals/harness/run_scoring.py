@@ -75,6 +75,10 @@ from evals.harness import registry as registry_mod
 from evals.harness import report as report_mod
 from evals.harness import score as score_mod
 from evals.harness.score import Outcome
+from obligo_brain.compiler.ir_compile import (
+    DEFAULT_UNMAPPED_TEMPORAL_POLICY,
+    validate_unmapped_temporal_policy,
+)
 
 EVALS_DIR = Path(__file__).resolve().parent.parent
 GOLDENS_DIR = EVALS_DIR / "goldens"
@@ -285,7 +289,9 @@ def registry_backed_items(
 
 
 def replay_segment(segment_id: str, segment_text: str, run: int, *,
-                   segment_uuid: str, org_id: str, root: Path | None = None) -> SegmentRun:
+                   segment_uuid: str, org_id: str, root: Path | None = None,
+                   unmapped_temporal_policy: str = DEFAULT_UNMAPPED_TEMPORAL_POLICY,
+                   ) -> SegmentRun:
     """One cassette -> one pipeline execution. Strict in both directions."""
     from obligo_brain.graphs.pipeline import run_pipeline
     from obligo_brain.platform.tenancy.context import TenantContext
@@ -295,7 +301,8 @@ def replay_segment(segment_id: str, segment_text: str, run: int, *,
     chat = cassette_mod.chat_model_for(player)
     TenantContext.set(UUID(org_id))
     try:
-        result = run_pipeline(segment_uuid, org_id, chat_model=chat)
+        result = run_pipeline(segment_uuid, org_id, chat_model=chat,
+                              unmapped_temporal_policy=unmapped_temporal_policy)
     finally:
         TenantContext.clear()
     player.assert_fully_consumed()
@@ -455,6 +462,7 @@ def run(*, model_id: str,
         verbose: bool = True,
         exclude_batches: Collection[str] = (),
         only_batches: Collection[str] | None = None,
+        unmapped_temporal_policy: str = DEFAULT_UNMAPPED_TEMPORAL_POLICY,
         ) -> tuple[report_mod.Report, str, dict]:
     """The whole scoring pass. Returns (report, condition-check rendering, compile stats).
 
@@ -470,7 +478,12 @@ def run(*, model_id: str,
     correctly, LOUDLY, excludes the mismatched one, rather than crashing the
     whole run. §22.1's staleness dimension itself is unchanged: nothing here
     is dropped, weakened, or restamped -- see cassette_unscoreable_reason and
-    ItemRunAvailability above."""
+    ItemRunAvailability above.
+
+    unmapped_temporal_policy (2027-01-01, O3b): "quarantine" (default, legacy;
+    the gold cassette root replays under it) or "flag" (opt-in). Threaded
+    unchanged to compilation; an unknown value raises ValueError."""
+    validate_unmapped_temporal_policy(unmapped_temporal_policy)
     prompt_version = prompt_version or active_prompt_version()
     items = load_gold_items(goldens_dir, exclude_batches=exclude_batches,
                             only_batches=only_batches)
@@ -555,7 +568,8 @@ def run(*, model_id: str,
             seg_uuid, org_id = seg_to[sid]
             for run_no in runs:
                 sr = replay_segment(sid, text, run_no, segment_uuid=seg_uuid,
-                                    org_id=org_id, root=cassette_root)
+                                    org_id=org_id, root=cassette_root,
+                                    unmapped_temporal_policy=unmapped_temporal_policy)
                 all_runs.append(sr)
                 scores, unx = score_segment_run(
                     sr, seg_items, reg, text, not_annotatable.get(sid, ())
@@ -653,12 +667,18 @@ def run(*, model_id: str,
 PUBLISHED_EXCLUDE = frozenset({"batch08"})
 
 
-def run_published(**kwargs) -> tuple[report_mod.Report, str, dict]:
-    """run() over the published scope: every batch except PUBLISHED_EXCLUDE."""
+def run_published(*, unmapped_temporal_policy: str = DEFAULT_UNMAPPED_TEMPORAL_POLICY,
+                  **kwargs) -> tuple[report_mod.Report, str, dict]:
+    """run() over the published scope: every batch except PUBLISHED_EXCLUDE.
+
+    unmapped_temporal_policy defaults to the legacy "quarantine" policy, under
+    which the published figures are defined (2027-01-01)."""
     if "exclude_batches" in kwargs or "only_batches" in kwargs:
         raise ValueError("run_published fixes the batch scope; "
                          "pass exclude_batches/only_batches to run() instead")
-    return run(exclude_batches=PUBLISHED_EXCLUDE, **kwargs)
+    validate_unmapped_temporal_policy(unmapped_temporal_policy)
+    return run(exclude_batches=PUBLISHED_EXCLUDE,
+               unmapped_temporal_policy=unmapped_temporal_policy, **kwargs)
 
 
 def main() -> int:
