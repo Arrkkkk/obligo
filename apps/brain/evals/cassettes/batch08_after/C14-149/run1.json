@@ -1,0 +1,91 @@
+{
+  "segment_id": "C14-149",
+  "run": 1,
+  "recorded_at": "2027-01-01T14:36:47+00:00",
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_version": "v3",
+  "segment_sha256": "bfd106c440c3f7ac8af3c8803f37f5bee8018b1bd569312282b64f014b12e006",
+  "guideline_version": "v0.68",
+  "responses": [
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-a1cef455-a459-4f41-a8d1-9cbd8f8121bb",
+        "object": "chat.completion",
+        "created": 1798814147,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"obligations\":[{\"span_text\":\"it is clarified that Contractor will continue to provide the Manufacturing Outsourcing Services\",\"modality\":\"MUST\",\"obligor_alias\":\"Contractor\",\"obligee_alias\":\"\",\"action\":\"PROVIDE\",\"object_class\":\"manufacturing_outsourcing_services\",\"object_raw_text\":\"the Manufacturing Outsourcing Services\",\"temporal_raw\":null,\"condition_raws\":[],\"confidence\":0.9},{\"span_text\":\"NICE shall continue to perform its obligations hereunder during any litigation, mediation or legal proceedings commenced pursuant to this Section 17.9. above\",\"modality\":\"MUST\",\"obligor_alias\":\"NICE\",\"obligee_alias\":\"\",\"action\":\"PERFORM\",\"object_class\":\"obligations\",\"object_raw_text\":\"its obligations\",\"temporal_raw\":\"during any litigation, mediation or legal proceedings commenced pursuant to this Section 17.9. above\",\"condition_raws\":[],\"confidence\":0.9},{\"span_text\":\"the existence of a Dispute shall not enable Contractor to stop work or services or otherwise not timely perform its obligations\",\"modality\":\"MUST_NOT\",\"obligor_alias\":\"Contractor\",\"obligee_alias\":\"\",\"action\":\"STOP\",\"object_class\":\"work_or_services\",\"object_raw_text\":\"stop work or services\",\"temporal_raw\":null,\"condition_raws\":[],\"confidence\":0.9},{\"span_text\":\"the existence of a Dispute shall not enable NICE to stop payments or otherwise not timely perform its obligations\",\"modality\":\"MUST_NOT\",\"obligor_alias\":\"NICE\",\"obligee_alias\":\"\",\"action\":\"STOP\",\"object_class\":\"payments\",\"object_raw_text\":\"stop payments\",\"temporal_raw\":null,\"condition_raws\":[],\"confidence\":0.9}]}",
+              "reasoning": "We need to extract obligations. Read segment:\n\n\"17.9.3. Without derogating from rights ... it is clarified that Contractor will continue to provide the Manufacturing Outsourcing Services and NICE shall continue to perform its obligations hereunder during any litigation, mediation or legal proceedings commenced pursuant to this Section 17.9. above and the existence of a Dispute shall not enable Contractor to stop work or services or otherwise not timely perform its obligations or enable NICE to stop payments ...\"\n\nWe need to find sentences that impose duty, prohibition, permission, expectation.\n\nFirst clause: \"it is clarified that Contractor will continue to provide the Manufacturing Outsourcing Services\". That's an obligation (must continue). Modality: \"will continue\" indicates MUST? Usually \"shall\" is mandatory, \"will\" maybe future but indicates obligation. We'll treat as MUST.\n\nObligor: Contractor. Obligee: maybe implied \"NICE\"? The clause says Contractor will continue to provide services (to NICE). The phrase \"provide the Manufacturing Outsourcing Services\" - object is services. No explicit obligee, but we need obligee_alias exactly as appears in span_text. The phrase \"NICE shall continue to perform its obligations hereunder\". That's another obligation: NICE shall continue to perform its obligations.\n\nAlso there is prohibition: \"the existence of a Dispute shall not enable Contractor to stop work or services or otherwise not timely perform its obligations or enable NICE to stop payments or otherwise not timely perform its obligations.\" That's a prohibition: Contractor shall not stop work; NICE shall not stop payments. The phrase \"shall not enable\" is a bit odd. But we can extract obligations: Contractor shall not stop work or services or otherwise not timely perform its obligations. That's a MUST_NOT? The modality is \"shall not\". So MUST_NOT.\n\nSimilarly for NICE: \"shall not enable NICE to stop payments or otherwise not timely perform its obligations.\" So NICE must not stop payments.\n\nWe need to produce separate candidate obligations for each distinct duty/prohibition.\n\nNow need to capture span_text exactly as substring. Must include leading clause if any. For first: \"it is clarified that Contractor will continue to provide the Manufacturing Outsourcing Services\". The sentence includes preceding \"it is clarified that\". Should we include that? The clause is part of the sentence: \"it is clarified that Contractor will continue to provide the Manufacturing Outsourcing Services\". So span_text should be that entire phrase. Also there is continuation \"and NICE shall continue to perform its obligations hereunder during any litigation, mediation or legal proceedings commenced pursuant to this Section 17.9. above\". That's part of same sentence. Might be better to split into two obligations: one for Contractor, one for NICE. But the span_text for each must include the leading clause if needed. For Contractor's obligation, we could have span_text: \"it is clarified that Contractor will continue to provide the Manufacturing Outsourcing Services\". That includes the leading clause \"it is clarified that\". That's okay.\n\nCheck condition: none.\n\nTemporal: none.\n\nObject_raw_text: \"the Manufacturing Outsourcing Services\". Must be literal substring.\n\nAction: \"PROVIDE\". Uppercase.\n\nObject_class: maybe \"manufacturing_outsourcing_services\". Use snake case.\n\nNow second: \"NICE shall continue to perform its obligations hereunder during any litigation, mediation or legal proceedings commenced pursuant to this Section 17.9. above\". Span_text includes leading clause? The clause is preceded by \"and\". The sentence part: \"and NICE shall continue to perform its obligations hereunder during any litigation, mediation or legal proceedings commenced pursuant to this Section 17.9. above\". Should we include the leading \"and\"? Probably include the clause as is: \"NICE shall continue to perform its obligations hereunder during any litigation, mediation or legal proceedings commenced pursuant to this Section 17.9. above\". That includes temporal phrase \"during any litigation, mediation or legal proceedings commenced pursuant to this Section 17.9. above\". So temporal_raw = that phrase. Must be literal substring. We'll set temporal_raw to \"during any litigation, mediation or legal proceedings commenced pursuant to this Section 17.9. above\". Note case: original text \"during any litigation, mediation or legal proceedings commenced pursuant to this Section 17.9. above\". The original has \"during any litigation, mediation or legal proceedings commenced pursuant to this Section 17.9. above\". It appears after \"hereunder\". So include that.\n\nObligor_alias: NICE. Obligee_alias: maybe none? The clause doesn't specify a party receiving performance. Could be implied \"NICE\" to \"Contractor\"? But we need literal substring. There's no other party. So obligee_alias empty string \"\".\n\nAction: \"CONTINUE TO PERFORM\"? The governing verb maybe \"CONTINUE\". But \"perform\" is the main verb. The phrase \"shall continue to perform\". The governing verb could be \"PERFORM\". We'll use PERFORM.\n\nObject_class: \"obligations\". object_raw_text: \"its obligations\". That's literal.\n\nTemporal_raw as above.\n\nNow third: prohibition for Contractor: \"the existence of a Dispute shall not enable Contractor to stop work or services or otherwise not timely perform its obligations\". This is a bit complex. The phrase \"shall not enable Contractor to stop work or services or otherwise not timely perform its obligations\". The obligation is that Contractor shall not stop work or services, i.e., must not stop. So modality MUST_NOT. Obligor_alias: Contractor. Obligee_alias: maybe none. Action: \"STOP\". Object_class: \"work_or_services\". object_raw_text: \"stop work or services\". Temporal: none. Condition: maybe \"the existence of a Dispute\". That's a condition phrase. It appears earlier: \"the existence of a Dispute shall not enable Contractor...\". So condition_raws list includes \"the existence of a Dispute\". Must be literal substring. Yes.\n\nBut the phrase \"shall not enable Contractor to stop work or services or otherwise not timely perform its obligations\". The object phrase \"stop work or services\". We'll capture that.\n\nNow fourth: prohibition for NICE: \"or enable NICE to stop payments or otherwise not timely perform its obligations\". So similar: MUST_NOT, obligor NICE, action STOP, object_raw_text \"stop payments\". Condition same \"the existence of a Dispute\". Also maybe same sentence.\n\nWe need separate obligations for each.\n\nNow ensure span_text includes condition phrase if needed. For prohibition obligations, we need to include leading clause \"the existence of a Dispute shall not enable Contractor to stop work or services or otherwise not timely perform its obligations\". That's the full clause. So span_text for Contractor prohibition: \"the existence of a Dispute shall not enable Contractor to stop work or services or otherwise not timely perform its obligations\". That includes condition phrase as part of span_text, so condition_raws can be empty? Actually condition_raws are separate \"if\"-type conditional phrases. This is not an \"if\" clause but a condition phrase \"the existence of a Dispute\". It's not introduced by \"if\". The spec says condition_raws are list of literal \"if\"-type conditional phrases. Since it's not \"if\", we may leave condition_raws empty. The phrase \"the existence of a Dispute\" is not an \"if\". So condition_raws = [].\n\nSimilarly for NICE prohibition: \"the existence of a Dispute shall not enable NICE to stop payments or otherwise not timely perform its obligations\". Span_text accordingly.\n\nNow check each field is literal substring of span_text.\n\nFirst obligation (Contractor provide services):\nspan_text: \"it is clarified that Contractor will continue to provide the Manufacturing Outsourcing Services\". Contains object_raw_text \"the Manufacturing Outsourcing Services\". Yes. Temporal null. Condition [].\n\nSecond (NICE continue perform):\nspan_text: \"NICE shall continue to perform its obligations hereunder during any litigation, mediation or legal proceedings commenced pursuant to this Section 17.9. above\". Contains object_raw_text \"its obligations\". Yes. Temporal_raw \"during any litigation, mediation or legal proceedings commenced pursuant to this Section 17.9. above\". That's substring. Good.\n\nThird (Contractor must not stop work):\nspan_text: \"the existence of a Dispute shall not enable Contractor to stop work or services or otherwise not timely perform its obligations\". Contains object_raw_text \"stop work or services\". Yes. No temporal. No condition.\n\nFourth (NICE must not stop payments):\nspan_text: \"the existence of a Dispute shall not enable NICE to stop payments or otherwise not timely perform its obligations\". object_raw_text \"stop payments\". Good.\n\nNow assign confidence maybe 0.9 each.\n\nNow produce JSON with obligations list.\n\nCheck formatting: compact JSON, no extra spaces? It's okay to have spaces after commas. Provide as single line? Not required but compact.\n\nLet's craft.\n\n"
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.158402986,
+          "prompt_tokens": 1508,
+          "prompt_time": 0.034279904,
+          "completion_tokens": 2173,
+          "completion_time": 2.69448297,
+          "total_tokens": 3681,
+          "total_time": 2.728762874,
+          "completion_tokens_details": {
+            "reasoning_tokens": 1811
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_f78e8edd60",
+        "x_groq": {
+          "id": "req_01mb8tv6fhem1tq8d8m9e5evtv",
+          "seed": 830527498
+        },
+        "service_tier": "on_demand"
+      }
+    },
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-499632be-1fe5-4c65-80df-65401ea3050b",
+        "object": "chat.completion",
+        "created": 1798814205,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"repairs\":[{\"index\":0,\"action\":\"COMPLY\"},{\"index\":1,\"action\":\"TERMINATE\"}]}",
+              "reasoning": "We need to produce repairs JSON with corrected fields.\n\nWe have two candidates.\n\nCandidate 0: action needs to be from list. The clause: \"NICE shall continue to perform its obligations hereunder during any litigation...\" The verb \"perform\" is not in list. Closest? Could be \"COMPLY\" (to perform obligations). Or \"EXECUTE\". \"Perform obligations\" => \"COMPLY\". Choose COMPLY.\n\nOther fields unchanged. So we output index 0 with action \"COMPLY\". No other fields to correct.\n\nCandidate 1: action \"STOP\" not allowed. Clause: \"the existence of a Dispute shall not enable Contractor to stop work or services or otherwise not timely perform its obligations\". The prohibition is about stopping work/services. Closest verb in list: \"TERMINATE\" maybe, but \"stop work\" is akin to \"TERMINATE\". Could also be \"CEASE\" not in list. So choose TERMINATE.\n\nThus index 1 action \"TERMINATE\". No other corrections.\n\nWe must output JSON with repairs array containing objects with index and corrected fields. Only include corrected fields. So for each, include \"action\". No need to include other fields.\n\nThus:\n\n{\n \"repairs\": [\n   {\"index\":0,\"action\":\"COMPLY\"},\n   {\"index\":1,\"action\":\"TERMINATE\"}\n ]\n}\n\nCheck format: compact, no spaces? It can have spaces but it's okay. Provide exactly.\n\n"
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.154962771,
+          "prompt_tokens": 2178,
+          "prompt_time": 0.055156898,
+          "completion_tokens": 331,
+          "completion_time": 0.44601044,
+          "total_tokens": 2509,
+          "total_time": 0.501167338,
+          "completion_tokens_details": {
+            "reasoning_tokens": 297
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_ab8e9db042",
+        "x_groq": {
+          "id": "req_01mb8tx14zef3t33jdxzqy6n6d",
+          "seed": 888018995
+        },
+        "service_tier": "on_demand"
+      }
+    }
+  ]
+}

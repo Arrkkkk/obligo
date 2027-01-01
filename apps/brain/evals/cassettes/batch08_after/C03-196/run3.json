@@ -1,0 +1,97 @@
+{
+  "segment_id": "C03-196",
+  "run": 3,
+  "recorded_at": "2027-01-01T14:52:54+00:00",
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_version": "v3",
+  "segment_sha256": "d2d1d3eefae38493677d31fc3192555d4bbcba1185e209779f99b1a02d85bcbb",
+  "guideline_version": "v0.68",
+  "responses": [
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-f77ddaf7-cd42-43a0-b3fa-776e0ecddebe",
+        "object": "chat.completion",
+        "created": 1798815115,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"obligations\":[{\"span_text\":\"(iii) Vendor shall promptly deliver AT&T Data and AT&T Derived Data to AT&T at no cost to AT&T, and in the format, on the media and in the timing prescribed by AT&T (i) at any time at AT&T's request, (ii) at the expiration or termination of this Agreement and the completion of any requested termination assistance services or (iii) with respect to particular AT&T Data or AT&T Derived Data, at such earlier date that such data is no longer required by Vendor to perform the Services.\",\"modality\":\"MUST\",\"obligor_alias\":\"Vendor\",\"obligee_alias\":\"AT&T\",\"action\":\"DELIVER\",\"object_class\":\"data\",\"object_raw_text\":\"AT&T Data and AT&T Derived Data\",\"temporal_raw\":\"promptly\",\"condition_raws\":[],\"confidence\":0.9},{\"span_text\":\"Vendor shall return or destroy, as directed by AT&T, all copies of the AT&T Data and AT&T Derived Data in Vendor's possession or under Vendor's control within ten (10) business days\",\"modality\":\"MUST\",\"obligor_alias\":\"Vendor\",\"obligee_alias\":\"AT&T\",\"action\":\"RETURN_OR_DESTROY\",\"object_class\":\"data_copies\",\"object_raw_text\":\"all copies of the AT&T Data and AT&T Derived Data\",\"temporal_raw\":\"within ten (10) business days\",\"condition_raws\":[],\"confidence\":0.9},{\"span_text\":\"Vendor shall return or destroy, as directed by AT&T, all copies of the AT&T Data and AT&T Derived Data in Vendor's possession or under Vendor's control within ten (10) business days and deliver to AT&T written certification of such return or destruction signed by an officer of Vendor.\",\"modality\":\"MUST\",\"obligor_alias\":\"Vendor\",\"obligee_alias\":\"AT&T\",\"action\":\"DELIVER\",\"object_class\":\"certification\",\"object_raw_text\":\"written certification of such return or destruction signed by an officer of Vendor\",\"temporal_raw\":\"within ten (10) business days\",\"condition_raws\":[],\"confidence\":0.9}]}",
+              "reasoning": "We need to extract obligations.\n\nSegment text:\n\n\"(iii) Vendor shall promptly deliver AT&T Data and AT&T Derived Data to AT&T at no cost to AT&T, and in the format, on the media and in the timing prescribed by AT&T (i) at any time at AT&T's request, (ii) at the expiration or termination of this Agreement and the completion of any requested termination assistance services or (iii) with respect to particular AT&T Data or AT&T Derived Data, at such earlier date that such data is no longer required by Vendor to perform the Services. Thereafter, Vendor shall return or destroy, as directed by AT&T, all copies of the AT&T Data and AT&T Derived Data in Vendor's possession or under Vendor's control within ten (10) business days and deliver to AT&T written certification ...\"\n\nWe have at least two obligations:\n\n1. Vendor shall promptly deliver AT&T Data and AT&T Derived Data to AT&T ... with conditions (i), (ii), (iii). The modality: MUST? \"shall\" indicates MUST. So modality MUST.\n\nObligor: Vendor. Obligee: AT&T.\n\nAction: DELIVER.\n\nObject: AT&T Data and AT&T Derived Data (maybe \"AT&T Data and AT&T Derived Data\").\n\nObject_class: maybe \"data_delivery\". We'll choose \"data\". object_raw_text: \"AT&T Data and AT&T Derived Data\". Temporal: \"promptly\" maybe not a temporal phrase? \"promptly\" is adverb but not a phrase like \"within X\". Could include \"promptly\". It's a literal substring. So temporal_raw: \"promptly\". Condition_raws: there are three condition clauses: \"(i) at any time at AT&T's request\", \"(ii) at the expiration or termination of this Agreement and the completion of any requested termination assistance services\", \"(iii) with respect to particular AT&T Data or AT&T Derived Data, at such earlier date that such data is no longer required by Vendor to perform the Services\". These are within parentheses. They start with \"at\". They are conditional. So we need list of literal \"if\"-type conditional phrases. They are not introduced by \"if\", but they are conditions. The rule says condition_raws: list of literal \"if\"-type conditional phrases. Might be okay to include them even if not \"if\". But they are conditions. However they are not \"if\". Might be safer to leave condition_raws empty, but we could include them as they are conditions. The spec says \"list of literal \"if\"-type conditional phrases\". So maybe only include those starting with \"if\". There is none. So condition_raws = [].\n\nBut there is also \"as directed by AT&T\" later in second obligation.\n\nSecond obligation: \"Vendor shall return or destroy, as directed by AT&T, all copies of the AT&T Data and AT&T Derived Data in Vendor's possession or under Vendor's control within ten (10) business days and deliver to AT&T written certification of such return or destruction signed by an officer of Vendor.\"\n\nThis is a combined obligation: return or destroy, and deliver certification. Could be split into two obligations, but we can treat as one clause with two actions. Might extract two separate obligations: (a) return or destroy copies within ten business days; (b) deliver written certification to AT&T signed by an officer.\n\nWe need separate candidates each with a single action. Let's split.\n\nFirst: \"Vendor shall return or destroy, as directed by AT&T, all copies of the AT&T Data and AT&T Derived Data in Vendor's possession or under Vendor's control within ten (10) business days\". Action: RETURN or DESTROY? Could choose \"RETURN_OR_DESTROY\". But action should be a verb. Could pick \"RETURN\". But the clause includes \"or destroy\". Might treat as two obligations: return and destroy. But both are required? \"shall return or destroy\" suggests either is acceptable. So modality maybe SHOULD? But \"shall\" indicates MUST, but \"or\" indicates choice. We'll treat as MUST with action \"RETURN_OR_DESTROY\". object_class \"data_copies\". object_raw_text \"all copies of the AT&T Data and AT&T Derived Data\". temporal_raw \"within ten (10) business days\". condition_raws: \"as directed by AT&T\". That's a condition phrase but not \"if\". Might still include as condition. But spec expects \"if\"-type. Could include anyway? Might be safer to include empty.\n\nSecond: \"deliver to AT&T written certification of such return or destruction signed by an officer of Vendor.\" Action: DELIVER. object_raw_text \"written certification of such return or destruction signed by an officer of Vendor\". temporal? same clause maybe same \"within ten (10) business days\"? Actually the \"and deliver to AT&T ...\" is part of same sentence after \"within ten (10) business days\". So temporal applies to both actions. So we can include temporal_raw \"within ten (10) business days\". Condition none.\n\nWe need to ensure span_text includes leading clause for temporal. For second, we need to include the part up to \"and deliver...\". So span_text: \"Vendor shall return or destroy, as directed by AT&T, all copies of the AT&T Data and AT&T Derived Data in Vendor's possession or under Vendor's control within ten (10) business days and deliver to AT&T written certification of such return or destruction signed by an officer of Vendor.\"\n\nThat's one combined clause. Could treat as one obligation with action \"RETURN_OR_DESTROY\" and also deliver certification. But action should be single verb. Might choose \"RETURN_OR_DESTROY\". But then deliver is separate action not captured. Might be okay to have two obligations: one for return/destroy, one for deliver certification. However the deliver is conjunctive with same temporal. Could split.\n\nLet's produce three obligations:\n\n1. Delivery of data.\n\n2. Return or destroy copies.\n\n3. Deliver certification.\n\nNow fill fields.\n\nObligation 1:\n\nspan_text: need include leading \"(iii) Vendor shall promptly deliver AT&T Data and AT&T Derived Data to AT&T at no cost to AT&T, and in the format, on the media and in the timing prescribed by AT&T (i) at any time at AT&T's request, (ii) at the expiration or termination of this Agreement and the completion of any requested termination assistance services or (iii) with respect to particular AT&T Data or AT&T Derived Data, at such earlier date that such data is no longer required by Vendor to perform the Services.\"\n\nMake sure includes everything. That's long.\n\nmodality: MUST\n\nobligor_alias: Vendor\n\nobligee_alias: AT&T\n\naction: DELIVER\n\nobject_class: data\n\nobject_raw_text: \"AT&T Data and AT&T Derived Data\"\n\ntemporal_raw: \"promptly\"\n\ncondition_raws: [] (since no \"if\").\n\nConfidence maybe 0.9.\n\nObligation 2:\n\nspan_text: \"Vendor shall return or destroy, as directed by AT&T, all copies of the AT&T Data and AT&T Derived Data in Vendor's possession or under Vendor's control within ten (10) business days\"\n\nmodality: MUST\n\nobligor_alias: Vendor\n\nobligee_alias: AT&T (since \"as directed by AT&T\" indicates AT&T is the direction, but the obligation is to AT&T? The clause doesn't explicitly say \"to AT&T\". It's to AT&T's direction, but the obligee is AT&T. We'll set AT&T.\n\naction: RETURN_OR_DESTROY (maybe \"RETURN\" but include both). Use \"RETURN_OR_DESTROY\".\n\nobject_class: data_copies\n\nobject_raw_text: \"all copies of the AT&T Data and AT&T Derived Data\"\n\ntemporal_raw: \"within ten (10) business days\"\n\ncondition_raws: [] (or maybe \"as directed by AT&T\" but not \"if\". We'll leave empty.\n\nObligation 3:\n\nspan_text: \"Vendor shall return or destroy, as directed by AT&T, all copies of the AT&T Data and AT&T Derived Data in Vendor's possession or under Vendor's control within ten (10) business days and deliver to AT&T written certification of such return or destruction signed by an officer of Vendor.\"\n\nBut we need separate span for deliver. Could include whole sentence but action deliver. However object_raw_text: \"written certification of such return or destruction signed by an officer of Vendor\". temporal_raw: \"within ten (10) business days\". condition_raws: [].\n\nBut the span includes the return/destroy part, which may be okay. Could also just include \"and deliver to AT&T written certification of such return or destruction signed by an officer of Vendor.\" But need leading clause for temporal. The temporal phrase appears earlier in same sentence. If we only include the \"and deliver...\" part, temporal_raw would not be substring. So need to include earlier part. So we can use same long span as obligation 2 but action deliver. That duplicates but okay.\n\nThus obligation 3 span_text same as combined sentence.\n\nBut we already used that for obligation 2. Could still duplicate.\n\nLet's craft.\n\nNow produce JSON.\n\n"
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.156624822,
+          "prompt_tokens": 1579,
+          "prompt_time": 0.008527487,
+          "completion_tokens": 2328,
+          "completion_time": 2.766653793,
+          "total_tokens": 3907,
+          "total_time": 2.77518128,
+          "prompt_tokens_details": {
+            "cached_tokens": 1280
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 1885
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_f78e8edd60",
+        "x_groq": {
+          "id": "req_01mb8vrqd3eyz8z2at9w14sa30",
+          "seed": 1563630301
+        },
+        "service_tier": "on_demand"
+      }
+    },
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-3d815f9f-931f-47af-b6dc-2c1bbb67a9a4",
+        "object": "chat.completion",
+        "created": 1798815173,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"repairs\":[{\"index\":0,\"action\":\"RETURN\"}]}",
+              "reasoning": "We need to produce JSON repairs array. Only one candidate index 0, field to correct: action. Must choose one verb from closed list that best matches \"return or destroy\". Options include RETURN, DELETE, DESTROY not in list, but RETURN is in list. So action should be RETURN (since returning copies). The clause also includes destroy, but we pick RETURN as closest. So we output action: \"RETURN\". No other fields corrected. Must include index and action. Also could include modality? Not required. Only fields to correct. So JSON:\n\n{\"repairs\":[{\"index\":0,\"action\":\"RETURN\"}]}\n\nCheck format: compact, no spaces? It's okay to have spaces. Ensure valid JSON."
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.27735678,
+          "prompt_tokens": 1895,
+          "prompt_time": 0.021279548,
+          "completion_tokens": 169,
+          "completion_time": 0.265728384,
+          "total_tokens": 2064,
+          "total_time": 0.287007932,
+          "prompt_tokens_details": {
+            "cached_tokens": 1024
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 146
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_0120743396",
+        "x_groq": {
+          "id": "req_01mb8vtj07evra8mz6cj9hfn5q",
+          "seed": 1263527362
+        },
+        "service_tier": "on_demand"
+      }
+    }
+  ]
+}

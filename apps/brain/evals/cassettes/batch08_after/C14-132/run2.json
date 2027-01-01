@@ -1,0 +1,94 @@
+{
+  "segment_id": "C14-132",
+  "run": 2,
+  "recorded_at": "2027-01-01T14:43:09+00:00",
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_version": "v3",
+  "segment_sha256": "0224ddac4bb8ed06d25491cb2152cc3b74e9da1928bbb82f8af16c15b7cc37e8",
+  "guideline_version": "v0.68",
+  "responses": [
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-295d4afd-dc5f-4707-b891-963e33e1c0e7",
+        "object": "chat.completion",
+        "created": 1798814529,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"obligations\":[{\"span_text\":\"Upon termination of this Agreement for any reason whatsoever, without derogating from the generality of the aforesaid, NICE shall be entitled to receive from Contractor, at no charge, subject to the confidentiality obligations hereunder and Contractor's Proprietary Information, all information, know-how, samples, documentation and data, in any form or medium, in connection with the Manufacturing Outsourcing Services, whether prepared by NICE or by Contractor, and all NICE Proprietary Information which is in the possession of Contractor or anyone on its behalf, including its Permitted Subcontractors.\",\"modality\":\"MAY\",\"obligor_alias\":\"NICE\",\"obligee_alias\":\"Contractor\",\"action\":\"RECEIVE\",\"object_class\":\"information\",\"object_raw_text\":\"all information, know-how, samples, documentation and data, in any form or medium, in connection with the Manufacturing Outsourcing Services, whether prepared by NICE or by Contractor, and all NICE Proprietary Information which is in the possession of Contractor or anyone on its behalf, including its Permitted Subcontractors\",\"temporal_raw\":\"Upon termination of this Agreement for any reason whatsoever, without derogating from the generality of the aforesaid\",\"condition_raws\":[],\"confidence\":0.9},{\"span_text\":\"Upon termination of this Agreement, Contractor shall return any such information to NICE notwithstanding the provisions of Section 10.6. above.\",\"modality\":\"MUST\",\"obligor_alias\":\"Contractor\",\"obligee_alias\":\"NICE\",\"action\":\"RETURN\",\"object_class\":\"information\",\"object_raw_text\":\"any such information\",\"temporal_raw\":\"Upon termination of this Agreement\",\"condition_raws\":[],\"confidence\":0.9}]}",
+              "reasoning": "We need to extract obligations. The segment contains two sentences:\n\n1. \"Upon termination of this Agreement for any reason whatsoever, without derogating from the generality of the aforesaid, NICE shall be entitled to receive from Contractor, at no charge, subject to the confidentiality obligations hereunder and Contractor's Proprietary Information, all information, know-how, samples, documentation and data, in any form or medium, in connection with the Manufacturing Outsourcing Services, whether prepared by NICE or by Contractor, and all NICE Proprietary Information which is in the possession of Contractor or anyone on its behalf, including its Permitted Subcontractors.\"\n\nThis is an entitlement, not a duty. \"shall be entitled to receive\" is a right, not an obligation. The obligation is on Contractor to provide? The clause says NICE shall be entitled to receive from Contractor ... So the obligation is on Contractor to provide that information. But the clause expresses a right, not a duty. However we can still treat as an obligation: Contractor must deliver information to NICE. The language \"shall be entitled to receive\" indicates that NICE can receive; but the actual duty is on Contractor to provide. The clause does not explicitly say Contractor shall deliver, but the entitlement implies that Contractor must provide upon request. Might be considered an obligation. The instruction: identify sentences or clauses that impose a duty, prohibition, permission, or expectation on one party toward another. This clause imposes an expectation that Contractor will provide information to NICE. So we can extract an obligation: Contractor shall provide (or deliver) all information etc to NICE, at no charge. But the verb \"shall be entitled to receive\" is about NICE. The action could be \"RECEIVE\". Obligor is NICE? Actually \"NICE shall be entitled to receive from Contractor\". The modality is \"MUST\"? \"shall be entitled to receive\" is not \"must\". It's a right, not a duty. The modality maybe \"MAY\"? But \"shall be entitled to receive\" is a permission for NICE to receive. So modality could be \"MAY\". However the instruction expects modalities: MUST, MUST_NOT, SHOULD, MAY. So we can set modality \"MAY\". Obligor_alias: \"NICE\". Obligee_alias: \"Contractor\"? Actually the obligation is that NICE may receive from Contractor. The direction is from Contractor to NICE. The obligee is the party receiving the benefit: NICE. The obligor is the party who must act: Contractor. But the clause doesn't say Contractor must act, just that NICE is entitled. Might be ambiguous. Safer to extract the second sentence which is clearer:\n\n2. \"Upon termination of this Agreement, Contractor shall return any such information to NICE notwithstanding the provisions of Section 10.6. above.\"\n\nThis is a clear obligation: Contractor shall return any such information to NICE. Modality MUST? \"shall\" indicates mandatory. So modality \"MUST\". Obligor_alias: \"Contractor\". Obligee_alias: \"NICE\". Action: RETURN. Object_class: \"information\". object_raw_text: \"any such information\". temporal_raw: \"Upon termination of this Agreement\". condition_raws: none.\n\nWe need to include leading clause \"Upon termination of this Agreement\". That's temporal. So span_text must include that leading clause. The sentence: \"Upon termination of this Agreement, Contractor shall return any such information to NICE notwithstanding the provisions of Section 10.6. above.\"\n\nWe need to ensure object_raw_text is literal substring: \"any such information\". Yes.\n\nNow first clause: maybe we can also extract an obligation: \"NICE shall be entitled to receive from Contractor, at no charge, ... all information ...\". The action is RECEIVE. Obligor_alias: \"NICE\". Obligee_alias: \"Contractor\". Object_raw_text: \"all information, know-how, samples, documentation and data, in any form or medium, in connection with the Manufacturing Outsourcing Services, whether prepared by NICE or by Contractor, and all NICE Proprietary Information which is in the possession of Contractor or anyone on its behalf, including its Permitted Subcontractors\". That's long. object_class maybe \"information\". Temporal_raw: \"Upon termination of this Agreement for any reason whatsoever, without derogating from the generality of the aforesaid\". That's leading clause. Condition_raws: none.\n\nModality: \"MAY\" (since entitled). Could also be \"MUST\"? But \"shall be entitled to receive\" is not a duty. So \"MAY\". We'll include.\n\nNow produce JSON with two obligations.\n\nNeed confidence values? Not required but example includes confidence. Not required by spec? The spec didn't mention confidence field, but examples include it. The required shape: they gave example with confidence. The instruction didn't explicitly require confidence, but examples include it. Safer to include confidence field. Probably optional but include.\n\nWe'll set confidence 0.9 for each.\n\nNow ensure all fields are literal substrings.\n\nCheck first span_text: Must include leading clause. Full sentence: \"Upon termination of this Agreement for any reason whatsoever, without derogating from the generality of the aforesaid, NICE shall be entitled to receive from Contractor, at no charge, subject to the confidentiality obligations hereunder and Contractor's Proprietary Information, all information, know-how, samples, documentation and data, in any form or medium, in connection with the Manufacturing Outsourcing Services, whether prepared by NICE or by Contractor, and all NICE Proprietary Information which is in the possession of Contractor or anyone on its behalf, including its Permitted Subcontractors.\"\n\nMake sure we copy exactly punctuation.\n\nSecond span_text: \"Upon termination of this Agreement, Contractor shall return any such information to NICE notwithstanding the provisions of Section 10.6. above.\"\n\nNow fill fields.\n\nobject_class: \"information\". object_raw_text: \"any such information\". temporal_raw: \"Upon termination of this Agreement\". condition_raws: [].\n\nFirst: object_raw_text: the phrase after \"receive from Contractor, at no charge, subject to ...\". The object is the list of items. The phrase \"all information, know-how, samples, documentation and data, in any form or medium, in connection with the Manufacturing Outsourcing Services, whether prepared by NICE or by Contractor, and all NICE Proprietary Information which is in the possession of Contractor or anyone on its behalf, including its Permitted Subcontractors\". That's literal.\n\nobject_class: maybe \"information\". We'll set \"information\".\n\ntemporal_raw: \"Upon termination of this Agreement for any reason whatsoever, without derogating from the generality of the aforesaid\". That's literal substring.\n\nNow produce JSON.\n\n"
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.157516991,
+          "prompt_tokens": 1557,
+          "prompt_time": 0.035649218,
+          "completion_tokens": 1717,
+          "completion_time": 2.153725881,
+          "total_tokens": 3274,
+          "total_time": 2.189375099,
+          "completion_tokens_details": {
+            "reasoning_tokens": 1360
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_8a71633dcf",
+        "x_groq": {
+          "id": "req_01mb8v6w1ve6zafbszs9teerez",
+          "seed": 796287488
+        },
+        "service_tier": "on_demand"
+      }
+    },
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-7a899a2f-4250-4ab8-8401-ce6af3510835",
+        "object": "chat.completion",
+        "created": 1798814588,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"repairs\": []}",
+              "reasoning": "We need to produce JSON repairs. Only one candidate index 0, field to correct: action. Must choose from allowed list, mapping \"receive\" to appropriate verb. The clause: \"NICE shall be entitled to receive from Contractor ... all information...\" The modality currently \"MAY\" but likely should be \"MUST\"? Actually wording: \"shall be entitled to receive\" indicates entitlement, not obligation. Could be MAY? But not asked to correct modality. Only action.\n\nWe need to map \"receive\" to a verb in list. Options: RECEIVE not in list. Closest maybe \"PROVIDE\" (the contractor provides to NICE) but action is from perspective of obligor (NICE) receiving. Could map to \"RECEIVE\" -> maybe \"PROVIDE\" is opposite. Another could be \"OBTAIN\" not in list. \"RECEIVE\" could map to \"RECEIVE\" not allowed. Could map to \"ACQUIRE\"? Not allowed. Maybe \"RECEIVE\" corresponds to \"PROVIDE\" from other side, but action field is about what obligor does. The obligor (NICE) is entitled to receive, so action could be \"RECEIVE\" but not allowed. Could we map to \"OBTAIN\"? Not allowed. Could map to \"ACQUIRE\"? Not allowed. Could map to \"RECEIVE\" -> maybe \"RECEIVE\" is similar to \"GET\" which is not in list. The list includes \"RETAIN\", \"MAINTAIN\", \"DISCLOSE\", \"RETURN\". Could \"RECEIVE\" be approximated by \"PROVIDE\"? That would invert direction. Not correct.\n\nMaybe we should omit candidate because cannot map action? The instruction: \"If genuinely none of the listed verbs fits the clause, omit that candidate from your response entirely rather than guessing a verb that changes what the clause means.\" So we must decide if any verb fits. Does any verb fit \"receive\"? Could be \"PROVIDE\" (the contractor provides to NICE). But the action is about NICE receiving, not contractor providing. However the clause could be interpreted as NICE is entitled to receive, i.e., Contractor must provide. The action from NICE perspective could be \"RECEIVE\". Since not in list, we might consider \"PROVIDE\" as the action of Contractor, but the obligor is NICE, not Contractor. So that would misrepresent.\n\nThus likely we should omit candidate entirely. The instruction: \"Include only candidates you can actually correct -- if you cannot fix one, leave it out\". So we output empty repairs.\n\nThus JSON: {\"repairs\": []}."
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.306273907,
+          "prompt_tokens": 2001,
+          "prompt_time": 0.0240582,
+          "completion_tokens": 556,
+          "completion_time": 0.809566166,
+          "total_tokens": 2557,
+          "total_time": 0.833624366,
+          "prompt_tokens_details": {
+            "cached_tokens": 1024
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 541
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_6334eaf895",
+        "x_groq": {
+          "id": "req_01mb8v8pmhe14tpftn1e67bvz3",
+          "seed": 731557487
+        },
+        "service_tier": "on_demand"
+      }
+    }
+  ]
+}

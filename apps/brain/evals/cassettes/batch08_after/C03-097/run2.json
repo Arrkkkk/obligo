@@ -1,0 +1,91 @@
+{
+  "segment_id": "C03-097",
+  "run": 2,
+  "recorded_at": "2027-01-01T14:41:34+00:00",
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_version": "v3",
+  "segment_sha256": "f51bd3f43a7cd4396f3619fffb066f7abc65ec55399a67b75fce1660a32530ae",
+  "guideline_version": "v0.68",
+  "responses": [
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-8f2c808c-cba7-4d92-954e-79de8c5383f2",
+        "object": "chat.completion",
+        "created": 1798814434,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"obligations\":[{\"span_text\":\"Except as provided in Subsection (d), all reasonable out-of-pocket costs and expenses incurred by AT&T in connection with an AT&T Audit shall be paid by AT&T.\",\"modality\":\"MUST\",\"obligor_alias\":\"AT&T\",\"obligee_alias\":\"\",\"action\":\"PAY\",\"object_class\":\"costs_and_expenses\",\"object_raw_text\":\"all reasonable out-of-pocket costs and expenses incurred by AT&T in connection with an AT&T Audit\",\"temporal_raw\":null,\"condition_raws\":[],\"confidence\":0.9},{\"span_text\":\"Vendor shall be solely responsible for all costs and expenses incurred by Vendor in connection with its obligations under this Section.\",\"modality\":\"MUST\",\"obligor_alias\":\"Vendor\",\"obligee_alias\":\"\",\"action\":\"RESPONSIBLE\",\"object_class\":\"costs_and_expenses\",\"object_raw_text\":\"all costs and expenses incurred by Vendor in connection with its obligations under this Section\",\"temporal_raw\":null,\"condition_raws\":[],\"confidence\":0.9},{\"span_text\":\"In the event that either Party requires that an audit be performed by an independent auditor, unless otherwise specified herein, the Party requesting such independent auditor will be responsible for the costs and expenses associated with the independent auditor.\",\"modality\":\"MUST\",\"obligor_alias\":\"the Party requesting such independent auditor\",\"obligee_alias\":\"\",\"action\":\"RESPONSIBLE\",\"object_class\":\"costs_and_expenses\",\"object_raw_text\":\"the costs and expenses associated with the independent auditor\",\"temporal_raw\":null,\"condition_raws\":[\"In the event that either Party requires that an audit be performed by an independent auditor\",\"unless otherwise specified herein\"],\"confidence\":0.9}]}",
+              "reasoning": "We need to extract obligations. Let's read segment:\n\n\"(f) Except as provided in Subsection (d), all reasonable out-of-pocket costs and expenses incurred by AT&T in connection with an AT&T Audit shall be paid ...\"\n\nFirst clause: \"Except as provided in Subsection (d), all reasonable out-of-pocket costs and expenses incurred by AT&T ... shall be paid by AT&T.\" This is an obligation: AT&T must pay its own costs. Modality: MUST (shall be paid). Obligor: AT&T. Obligee: maybe none? It says paid by AT&T, so the party paying is AT&T; the recipient is not specified. Could be \"AT&T\" paying to itself? Usually obligation to pay costs, but no obligee. In schema, obligee_alias must be exactly as appears. There's no other party. Could be blank string? In examples, they sometimes leave empty. So we can set obligee_alias as \"\".\n\nAction: PAY. Object_class: reasonable_out_of_pocket_costs_and_expenses? maybe \"costs_and_expenses\". object_raw_text: \"all reasonable out-of-pocket costs and expenses incurred by AT&T in connection with an AT&T Audit\". Temporal: none. Condition_raws: leading clause \"Except as provided in Subsection (d)\" is a condition phrase? It's a leading clause with \"Except as provided in Subsection (d)\". That's not an \"if\" but it's a condition. The rule says condition_raws are list of literal \"if\"-type conditional phrases. This is not \"if\". So maybe condition_raws empty. However we might include \"Except as provided in Subsection (d)\"? Not required. We'll leave empty.\n\nSecond clause: \"Vendor shall be solely responsible for all costs and expenses incurred by Vendor in connection with its obligations under this Section.\" Obligation: Vendor must be responsible (i.e., must bear) costs. Modality: MUST. Obligor: Vendor. Obligee: maybe none. Action: BE_RESPONSIBLE? Usually \"be solely responsible for\". Could use \"RESPONSIBLE\". But action should be verb. Could be \"BE\". But better \"RESPONSIBLE\". We'll choose \"RESPONSIBLE\". object_class: costs_and_expenses. object_raw_text: \"all costs and expenses incurred by Vendor in connection with its obligations under this Section\". Temporal none. Condition none.\n\nThird clause: \"In the event that either Party requires that an audit be performed by an independent auditor, unless otherwise specified herein, the Party requesting such independent auditor will be responsible for the costs and expenses associated with the independent auditor.\"\n\nObligation: Party requesting independent auditor will be responsible for costs. Modality: MUST? It says \"will be responsible\". That's future obligation, but \"will be\" indicates must. We'll treat as MUST. Obligor: \"the Party requesting such independent auditor\". Obligee: none. Action: RESPONSIBLE. object_raw_text: \"the costs and expenses associated with the independent auditor\". Temporal none. Condition_raws: \"In the event that either Party requires that an audit be performed by an independent auditor\" is a conditional phrase. It starts with \"In the event that\". That's a conditional. Should be included as condition_raws literal substring. Also \"unless otherwise specified herein\" is a condition phrase but it's a clause within. Might include as separate condition? It's a phrase \"unless otherwise specified herein\". Could include as condition. But condition_raws expects list of literal \"if\"-type conditional phrases. \"In the event that\" qualifies. We'll include that.\n\nNow need to ensure span_text includes leading clause for condition. For third clause, span_text should include the leading \"In the event that either Party requires that an audit be performed by an independent auditor, unless otherwise specified herein, the Party requesting such independent auditor will be responsible for the costs and expenses associated with the independent auditor.\"\n\nMake sure condition_raws entry is literal substring of span_text. We'll include \"In the event that either Party requires that an audit be performed by an independent auditor\". That's substring. Also maybe \"unless otherwise specified herein\". That's also substring. Could include both. We'll include both.\n\nNow produce JSON with obligations list.\n\nNeed confidence field? Example includes confidence. Not required but schema includes? The description didn't mention confidence but examples have it. The output shape includes confidence. Should we include? Probably include confidence numeric. We'll add 0.9 for each.\n\nNow ensure each field present.\n\nFirst obligation:\n\nspan_text: \"Except as provided in Subsection (d), all reasonable out-of-pocket costs and expenses incurred by AT&T in connection with an AT&T Audit shall be paid by AT&T.\"\n\nmodality: \"MUST\"\n\nobligor_alias: \"AT&T\"\n\nobligee_alias: \"\" (empty string)\n\naction: \"PAY\"\n\nobject_class: \"costs_and_expenses\"\n\nobject_raw_text: \"all reasonable out-of-pocket costs and expenses incurred by AT&T in connection with an AT&T Audit\"\n\ntemporal_raw: null\n\ncondition_raws: [] (since leading clause is \"Except as provided in Subsection (d)\" not an if; we could include but not required)\n\nSecond:\n\nspan_text: \"Vendor shall be solely responsible for all costs and expenses incurred by Vendor in connection with its obligations under this Section.\"\n\nmodality: \"MUST\"\n\nobligor_alias: \"Vendor\"\n\nobligee_alias: \"\"\n\naction: \"RESPONSIBLE\" maybe \"BE_RESPONSIBLE\"? We'll use \"RESPONSIBLE\"\n\nobject_class: \"costs_and_expenses\"\n\nobject_raw_text: \"all costs and expenses incurred by Vendor in connection with its obligations under this Section\"\n\ntemporal_raw: null\n\ncondition_raws: []\n\nThird:\n\nspan_text: \"In the event that either Party requires that an audit be performed by an independent auditor, unless otherwise specified herein, the Party requesting such independent auditor will be responsible for the costs and expenses associated with the independent auditor.\"\n\nmodality: \"MUST\"\n\nobligor_alias: \"the Party requesting such independent auditor\"\n\nobligee_alias: \"\"\n\naction: \"RESPONSIBLE\"\n\nobject_class: \"costs_and_expenses\"\n\nobject_raw_text: \"the costs and expenses associated with the independent auditor\"\n\ntemporal_raw: null\n\ncondition_raws: [\"In the event that either Party requires that an audit be performed by an independent auditor\", \"unless otherwise specified herein\"]\n\nCheck that each condition substring appears exactly in span_text. Yes.\n\nNow produce JSON compact.\n\n"
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.046162586,
+          "prompt_tokens": 1510,
+          "prompt_time": 0.036691248,
+          "completion_tokens": 1689,
+          "completion_time": 1.997697657,
+          "total_tokens": 3199,
+          "total_time": 2.034388905,
+          "completion_tokens_details": {
+            "reasoning_tokens": 1331
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_93a3f47329",
+        "x_groq": {
+          "id": "req_01mb8v3ypee30tzqz1064wp9g1",
+          "seed": 658157141
+        },
+        "service_tier": "on_demand"
+      }
+    },
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-4e897215-d88d-4a7f-95a7-b8f571e18d7e",
+        "object": "chat.completion",
+        "created": 1798814492,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"repairs\":[{\"index\":0,\"action\":\"PAY\"},{\"index\":1,\"action\":\"PAY\"}]}",
+              "reasoning": "We need to produce repairs JSON for each candidate where we can correct the specified field(s). Both failures are about action field not in taxonomy. We need to replace with appropriate action from list that matches \"responsible for costs and expenses\". The clause: \"Vendor shall be solely responsible for all costs and expenses incurred by Vendor...\" This is an obligation to pay? Actually \"shall be solely responsible for all costs and expenses incurred by Vendor\" means Vendor must bear the costs; i.e., Vendor must pay those costs. So action could be \"PAY\". That fits. Also second clause: \"the Party requesting such independent auditor will be responsible for the costs and expenses associated with the independent auditor.\" That also is about paying those costs. So action \"PAY\". Modality is already \"MUST\" which is fine. So we need to output repairs with index and corrected action field. Also we could optionally correct object_class? It's fine. Only need to correct action. So output:\n\n{\n \"repairs\": [\n   {\"index\":0, \"action\":\"PAY\"},\n   {\"index\":1, \"action\":\"PAY\"}\n ]\n}\n\nMake sure JSON compact, no extra spaces? It's okay. Ensure fields only those corrected. No temporal_raw. Provide exactly."
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.278271402,
+          "prompt_tokens": 2222,
+          "prompt_time": 0.058894755,
+          "completion_tokens": 283,
+          "completion_time": 0.382627325,
+          "total_tokens": 2505,
+          "total_time": 0.44152208,
+          "completion_tokens_details": {
+            "reasoning_tokens": 252
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_f5a72866e5",
+        "x_groq": {
+          "id": "req_01mb8v5s8hec5raj4ggffzpmfm",
+          "seed": 983722208
+        },
+        "service_tier": "on_demand"
+      }
+    }
+  ]
+}

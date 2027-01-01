@@ -1,0 +1,94 @@
+{
+  "segment_id": "C14-132",
+  "run": 3,
+  "recorded_at": "2027-01-01T14:51:19+00:00",
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_version": "v3",
+  "segment_sha256": "0224ddac4bb8ed06d25491cb2152cc3b74e9da1928bbb82f8af16c15b7cc37e8",
+  "guideline_version": "v0.68",
+  "responses": [
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-fa091e03-575a-42cc-a275-f0565a14d375",
+        "object": "chat.completion",
+        "created": 1798815018,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"obligations\":[{\"span_text\":\"Upon termination of this Agreement for any reason whatsoever, without derogating from the generality of the aforesaid, NICE shall be entitled to receive from Contractor, at no charge, subject to the confidentiality obligations hereunder and Contractor's Proprietary Information, all information, know-how, samples, documentation and data, in any form or medium, in connection with the Manufacturing Outsourcing Services, whether prepared by NICE or by Contractor, and all NICE Proprietary Information which is in the possession of Contractor or anyone on its behalf, including its Permitted Subcontractors.\",\"modality\":\"MAY\",\"obligor_alias\":\"NICE\",\"obligee_alias\":\"Contractor\",\"action\":\"RECEIVE\",\"object_class\":\"information\",\"object_raw_text\":\"all information, know-how, samples, documentation and data, in any form or medium, in connection with the Manufacturing Outsourcing Services, whether prepared by NICE or by Contractor, and all NICE Proprietary Information which is in the possession of Contractor or anyone on its behalf, including its Permitted Subcontractors\",\"temporal_raw\":\"Upon termination of this Agreement for any reason whatsoever\",\"condition_raws\":[],\"confidence\":0.9},{\"span_text\":\"Upon termination of this Agreement, Contractor shall return any such information to NICE notwithstanding the provisions of Section 10.6. above.\",\"modality\":\"MUST\",\"obligor_alias\":\"Contractor\",\"obligee_alias\":\"NICE\",\"action\":\"RETURN\",\"object_class\":\"information\",\"object_raw_text\":\"any such information\",\"temporal_raw\":\"Upon termination of this Agreement\",\"condition_raws\":[],\"confidence\":0.9}]}",
+              "reasoning": "We need to extract obligations. The segment contains two sentences:\n\n1. \"Upon termination of this Agreement for any reason whatsoever, without derogating from the generality of the aforesaid, NICE shall be entitled to receive from Contractor, at no charge, subject to the confidentiality obligations hereunder and Contractor's Proprietary Information, all information, know-how, samples, documentation and data, in any form or medium, in connection with the Manufacturing Outsourcing Services, whether prepared by NICE or by Contractor, and all NICE Proprietary Information which is in the possession of Contractor or anyone on its behalf, including its Permitted Subcontractors.\"\n\nThis is an entitlement: \"NICE shall be entitled to receive ...\". That's a permission? \"shall be entitled to receive\" implies MAY? Usually \"shall be entitled to receive\" is a right, not a duty. The modality could be \"MAY\" (permission). But the phrase \"shall be entitled to receive\" is a right, not a duty. The instruction says modality must be one of MUST, MUST_NOT, SHOULD, MAY. So we choose MAY.\n\nObligor: NICE (the party who is entitled to receive). Obligee: Contractor (the party from whom they receive). Action: RECEIVE. Object_class: maybe \"information\". object_raw_text: \"all information, know-how, samples, documentation and data, in any form or medium, in connection with the Manufacturing Outsourcing Services, whether prepared by NICE or by Contractor, and all NICE Proprietary Information which is in the possession of Contractor or anyone on its behalf, including its Permitted Subcontractors\". That's long but must be verbatim substring. Temporal_raw: \"Upon termination of this Agreement for any reason whatsoever\". That's a leading clause. Condition_raws: none? There's \"subject to the confidentiality obligations hereunder and Contractor's Proprietary Information\" which is a condition phrase but not an \"if\". It's \"subject to\". The rule says condition_raws are list of literal \"if\"-type conditional phrases. So none.\n\nWe must ensure span_text includes the leading clause. So span_text should be the whole sentence up to the period. Let's capture exactly:\n\n\"Upon termination of this Agreement for any reason whatsoever, without derogating from the generality of the aforesaid, NICE shall be entitled to receive from Contractor, at no charge, subject to the confidentiality obligations hereunder and Contractor's Proprietary Information, all information, know-how, samples, documentation and data, in any form or medium, in connection with the Manufacturing Outsourcing Services, whether prepared by NICE or by Contractor, and all NICE Proprietary Information which is in the possession of Contractor or anyone on its behalf, including its Permitted Subcontractors.\"\n\nCheck punctuation: The segment includes that sentence ending with a period. Yes.\n\nNow second sentence: \"Upon termination of this Agreement, Contractor shall return any such information to NICE notwithstanding the provisions of Section 10.6. above.\"\n\nObligation: Contractor shall return any such information to NICE. Modality: MUST (shall). Obligor: Contractor. Obligee: NICE. Action: RETURN. Object_class: \"information\". object_raw_text: \"any such information\". Temporal_raw: \"Upon termination of this Agreement\". Condition_raws: none.\n\nNow we need to produce JSON with obligations list.\n\nWe need confidence field? The example includes confidence. The spec didn't mention confidence explicitly but examples have it. The required shape includes confidence? The instruction says \"Respond with a single JSON object of exactly this shape (illustrative values shown, always return real data or an empty list): {\"obligations\": [{...}]}\". The example includes confidence. The spec didn't list confidence as required field, but examples include it. Safer to include confidence numeric. Probably required. We'll include confidence 0.9 for each.\n\nNow ensure all fields are literal substrings.\n\nCheck object_raw_text for first: \"all information, know-how, samples, documentation and data, in any form or medium, in connection with the Manufacturing Outsourcing Services, whether prepared by NICE or by Contractor, and all NICE Proprietary Information which is in the possession of Contractor or anyone on its behalf, including its Permitted Subcontractors\". That's exactly as in sentence after \"subject to ...\". Need to ensure we include the phrase exactly as appears. The sentence includes \"subject to the confidentiality obligations hereunder and Contractor's Proprietary Information, all information, know-how, samples, documentation and data, in any form or medium, in connection with the Manufacturing Outsourcing Services, whether prepared by NICE or by Contractor, and all NICE Proprietary Information which is in the possession of Contractor or anyone on its behalf, including its Permitted Subcontractors\". So object_raw_text starts after the comma after \"Contractor's Proprietary Information,\". So we need to include that phrase exactly.\n\nNow temporal_raw: \"Upon termination of this Agreement for any reason whatsoever\". That's literal.\n\nSecond temporal_raw: \"Upon termination of this Agreement\". That's literal.\n\nNow produce JSON.\n\n"
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.046297155,
+          "prompt_tokens": 1553,
+          "prompt_time": 0.008257028,
+          "completion_tokens": 1369,
+          "completion_time": 1.69936038,
+          "total_tokens": 2922,
+          "total_time": 1.707617408,
+          "prompt_tokens_details": {
+            "cached_tokens": 1280
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 1025
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_93a3f47329",
+        "x_groq": {
+          "id": "req_01mb8vnt3aexbtz85xg1bx1dvg",
+          "seed": 1576703358
+        },
+        "service_tier": "on_demand"
+      }
+    },
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-dc038348-9f05-4110-9ff9-cf0ae0a45c79",
+        "object": "chat.completion",
+        "created": 1798815077,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"repairs\":[{\"index\":0,\"action\":\"PROCURE\"}]}",
+              "reasoning": "We need to produce JSON repairs. Only one candidate index 0, field to correct: action. Must choose from allowed list, mapping \"receive\" to closest verb. Options: RECEIVE not allowed. Closest maybe \"PROVIDE\" (to give), but \"receive\" is opposite. Could be \"RETURN\"? No. \"RECEIVE\" meaning to get information. Among list, maybe \"PROVIDE\" is about giving, not receiving. \"RECEIVE\" could map to \"OBTAIN\" but not in list. Could map to \"RETAIN\"? Not exactly. \"DISCLOSE\" is about giving out. \"REPORT\". \"TRANSFER\". \"RECEIVE\" could be considered \"RECEIVE\" as \"obtain\" maybe \"PROCURE\"? That's about obtaining. \"PROCURE\" is in list. That seems closest: to obtain. So action = PROCURE.\n\nCheck modality: currently \"MAY\". The clause says \"NICE shall be entitled to receive ...\". \"shall be entitled to\" maps to MAY (per mapping: \"may\"/\"is entitled to\"/\"is permitted to\" -> MAY). So modality correct.\n\nTemporal_raw: they gave \"Upon termination of this Agreement for any reason whatsoever\". That's a timing phrase. The rule: we may return temporal_raw only if diagnostic asks to correct it. It does not ask to correct temporal_raw. So we don't need to include it. We only correct action field.\n\nThus output JSON with repairs array containing index 0, action PROCURE. No other fields.\n\nMake sure JSON compact, no extra spaces? It's okay.\n\nReturn {\"repairs\":[{\"index\":0,\"action\":\"PROCURE\"}]}\n\nCheck that we only include fields we are correcting. Yes.\n\n"
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.319606029,
+          "prompt_tokens": 2004,
+          "prompt_time": 0.046539022,
+          "completion_tokens": 381,
+          "completion_time": 0.590870159,
+          "total_tokens": 2385,
+          "total_time": 0.637409181,
+          "completion_tokens_details": {
+            "reasoning_tokens": 357
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_4e60736618",
+        "x_groq": {
+          "id": "req_01mb8vqmkpey5rrbeag63azzyw",
+          "seed": 1396696717
+        },
+        "service_tier": "on_demand"
+      }
+    }
+  ]
+}

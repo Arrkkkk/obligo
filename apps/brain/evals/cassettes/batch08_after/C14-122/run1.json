@@ -1,0 +1,91 @@
+{
+  "segment_id": "C14-122",
+  "run": 1,
+  "recorded_at": "2027-01-01T14:29:48+00:00",
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_version": "v3",
+  "segment_sha256": "911b9cfe2229db5e13d8b399ed1d1425a13879d7fecdc128b853ea67bc4116a1",
+  "guideline_version": "v0.68",
+  "responses": [
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-e19e732f-6b33-4bb4-85b5-eefcb6e45e2d",
+        "object": "chat.completion",
+        "created": 1798813752,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"obligations\":[{\"span_text\":\"13.5. NICE shall include in its property policies a waiver of subrogation clause against the Contractor, its directors and any one on its behalf, provided that such waiver will not be valid towards a person which caused malicious damage.\",\"modality\":\"MUST\",\"obligor_alias\":\"NICE\",\"obligee_alias\":\"\",\"action\":\"INCLUDE\",\"object_class\":\"waiver_of_subrogation_clause\",\"object_raw_text\":\"a waiver of subrogation clause\",\"temporal_raw\":null,\"condition_raws\":[\"provided that such waiver will not be valid towards a person which caused malicious damage\"],\"confidence\":0.95}]}",
+              "reasoning": "We need to extract obligations. The segment: \"13.5. NICE shall include in its property policies a waiver of subrogation clause against the Contractor, its directors and any one on its behalf, provided that such waiver will not be valid towards a person which caused malicious damage.\"\n\nWe need to identify obligations: \"NICE shall include in its property policies a waiver of subrogation clause against the Contractor, its directors and any one on its behalf, provided that such waiver will not be valid towards a person which caused malicious damage.\"\n\nObligation: NICE shall include ... So modality MUST (shall). Obligor_alias: \"NICE\". Obligee_alias? The clause is about including a waiver against Contractor etc. The obligation is to include a waiver in its policies. The obligee is not explicitly mentioned; maybe the clause is for the benefit of Contractor? The phrase \"against the Contractor\" indicates the waiver is against Contractor, but the party receiving the waiver is not clear. Usually a waiver of subrogation clause is for the benefit of the Contractor. However we need to extract exactly as appears. The phrase \"against the Contractor, its directors and any one on its behalf\" is part of object. There's no explicit obligee. The instruction says obligee_alias: the party the obligation is owed to, exactly as it appears within span_text. If none, we can leave empty string? In example they left empty string for obligee_alias. So we can set obligee_alias to \"\".\n\nAction: INCLUDE (verb). Upper case: INCLUDE.\n\nObject_class: maybe \"waiver_of_subrogation_clause\". Use snake_case.\n\nobject_raw_text: \"a waiver of subrogation clause\". Must be literal substring. The phrase in text: \"a waiver of subrogation clause\". Yes.\n\nTemporal_raw: none.\n\nCondition_raws: there is a conditional phrase \"provided that such waiver will not be valid towards a person which caused malicious damage.\" That's a condition. It starts with \"provided that\". It's a conditional phrase. Must be literal substring. So condition_raws list includes \"provided that such waiver will not be valid towards a person which caused malicious damage\". Ensure it's exactly as in text. The text: \"provided that such waiver will not be valid towards a person which caused malicious damage.\" The period at end is part of sentence; we likely exclude trailing period? The condition phrase includes the period? The rule: literal substring; we can include without period maybe. The phrase includes \"provided that such waiver will not be valid towards a person which caused malicious damage\". We'll include that without trailing period.\n\nCheck that condition_raw is substring of span_text. Yes.\n\nNow need to ensure span_text includes the leading clause if any. The clause is whole sentence: \"NICE shall include in its property policies a waiver of subrogation clause against the Contractor, its directors and any one on its behalf, provided that such waiver will not be valid towards a person which caused malicious damage.\"\n\nInclude the leading \"13.5.\"? That's numbering, not part of clause. Usually we might include it? The clause starts after \"13.5.\" The span_text should be the exact substring that states the obligation. Could include \"13.5. NICE shall include...\" but the numbering may be considered part of the clause. It's part of the segment. The obligation phrase includes \"NICE shall include...\". The numbering is not part of the obligation but it's part of the text. The instruction: span_text is the exact substring of the segment that states the obligation. Could include the numbering if it's part of the same sentence. The sentence includes \"13.5. NICE shall include...\" So we can include the whole sentence including \"13.5.\" That's fine.\n\nThus span_text: \"13.5. NICE shall include in its property policies a waiver of subrogation clause against the Contractor, its directors and any one on its behalf, provided that such waiver will not be valid towards a person which caused malicious damage.\"\n\nMake sure includes period at end.\n\nNow fill JSON.\n\nConfidence: maybe 0.95.\n\nReturn JSON with obligations list.\n\n"
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.286959468,
+          "prompt_tokens": 1452,
+          "prompt_time": 0.03441765,
+          "completion_tokens": 985,
+          "completion_time": 1.186315841,
+          "total_tokens": 2437,
+          "total_time": 1.220733491,
+          "completion_tokens_details": {
+            "reasoning_tokens": 839
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_a5e2698f4b",
+        "x_groq": {
+          "id": "req_01mb8tf5xme31sjtqatm3fxtkw",
+          "seed": 888027900
+        },
+        "service_tier": "on_demand"
+      }
+    },
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-17c64364-3e3b-42a2-b88c-188feaa9d7c8",
+        "object": "chat.completion",
+        "created": 1798813787,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"repairs\":[{\"index\":0,\"action\":\"PROVIDE\"}]}",
+              "reasoning": "We need to output repairs JSON. Only one candidate index 0, field to correct is action. Need to map \"include\" to allowed action. The clause: \"NICE shall include in its property policies a waiver of subrogation clause...\" The verb \"include\" is not in list. Closest? Possibly \"PROVIDE\" (to include something in policies) or \"ESTABLISH\". \"Include\" could be \"PROVIDE\" or \"ESTABLISH\". The list includes \"PROVIDE\" and \"ESTABLISH\". Which is closer? \"Include in its property policies a waiver\" means to incorporate the waiver into policies. That is akin to \"ESTABLISH\" (establish a clause) or \"PROVIDE\". I'd choose \"PROVIDE\" as providing a clause. But \"ESTABLISH\" could be establishing a clause. The instruction: choose verb closest in meaning. I'd pick \"PROVIDE\". So action = \"PROVIDE\". No other fields to correct. So output:\n\n{\n \"repairs\": [\n   {\"index\":0, \"action\":\"PROVIDE\"}\n ]\n}\n\nMake sure JSON compact, no extra spaces? It's okay."
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.156314595,
+          "prompt_tokens": 1788,
+          "prompt_time": 0.040800776,
+          "completion_tokens": 270,
+          "completion_time": 0.358294987,
+          "total_tokens": 2058,
+          "total_time": 0.399095763,
+          "completion_tokens_details": {
+            "reasoning_tokens": 245
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_461d711d19",
+        "x_groq": {
+          "id": "req_01mb8tg8qbegc8m7d0m1n3cnc3",
+          "seed": 1102923778
+        },
+        "service_tier": "on_demand"
+      }
+    }
+  ]
+}

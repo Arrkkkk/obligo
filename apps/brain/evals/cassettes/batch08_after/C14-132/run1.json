@@ -1,0 +1,51 @@
+{
+  "segment_id": "C14-132",
+  "run": 1,
+  "recorded_at": "2027-01-01T14:33:35+00:00",
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_version": "v3",
+  "segment_sha256": "0224ddac4bb8ed06d25491cb2152cc3b74e9da1928bbb82f8af16c15b7cc37e8",
+  "guideline_version": "v0.68",
+  "responses": [
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-dcd6d29d-6b1e-4771-bbbd-6a63dcf935c2",
+        "object": "chat.completion",
+        "created": 1798814014,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"obligations\":[{\"span_text\":\"Upon termination of this Agreement, Contractor shall return any such information to NICE notwithstanding the provisions of Section 10.6. above.\",\"modality\":\"MUST\",\"obligor_alias\":\"Contractor\",\"obligee_alias\":\"NICE\",\"action\":\"RETURN\",\"object_class\":\"information\",\"object_raw_text\":\"any such information\",\"temporal_raw\":\"Upon termination of this Agreement\",\"condition_raws\":[],\"confidence\":0.95}]}",
+              "reasoning": "We need to extract obligations. The segment contains two sentences:\n\n1. \"Upon termination of this Agreement for any reason whatsoever, without derogating from the generality of the aforesaid, NICE shall be entitled to receive from Contractor, at no charge, subject to the confidentiality obligations hereunder and Contractor's Proprietary Information, all information, know-how, samples, documentation and data, in any form or medium, in connection with the Manufacturing Outsourcing Services, whether prepared by NICE or by Contractor, and all NICE Proprietary Information which is in the possession of Contractor or anyone on its behalf, including its Permitted Subcontractors.\"\n\nThis is an entitlement, not a duty. \"shall be entitled to receive\" is a right, not an obligation. The obligation is perhaps on Contractor to provide? The clause says NICE shall be entitled to receive from Contractor... That implies Contractor must provide? The language \"shall be entitled to receive\" is a right, not a duty. But we could interpret as an obligation on Contractor to deliver the information. However the clause does not explicitly say Contractor shall deliver; it says NICE shall be entitled to receive. The obligation is not explicit. Might not count as an obligation.\n\n2. \"Upon termination of this Agreement, Contractor shall return any such information to NICE notwithstanding the provisions of Section 10.6. above.\"\n\nThis is an obligation: Contractor shall return any such information to NICE. So we extract that.\n\nWe need to include leading clause \"Upon termination of this Agreement,\" as part of span_text because it's a temporal clause.\n\nNow fill fields:\n\nspan_text: \"Upon termination of this Agreement, Contractor shall return any such information to NICE notwithstanding the provisions of Section 10.6. above.\"\n\nCheck punctuation: original: \"Upon termination of this Agreement, Contractor shall return any such information to NICE notwithstanding the provisions of Section 10.6. above.\"\n\nYes.\n\nmodality: MUST (shall)\n\nobligor_alias: \"Contractor\"\n\nobligee_alias: \"NICE\"\n\naction: RETURN\n\nobject_class: maybe \"information\" or \"proprietary_information\". Use \"information\". object_raw_text: \"any such information\"\n\ntemporal_raw: \"Upon termination of this Agreement\"\n\ncondition_raws: none (empty list). No \"if\" clause.\n\nconfidence: maybe 0.95.\n\nCheck that temporal_raw is substring of span_text: yes.\n\nAll fields are substrings.\n\nReturn JSON.\n\n"
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.287952296,
+          "prompt_tokens": 1557,
+          "prompt_time": 0.052642403,
+          "completion_tokens": 599,
+          "completion_time": 0.719487419,
+          "total_tokens": 2156,
+          "total_time": 0.772129822,
+          "completion_tokens_details": {
+            "reasoning_tokens": 494
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_fd94a72f1e",
+        "x_groq": {
+          "id": "req_01mb8tq69ze2vt7t03q7vvs616",
+          "seed": 1284181579
+        },
+        "service_tier": "on_demand"
+      }
+    }
+  ]
+}
