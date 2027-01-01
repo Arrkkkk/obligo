@@ -407,6 +407,18 @@ def score_segment_run(
     return scores, unexpected
 
 
+def unmapped_temporal_prediction_counts(runs: Sequence[SegmentRun]) -> tuple[int, dict[int, int]]:
+    """2027-01-01 (O3b): how many compiled, typechecked predictions carry
+    unmapped_temporal_raw, in total and per run number. Visibility only --
+    the scorer never reads the field."""
+    by_run: dict[int, int] = {}
+    for sr in runs:
+        n = sum(1 for ob in sr.typechecked
+                if getattr(ob, "unmapped_temporal_raw", None) is not None)
+        by_run[sr.run] = by_run.get(sr.run, 0) + n
+    return sum(by_run.values()), by_run
+
+
 def compile_success_not_criterion_1b(runs: Sequence[SegmentRun]) -> dict:
     """W5. Deliberately named so it cannot be quoted as criterion 1b by accident."""
     tc = sum(len(r.typechecked) for r in runs)
@@ -652,6 +664,8 @@ def run(*, model_id: str,
         },
     )
     rep.miss_kinds = miss_kinds
+    (rep.unmapped_temporal_predictions,
+     rep.unmapped_temporal_predictions_by_run) = unmapped_temporal_prediction_counts(all_runs)
 
     cassettes_by_segment = {
         sid: [cassette_mod.load(sid, r, root=cassette_root).responses for r in runs]

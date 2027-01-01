@@ -220,6 +220,12 @@ class Report:
     items: list[ItemReport] = field(default_factory=list)
     unscoreable_candidates: list[UnscoreableCandidate] = field(default_factory=list)
     vague_temporal_items: int = 0
+    # 2027-01-01 (O3b): compiled, typechecked PREDICTIONS carrying
+    # ast.Obligation.unmapped_temporal_raw -- a visibility count only, never
+    # scored. Always 0 under the legacy "quarantine" policy. Total, and per
+    # run number (run -> count over every segment replayed at that run).
+    unmapped_temporal_predictions: int = 0
+    unmapped_temporal_predictions_by_run: dict = field(default_factory=dict)
     unscoreable_items: int = 0
     provenance: dict = field(default_factory=dict)
     miss_kinds: dict = field(default_factory=dict)   # item_id -> per-run miss diagnosis
@@ -505,6 +511,11 @@ class Report:
             "",
             f"Items unstable across runs (§6):          {self.unstable_count}/{len(self.items)}",
             f"Items carrying a vague temporal (§15.4):  {self.vague_temporal_items}",
+            f"Predictions with unmapped_temporal_raw:   {self.unmapped_temporal_predictions}"
+            + (" (by run: " + ", ".join(
+                f"run{r}={n}" for r, n in sorted(self.unmapped_temporal_predictions_by_run.items()))
+               + ")" if self.unmapped_temporal_predictions_by_run else "")
+            + " -- visibility only, not scored",
             f"Unscoreable items (redacted_clause):      {self.unscoreable_items}",
             "",
             "Per-tag counts -- NON-SUMMABLE (§9): one item may carry several, so these",
