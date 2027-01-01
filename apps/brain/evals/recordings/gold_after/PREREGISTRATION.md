@@ -97,3 +97,10 @@ As in the template: the last green CI figure plus tests added minus tests remove
 - **Ruling 1: settings accepted as pre-registered.** `MAX_FATAL_SEGMENTS` 5; the mixed-stamp exemptions at each segment's existing gold stamp (`C04-117` v0.48, `C11-094` v0.28, `C14-076` v0.28, `E02-006` v0.64); 8 sessions by stamp (cu12 precedent); cap 234.
 - **Ruling 2: offline copy step.** Of the 64 byte-copied cassettes, 9 have a guideline stamp that matches only some items (3) or no item (6). These 9 are COPIED AND DISCLOSED under the F16 rule: not refused and not re-recorded. The gold scope stays the 26 segments in §1.
 - No approval token exists for this pass; it gets its own token in a later approval commit.
+
+## Clarification (2027-01-02): no-resume is per session
+
+- For this 8-session pass, no-resume applies PER SESSION. A live start of session N is refused if session N's own segments already hold cassettes in `cassettes/gold_after`, or if the ledger already has a `sessionN-*` entry or spend for session N. Other sessions' cassettes and ledger spend do not refuse it.
+- The pass-wide cap arithmetic is unchanged: the effective cap is the minimum of session N's sub-cap remaining and the pass cap (234) remaining.
+- The change (`guard_no_resume` in `run_recording.py`) was made before any live call of this pass.
+- The reviewer's plan and mock runs (plan, session 1, session 8) were clean and are unaffected; the mock path does not reach this guard.

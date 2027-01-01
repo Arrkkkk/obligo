@@ -247,13 +247,13 @@ def test_marker_mismatch_refuses(rr, tmp_path, payload):
 def test_foreign_cassette_and_no_resume(rr, tmp_path):
     root, led = tmp_path / "root", tmp_path / "_spend_gold_after.json"
     (root / "C04-117").mkdir(parents=True)
-    rr.guard_no_resume(SEGS, root=root, ledger_path=led)
+    rr.guard_no_resume(SEGS, 1, root=root, ledger_path=led)
     (root / "C04-117" / "run1.json").write_text(json.dumps({
         "guideline_version": "v0.41", "prompt_version": "v3", "model_id": rr.MODEL_ID}))
     with pytest.raises(SystemExit, match="foreign cassette"):
         rr.guard_foreign_cassettes(["C04-117"], "v0.48", root=root)
     with pytest.raises(SystemExit, match="1 cassette"):
-        rr.guard_no_resume(SEGS, root=root, ledger_path=led)
+        rr.guard_no_resume(SEGS, 1, root=root, ledger_path=led)
 
 
 def test_ledger_is_this_passs_own(rr, tmp_path):
@@ -276,3 +276,45 @@ def test_effective_cap(rr, sub, prior, spent, want):
 def test_new_test_reads_no_corpus_or_batch08():
     src = pathlib.Path(__file__).read_text()
     assert ("batch" + "08/") not in src and ("import " + "corpus") not in src
+
+
+# 2027-01-02: no-resume is per session for this 8-session pass (offline, tmp_path only).
+def _write_ledger(rr, path, sessions, used):
+    path.write_text(json.dumps({"pass": rr.PASS_NAME, "pass_cap": rr.PASS_CAP,
+                                "pass_calls_used": used, "sessions": sessions}))
+
+
+def _fake_cassettes(root, segs):
+    for seg in segs:
+        (root / seg).mkdir(parents=True, exist_ok=True)
+        (root / seg / "run1.json").write_text("{}")
+
+
+def test_no_resume_session2_not_refused_by_session1(rr, tmp_path):
+    root, led = tmp_path / "root", tmp_path / "_spend_gold_after.json"
+    _fake_cassettes(root, rr.SESSIONS[0][2])
+    _write_ledger(rr, led, {"session1-attempt1": {"recording_calls": 20, "invocations": 18}}, 20)
+    rr.guard_no_resume(rr.SESSIONS[1][2], 2, root=root, ledger_path=led)
+
+
+def test_no_resume_session2_refused_by_own_ledger_entry(rr, tmp_path):
+    root, led = tmp_path / "root", tmp_path / "_spend_gold_after.json"
+    root.mkdir()
+    _write_ledger(rr, led, {"session2-attempt1": {"recording_calls": 0, "invocations": 0}}, 0)
+    with pytest.raises(SystemExit, match="session 2: 0 cassette"):
+        rr.guard_no_resume(rr.SESSIONS[1][2], 2, root=root, ledger_path=led)
+
+
+def test_no_resume_session2_refused_by_own_cassettes(rr, tmp_path):
+    root, led = tmp_path / "root", tmp_path / "_spend_gold_after.json"
+    _fake_cassettes(root, rr.SESSIONS[1][2][:1])
+    with pytest.raises(SystemExit, match="session 2: 1 cassette"):
+        rr.guard_no_resume(rr.SESSIONS[1][2], 2, root=root, ledger_path=led)
+
+
+def test_no_resume_session1_refused_after_own_ledger_entry(rr, tmp_path):
+    root, led = tmp_path / "root", tmp_path / "_spend_gold_after.json"
+    root.mkdir()
+    _write_ledger(rr, led, {"session1-attempt1": {"recording_calls": 5, "invocations": 1}}, 5)
+    with pytest.raises(SystemExit, match="session 1: 0 cassette.*5 call"):
+        rr.guard_no_resume(rr.SESSIONS[0][2], 1, root=root, ledger_path=led)

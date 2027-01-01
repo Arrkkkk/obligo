@@ -349,19 +349,22 @@ def write_marker(root: pathlib.Path | None = None,
     return marker
 
 
-def guard_no_resume(segs: list[str], root: pathlib.Path | None = None,
+def guard_no_resume(segs: list[str], n: int, root: pathlib.Path | None = None,
                     ledger_path: pathlib.Path | None = None) -> None:
-    """2026-12-31 no-resume ruling: a halted pass is never continued under the same
-    token. A live start refuses if the root already holds a cassette for a scope
-    segment, or if the ledger records any invocation or any spend."""
+    """2026-12-31 no-resume ruling, applied PER SESSION (2027-01-02): a halted
+    session is never continued under the same token. A live start of session `n`
+    refuses if the root already holds a cassette for one of this session's own
+    segments, or if the ledger already has an entry or spend for session `n`.
+    Other sessions' cassettes and ledger spend do not refuse."""
     root = ROOT_GOLD_AFTER if root is None else root
-    led = load_ledger(SPEND_FILE if ledger_path is None else ledger_path)
+    path = SPEND_FILE if ledger_path is None else ledger_path
+    led = load_ledger(path)
     n_cas = sum(len(list((root / seg).glob("run*.json"))) for seg in segs)
-    n_inv = len(led["sessions"])
-    used = int(led["pass_calls_used"])
+    n_inv = len([k for k in led["sessions"] if k.startswith(f"session{n}-")])
+    used = prior_spend_this_session(n, path)
     if n_cas or n_inv or used > 0:
-        raise SystemExit(f"REFUSING LIVE (no resume): {n_cas} cassette(s) in root, "
-                         f"{n_inv} ledger invocation(s), {used} call(s) used")
+        raise SystemExit(f"REFUSING LIVE (no resume): session {n}: {n_cas} cassette(s) "
+                         f"in root, {n_inv} ledger invocation(s), {used} call(s) used")
 
 
 _HEADER = ("segment_id", "run", "model_id", "prompt_version", "segment_sha256",
@@ -467,7 +470,7 @@ def record_session(n: int, live: bool) -> int:
         guard_root()
         guard_after_root_no_mock()
         guard_foreign_cassettes(segs, ver)
-        guard_no_resume(segs)
+        guard_no_resume(segs, n)
         spent, prior = load_spend(), prior_spend_this_session(n)
     else:
         spent, prior = 0, 0
