@@ -72,3 +72,12 @@ As in the template's §9: the last green CI figure plus tests added minus tests 
 - the recorder `apps/brain/evals/recordings/batch08_after/run_recording.py` (a later commit);
 - the reviewer's mock-pipeline run in their own terminal;
 - the reviewer's live approval and the token line.
+
+## Approval 2027-01-01
+
+- **Approved:** ONE live session for this pass, session 1 of `recordings/batch08_after`: 6 segments × 3 runs = 18 runs, policy `"flag"`, cap 54, worst case 62 charged calls, at `openai/gpt-oss-120b`, prompt `v3`, guideline v0.68.
+- Approved by the reviewer; the live run is executed by the reviewer in his own terminal; approval covers this pass only. The gold after-change pass needs its own approval and token.
+- **Cassette root:** `apps/brain/evals/cassettes/batch08_after/` only. No resume: a halted or partial pass is not continued under this token.
+- **The token** below is fresh. The baseline token is consumed and never reused. It is not a secret; it only makes an accidental live start impossible.
+
+APPROVAL_TOKEN: B8-AFTER-20270101

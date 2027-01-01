@@ -87,10 +87,14 @@ def test_halt_messages_offer_no_resume(rr):
     assert "resume only on explicit reviewer approval" not in src.lower()
 
 
-def test_preregistration_has_zero_token_lines():
-    # 2027-01-01: zero lines until the approval commit, which must update this test.
+def test_preregistration_has_exactly_the_approved_token_line(rr):
+    # 2027-01-01 approval commit: exactly one line, the fresh token.
     text = (REC / "PREREGISTRATION.md").read_text()
-    assert [ln for ln in text.splitlines() if ln.startswith("APPROVAL_TOKEN")] == []
+    lines = [ln for ln in text.splitlines() if ln.startswith("APPROVAL_TOKEN")]
+    assert lines == ["APPROVAL_TOKEN: B8-AFTER-20270101"]
+    token = rr.read_approval_token()
+    assert token == "B8-AFTER-20270101"
+    assert token != "PENDING" and token != "B8-BASELINE-20261231"
 
 
 def test_live_gate_refuses_zero_token_lines(rr, tmp_path):
