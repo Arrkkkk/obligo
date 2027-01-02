@@ -1173,3 +1173,9 @@ Rulings 1-3 (reviewer, 2027-01-01). (1) The gold after-change settings are accep
   - (4) OPEN: the recorder has no database connection retry (session 8: `OperationalError`, then `ProgrammingError`).
   - (5) The gold_after ledger understates spend by session 8's unledgered calls (about 34-35).
 - **2027-01-02 — CI note.** The hash-pin commit `1ecab07` (`tests/evals/test_batch08_after_pins.py`) was CI-dispatched by the reviewer from the GitHub UI after a gh 403 rate limit. ci-brain run 53157800513 on `1ecab07` concluded success.
+
+- **2027-01-02 — gold after-change recording committed and pinned.**
+  - Data commit `c5c239c`: 141 files, namely 139 cassettes (75 recorded of 78 target runs plus 64 byte-copied), the policy marker and the ledger, which is byte-unchanged.
+  - Pin commit `ccc2db6`: `tests/evals/test_gold_after_pins.py`, 4 tests.
+  - CI: ci-brain run 53311072394 on `ccc2db6`, conclusion success. Forecast 972 passed / 16 skipped; actual 972 passed / 16 skipped.
+  - No scoring yet.
