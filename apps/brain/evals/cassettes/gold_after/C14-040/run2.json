@@ -1,0 +1,97 @@
+{
+  "segment_id": "C14-040",
+  "run": 2,
+  "recorded_at": "2027-01-02T08:49:53+00:00",
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_version": "v3",
+  "segment_sha256": "2effa5883aade31c6730c90618fe1a17528a80ec5bf694fa1cd758d3e0c2f1ca",
+  "guideline_version": "v0.68",
+  "responses": [
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-0abf765a-b2eb-491e-8f63-271cde21402e",
+        "object": "chat.completion",
+        "created": 1798879758,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"obligations\":[{\"span_text\":\"NICE will purchase from Contractor inventory of Permitted Components not required (in whole or in part) according to the Forecast for the Quarter immediately following the time at which such inventory is reviewed as detailed below (hereinafter: the \\\"FIRST QUARTER\\\") as detailed below.\",\"modality\":\"MUST\",\"obligor_alias\":\"NICE\",\"obligee_alias\":\"Contractor\",\"action\":\"PURCHASE\",\"object_class\":\"inventory_permitted_components\",\"object_raw_text\":\"inventory of Permitted Components not required (in whole or in part) according to the Forecast for the Quarter immediately following the time at which such inventory is reviewed as detailed below (hereinafter: the \\\"FIRST QUARTER\\\")\",\"temporal_raw\":\"immediately following the time at which such inventory is reviewed\",\"condition_raws\":[],\"confidence\":0.9}]}",
+              "reasoning": "We need to extract obligations. The segment:\n\n\"NICE will purchase from Contractor inventory of Permitted Components not required (in whole or in part) according to the Forecast for the Quarter immediately following the time at which such inventory is reviewed as detailed below (hereinafter: the \"FIRST QUARTER\") as detailed below. The following terms shall have the definitions ascribed thereto:\"\n\nWe need to find obligations: \"NICE will purchase from Contractor inventory of Permitted Components not required ...\". This is an obligation? \"will purchase\" indicates a future action, likely a duty. Modality: MUST? The text says \"will purchase\". According to mapping, \"will\" is not a modal word; but we need to map to one of MUST, MUST_NOT, SHOULD, MAY. \"Will purchase\" is a definite future, but not necessarily a \"must\". However typical extraction may treat \"will\" as MUST (obligation). The guidelines: modality must be one of those four. We need to guess. I'd choose \"MUST\". Could also be \"SHOULD\". But \"will purchase\" is a commitment, so treat as MUST.\n\nObligor_alias: \"NICE\". Obligee_alias: \"Contractor\". Action: \"PURCHASE\". Object_class: maybe \"inventory_of_permitted_components\". object_raw_text: \"inventory of Permitted Components not required (in whole or in part) according to the Forecast for the Quarter immediately following the time at which such inventory is reviewed as detailed below (hereinafter: the \\\"FIRST QUARTER\\\")\". That's long. Need to include literal phrase naming object. Could be \"inventory of Permitted Components not required (in whole or in part) according to the Forecast for the Quarter immediately following the time at which such inventory is reviewed as detailed below (hereinafter: the \\\"FIRST QUARTER\\\")\". That's within span_text.\n\nTemporal_raw: maybe \"immediately following the time at which such inventory is reviewed\". That's part of phrase. Could be considered timing. It's a literal substring. So we can set temporal_raw to \"immediately following the time at which such inventory is reviewed\". Condition_raws: none? There is no \"if\". So empty list.\n\nNeed to ensure span_text includes the whole sentence. The sentence ends with period. So span_text: \"NICE will purchase from Contractor inventory of Permitted Components not required (in whole or in part) according to the Forecast for the Quarter immediately following the time at which such inventory is reviewed as detailed below (hereinafter: the \\\"FIRST QUARTER\\\") as detailed below.\"\n\nMake sure temporal_raw is substring of span_text. Yes.\n\nNow produce JSON with confidence maybe 0.9.\n\nCheck fields: obligor_alias exactly as appears: \"NICE\". obligee_alias: \"Contractor\". object_raw_text must be substring of span_text. We'll include the phrase after \"from Contractor\". That phrase includes \"inventory of Permitted Components not required (in whole or in part) according to the Forecast for the Quarter immediately following the time at which such inventory is reviewed as detailed below (hereinafter: the \\\"FIRST QUARTER\\\")\". That's okay.\n\nAction: \"PURCHASE\". object_class: maybe \"inventory_permitted_components\". Use snake_case.\n\nNow produce JSON."
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.27808957,
+          "prompt_tokens": 1480,
+          "prompt_time": 0.005946278,
+          "completion_tokens": 862,
+          "completion_time": 1.107977805,
+          "total_tokens": 2342,
+          "total_time": 1.113924083,
+          "prompt_tokens_details": {
+            "cached_tokens": 1280
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 674
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_b122d113d3",
+        "x_groq": {
+          "id": "req_01mbasdgctevvsfszm0ky9266v",
+          "seed": 154547945
+        },
+        "service_tier": "on_demand"
+      }
+    },
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-f91185b8-f7fa-41bb-9afa-c90238c75b99",
+        "object": "chat.completion",
+        "created": 1798879792,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"repairs\":[{\"index\":0,\"action\":\"PROCURE\"}]}",
+              "reasoning": "We need to produce JSON repairs. Only one candidate index 0, field to correct is action. Must map to allowed verb list. The clause: \"NICE will purchase from Contractor inventory of Permitted Components not required ...\". The verb \"purchase\" is not in list. Closest? Options include \"PROCURE\" (which is similar to purchase). So action should be \"PROCURE\". Also modality is currently \"MUST\". The clause uses \"will purchase\". According to mapping, \"will\" -> MUST. So modality is fine, no need to correct. Only action field needed.\n\nWe must output JSON with repairs array containing object with index 0, action \"PROCURE\". Only include corrected fields; omit others. So:\n\n{\n \"repairs\": [\n   {\"index\":0, \"action\":\"PROCURE\"}\n ]\n}\n\nCheck format: compact JSON, no extra spaces? It's okay.\n\nReturn exactly that."
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.282514164,
+          "prompt_tokens": 1851,
+          "prompt_time": 0.020853533,
+          "completion_tokens": 211,
+          "completion_time": 0.300219726,
+          "total_tokens": 2062,
+          "total_time": 0.321073259,
+          "prompt_tokens_details": {
+            "cached_tokens": 1024
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 187
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_0fc10cd6f0",
+        "x_groq": {
+          "id": "req_01mbasek5we0r8nr66ftah3jpq",
+          "seed": 867869907
+        },
+        "service_tier": "on_demand"
+      }
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "segment_id": "E03-022",
+  "run": 1,
+  "recorded_at": "2027-01-02T08:09:27+00:00",
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_version": "v3",
+  "segment_sha256": "186d813ab23cba4e1b1004c9283369452b08862f0d5cb553660dd394c89ec187",
+  "guideline_version": "v0.65",
+  "responses": [
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-d497048c-8978-4aea-bbe9-f97b89c44b55",
+        "object": "chat.completion",
+        "created": 1798877307,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"obligations\":[{\"span_text\":\"As soon as reasonably practicable after the Effective Date, the Parties shall agree to the terms and conditions of a quality agreement (the \u201cQuality Agreement\u201d) setting forth in detail the quality assurance arrangements and procedures for the Manufacture of the Product, which Quality Agreement shall be incorporated herein by reference.\",\"modality\":\"MUST\",\"obligor_alias\":\"the Parties\",\"obligee_alias\":\"\",\"action\":\"AGREE\",\"object_class\":\"quality_agreement\",\"object_raw_text\":\"the terms and conditions of a quality agreement\",\"temporal_raw\":\"As soon as reasonably practicable after the Effective Date\",\"condition_raws\":[],\"confidence\":0.9},{\"span_text\":\"For clarity, the Parties shall agree to the terms and conditions of (a) the Quality 5 \\u200b Agreement for the Product for Development use as soon as reasonably practicable after the Effective Date\",\"modality\":\"MUST\",\"obligor_alias\":\"the Parties\",\"obligee_alias\":\"\",\"action\":\"AGREE\",\"object_class\":\"quality_agreement\",\"object_raw_text\":\"the Quality 5 \\u200b Agreement for the Product for Development use\",\"temporal_raw\":\"as soon as reasonably practicable after the Effective Date\",\"condition_raws\":[],\"confidence\":0.9},{\"span_text\":\"For clarity, the Parties shall agree to the terms and conditions of (b) the Quality Agreement for the Product for Commercial uses, if different than the Quality Agreement specified in subsection (a), as soon as reasonably practicable after the first MAA for the Product is submitted in the Kissei Territory\",\"modality\":\"MUST\",\"obligor_alias\":\"the Parties\",\"obligee_alias\":\"\",\"action\":\"AGREE\",\"object_class\":\"quality_agreement\",\"object_raw_text\":\"the Quality Agreement for the Product for Commercial uses\",\"temporal_raw\":\"as soon as reasonably practicable after the first MAA for the Product is submitted in the Kissei Territory\",\"condition_raws\":[\"if different than the Quality Agreement specified in subsection (a)\"],\"confidence\":0.9},{\"span_text\":\"the Quality Agreement may be amended if mutually agreed by the Parties\",\"modality\":\"MAY\",\"obligor_alias\":\"the Quality Agreement\",\"obligee_alias\":\"\",\"action\":\"AMEND\",\"object_class\":\"quality_agreement\",\"object_raw_text\":\"the Quality Agreement\",\"temporal_raw\":null,\"condition_raws\":[\"if mutually agreed by the Parties\"],\"confidence\":0.9}]}",
+              "reasoning": "We need to extract obligations. Read segment.\n\nText:\n\n\"2.6Quality Agreement. As soon as reasonably practicable after the Effective Date, the Parties shall agree to the terms and conditions of a quality agreement (the \u201cQuality Agreement\u201d) setting forth in detail the quality assurance arrangements and procedures for the Manufacture of the Product, which Quality Agreement shall be incorporated herein by reference. For clarity, the Parties shall agree to the terms and conditions of (a) the Quality 5 \u200b Agreement for the Product for Development use as soon as reasonably practicable after the Effective Date, and (b) the Quality Agreement for the Product for Commercial uses, if different than the Quality Agreement specified in subsection (a), as soon as reasonably practicable after the first MAA for the Product is submitted in the Kissei Territory; provided that the Quality Agreement may\u00a0be amended if mutually agreed by the Parties. To the extent that the terms of this Supply Agreement and those of the Quality Agreement are in conflict, the terms of this Supply Agreement shall control except with respect to quality issues, which shall be governed by the Quality Agreement. For clarity, if there are any financial terms in the Quality Agreement that are in conflict with this Supply Agreement, this Supply Agreement shall control with respect to such financial terms.\"\n\nWe need to find obligations: sentences with duty, prohibition, permission, expectation.\n\nPotential obligations:\n\n1. \"As soon as reasonably practicable after the Effective Date, the Parties shall agree to the terms and conditions of a quality agreement (the \u201cQuality Agreement\u201d) setting forth in detail the quality assurance arrangements and procedures for the Manufacture of the Product, which Quality Agreement shall be incorporated herein by reference.\"\n\nObligation: Parties shall agree to the terms and conditions of a quality agreement. Modality: MUST? \"shall\" indicates MUST. Obligor: the Parties. Obligee: not explicit; maybe each other? Could be mutual. But we need obligee_alias exactly as appears. The clause doesn't specify a party to whom they owe. Could be omitted? The schema expects obligee_alias field; we must provide literal string from span_text. If none, maybe empty string? In example they left obligee_alias empty when not present. So we can set \"\".\n\nAction: AGREE (verb). Object_class: quality_agreement? object_raw_text: \"the terms and conditions of a quality agreement\". Temporal_raw: \"As soon as reasonably practicable after the Effective Date\". Condition_raws: none.\n\nCheck that temporal_raw is substring of span_text. Yes.\n\n2. Next: \"For clarity, the Parties shall agree to the terms and conditions of (a) the Quality 5 \u200b Agreement for the Product for Development use as soon as reasonably practicable after the Effective Date, and (b) the Quality Agreement for the Product for Commercial uses, if different than the Quality Agreement specified in subsection (a), as soon as reasonably practicable after the first MAA for the Product is submitted in the Kissei Territory; provided that the Quality Agreement may be amended if mutually agreed by the Parties.\"\n\nObligations: Parties shall agree to the terms and conditions of (a)... and (b)... So same \"shall agree\". Also there is a permission: \"provided that the Quality Agreement may be amended if mutually agreed by the Parties.\" That's a permission (MAY). Obligor: the Quality Agreement? Actually \"the Quality Agreement may be amended if mutually agreed by the Parties.\" The subject is \"the Quality Agreement\". So obligor is \"the Quality Agreement\". Obligee? Not explicit; maybe the Parties? But the clause says \"if mutually agreed by the Parties\". The amendment is allowed if parties agree. Not a duty. It's a permission. So we can capture that as an obligation: \"the Quality Agreement may be amended if mutually agreed by the Parties\". Modality: MAY. Obligor_alias: \"the Quality Agreement\". Obligee_alias: maybe \"\" (none). Action: AMEND. Object_class: quality_agreement. object_raw_text: \"the Quality Agreement\". Temporal_raw: null. condition_raws: [\"if mutually agreed by the Parties\"] (must be literal). Ensure substring present: yes.\n\nBut also the \"shall agree\" obligations have temporal clauses: for (a) \"as soon as reasonably practicable after the Effective Date\". For (b) \"as soon as reasonably practicable after the first MAA for the Product is submitted in the Kissei Territory\". Also condition: \"if different than the Quality Agreement specified in subsection (a)\". So we could create two obligations: one for (a) and one for (b). Or combine? Probably separate.\n\nLet's extract:\n\nObligation A: \"For clarity, the Parties shall agree to the terms and conditions of (a) the Quality 5 \u200b Agreement for the Product for Development use as soon as reasonably practicable after the Effective Date\". Span_text must include leading clause \"For clarity, the Parties shall agree to the terms and conditions of (a) the Quality 5 \u200b Agreement for the Product for Development use as soon as reasonably practicable after the Effective Date\". Include that entire phrase. Modality MUST. Obligor: \"the Parties\". Obligee: \"\" (none). Action: AGREE. Object_class: quality_agreement. object_raw_text: \"the Quality 5 \u200b Agreement for the Product for Development use\". Temporal_raw: \"as soon as reasonably practicable after the Effective Date\". Condition_raws: [].\n\nObligation B: \"and (b) the Quality Agreement for the Product for Commercial uses, if different than the Quality Agreement specified in subsection (a), as soon as reasonably practicable after the first MAA for the Product is submitted in the Kissei Territory\". But need to include leading clause? The clause is part of same sentence. Could capture as separate span: \"the Parties shall agree to the terms and conditions of (b) the Quality Agreement for the Product for Commercial uses, if different than the Quality Agreement specified in subsection (a), as soon as reasonably practicable after the first MAA for the Product is submitted in the Kissei Territory\". Include \"For clarity, \" maybe not needed but okay. Let's include \"For clarity, the Parties shall agree to the terms and conditions of (b) the Quality Agreement for the Product for Commercial uses, if different than the Quality Agreement specified in subsection (a), as soon as reasonably practicable after the first MAA for the Product is submitted in the Kissei Territory\". Modality MUST. Obligor: \"the Parties\". Obligee: \"\". Action: AGREE. Object_class: quality_agreement. object_raw_text: \"the Quality Agreement for the Product for Commercial uses\". Temporal_raw: \"as soon as reasonably practicable after the first MAA for the Product is submitted in the Kissei Territory\". Condition_raws: [\"if different than the Quality Agreement specified in subsection (a)\"].\n\n3. Next: \"To the extent that the terms of this Supply Agreement and those of the Quality Agreement are in conflict, the terms of this Supply Agreement shall control except with respect to quality issues, which shall be governed by the Quality Agreement.\"\n\nThis is a rule, not an obligation? It says \"shall control\" and \"shall be governed\". That's a statement of control, not a duty to act. Might be considered an obligation? It's a provision about precedence. Could be considered an obligation that the Supply Agreement controls. But it's not a duty to do something. Probably not an obligation.\n\n4. Next: \"For clarity, if there are any financial terms in the Quality Agreement that are in conflict with this Supply Agreement, this Supply Agreement shall control with respect to such financial terms.\"\n\nAgain a rule, not a duty.\n\nThus obligations: 4 candidates: first general agree, two specific agree, amendment permission.\n\nCheck each span includes temporal/condition substrings.\n\nNow produce JSON with confidence maybe 0.9 each.\n\nMake sure JSON compact.\n\nLet's craft.\n\n"
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.319057679,
+          "prompt_tokens": 1659,
+          "prompt_time": 0.082198409,
+          "completion_tokens": 2136,
+          "completion_time": 2.416778866,
+          "total_tokens": 3795,
+          "total_time": 2.498977275,
+          "completion_tokens_details": {
+            "reasoning_tokens": 1628
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_ad87e22184",
+        "x_groq": {
+          "id": "req_01mbaq2nneeheakvsa9m1kccxp",
+          "seed": 1384959388
+        },
+        "service_tier": "on_demand"
+      }
+    },
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-2a503e0b-2a6c-483f-a99b-ddd3188f597c",
+        "object": "chat.completion",
+        "created": 1798877365,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"repairs\":[{\"index\":0,\"action\":\"NEGOTIATE\"},{\"index\":1,\"action\":\"NEGOTIATE\"},{\"index\":2,\"action\":\"NEGOTIATE\"}]}",
+              "reasoning": "We need to produce repairs JSON with corrected fields for each candidate where action is invalid. We must map to allowed action list.\n\nWe have three candidates:\n\nIndex 0: action \"AGREE\". Need to choose closest verb from list. The clause: \"the Parties shall agree to the terms and conditions of a quality agreement\". The verb \"agree\" is about reaching agreement, maybe \"NEGOTIATE\" or \"COMMIT\"? Among list, \"NEGOTIATE\" is close to \"agree\". Could also be \"COMPLY\" but not. I'd pick \"NEGOTIATE\". Modality is already \"MUST\" correct. object_class is \"quality_agreement\" fine. No need to change other fields. Only action field to correct.\n\nIndex 1: similar \"shall agree\". Use same mapping: \"NEGOTIATE\". So action corrected to NEGOTIATE.\n\nIndex 2: action \"AMEND\". Clause: \"the Quality Agreement may be amended if mutually agreed by the Parties\". The verb \"amend\" is about modifying the agreement. Closest in list maybe \"UPDATE\"? Not present. Could be \"EXECUTE\"? Not. \"PROVIDE\"? No. \"COMPLY\"? No. \"ESTABLISH\"? No. \"FINALIZE\"? No. \"NEGOTIATE\"? Not exactly. \"REVISE\" not present. \"AMEND\" could map to \"REVISE\" but not in list. Maybe \"EXECUTE\" (to carry out amendment) but not ideal. \"PROVIDE\" also not. \"COMPLY\" not. \"ENSURE\". Hmm. Could use \"COMPLY\" but the clause is about ability to amend, not compliance. Could use \"NEGOTIATE\" as amendment requires agreement. But the action is \"amend\". Among list, \"NEGOTIATE\" is about reaching agreement, could be appropriate. Or \"ESTABLISH\" maybe establishing amendment. I'd choose \"NEGOTIATE\" as best fit.\n\nCheck modality: \"MAY\" is correct mapping to MAY (since \"may be amended\").\n\nThus we will output repairs for indices 0,1,2 with corrected action.\n\nWe must include only fields we are correcting. So each repair object includes index and action.\n\nJSON format: {\"repairs\":[{\"index\":0,\"action\":\"NEGOTIATE\"},{\"index\":1,\"action\":\"NEGOTIATE\"},{\"index\":2,\"action\":\"NEGOTIATE\"}]}\n\nMake sure no extra spaces? Compact JSON.\n\nCheck that action values are uppercase and in list. NEGOTIATE is allowed.\n\nReturn that."
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.305985338,
+          "prompt_tokens": 2741,
+          "prompt_time": 0.06462755,
+          "completion_tokens": 570,
+          "completion_time": 0.840749394,
+          "total_tokens": 3311,
+          "total_time": 0.905376944,
+          "completion_tokens_details": {
+            "reasoning_tokens": 525
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_fee8ec7290",
+        "x_groq": {
+          "id": "req_01mbaq4g96ec0atnnr3h32dsxk",
+          "seed": 1727526670
+        },
+        "service_tier": "on_demand"
+      }
+    }
+  ]
+}

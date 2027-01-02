@@ -1,0 +1,51 @@
+{
+  "segment_id": "C13-041",
+  "run": 2,
+  "recorded_at": "2027-01-01T21:27:20+00:00",
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_version": "v3",
+  "segment_sha256": "b940f5d55b11acd886bf3f107b63e40c7f2ea0dcc2f52c3848c88372f926a29e",
+  "guideline_version": "v0.41",
+  "responses": [
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-d6d15f17-e60e-4f57-a3f3-274fa80395a7",
+        "object": "chat.completion",
+        "created": 1798838839,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"obligations\":[{\"span_text\":\"(b) Either party shall have the right to terminate this Agreement effective upon written notice to the other party in the event the non-notifying party becomes insolvent or makes an assignment for the benefit of creditors, or in the event bankruptcy or insolvency proceedings are instituted against the non-notifying party or on the non-notifying party's behalf.\",\"modality\":\"MAY\",\"obligor_alias\":\"Either party\",\"obligee_alias\":\"the other party\",\"action\":\"TERMINATE\",\"object_class\":\"agreement_termination\",\"object_raw_text\":\"this Agreement\",\"temporal_raw\":\"effective upon written notice\",\"condition_raws\":[\"in the event the non-notifying party becomes insolvent or makes an assignment for the benefit of creditors\",\"in the event bankruptcy or insolvency proceedings are instituted against the non-notifying party or on the non-notifying party's behalf\"],\"confidence\":0.9}]}",
+              "reasoning": "We need to extract obligations. The segment: \"(b) Either party shall have the right to terminate this Agreement effective upon written notice to the other party in the event the non-notifying party becomes insolvent or makes an assignment for the benefit of creditors, or in the event bankruptcy or insolvency proceedings are instituted against the non-notifying party or on the non-notifying party's behalf.\"\n\nWe need to identify obligations: This is a permission: \"Either party shall have the right to terminate...\" That's a MAY? Actually \"shall have the right to\" indicates permission, not mandatory. Modality likely \"MAY\". The obligor is \"Either party\". The obligee is \"the other party\". Action: TERMINATE. Object: \"this Agreement\". object_class maybe \"agreement_termination\". object_raw_text: \"this Agreement\". Temporal: \"effective upon written notice\". That's a timing phrase. Include literal substring. Condition: \"in the event the non-notifying party becomes insolvent or makes an assignment for the benefit of creditors, or in the event bankruptcy or insolvency proceedings are instituted against the non-notifying party or on the non-notifying party's behalf.\" That's a conditional phrase starting with \"in the event\". Could be split into two condition_raws? The rule: list of literal \"if\"-type conditional phrases. \"in the event ...\" qualifies. Could include the whole condition phrase. Might be two separate conditions separated by \"or\". Could treat as one combined condition phrase. Simpler: include the whole condition clause as one entry.\n\nWe must ensure span_text includes leading clause if any. The whole sentence is the span. Include the \"(b)\"? Probably include it as part of text. The span_text should be exactly as in segment: \"(b) Either party shall have the right to terminate this Agreement effective upon written notice to the other party in the event the non-notifying party becomes insolvent or makes an assignment for the benefit of creditors, or in the event bankruptcy or insolvency proceedings are instituted against the non-notifying party or on the non-notifying party's behalf.\"\n\nMake sure temporal_raw is substring: \"effective upon written notice\". Yes present.\n\nCondition_raws: we need literal substring(s). Could include \"in the event the non-notifying party becomes insolvent or makes an assignment for the benefit of creditors\" and \"in the event bankruptcy or insolvency proceedings are instituted against the non-notifying party or on the non-notifying party's behalf\". Both are substrings. Provide list of two strings.\n\nCheck that each condition substring appears in span_text exactly. Yes.\n\nNow produce JSON with confidence maybe 0.9.\n\nReturn {\"obligations\": [ ... ]}. Ensure compact JSON, no spaces except needed.\n\nLet's craft.\n\n"
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.277149933,
+          "prompt_tokens": 1471,
+          "prompt_time": 0.035397526,
+          "completion_tokens": 758,
+          "completion_time": 0.89068461,
+          "total_tokens": 2229,
+          "total_time": 0.926082136,
+          "completion_tokens_details": {
+            "reasoning_tokens": 560
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_99ca07f5c3",
+        "x_groq": {
+          "id": "req_01mb9jcryjek4r0ab8p7sxg2cp",
+          "seed": 1914553222
+        },
+        "service_tier": "on_demand"
+      }
+    }
+  ]
+}

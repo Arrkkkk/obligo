@@ -1,0 +1,94 @@
+{
+  "segment_id": "E07-010",
+  "run": 2,
+  "recorded_at": "2027-01-01T21:02:06+00:00",
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_version": "v3",
+  "segment_sha256": "96fceeae0df7b7ce7fad0b2540c6869bebe3bb3517e660989b8f14d2784c6526",
+  "guideline_version": "v0.28",
+  "responses": [
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-9a638347-8c7a-4824-912e-74872e5fe619",
+        "object": "chat.completion",
+        "created": 1798837266,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"obligations\":[{\"span_text\":\"As requested by Client, and upon reasonable notice and approval by TIBCO, TIBCO shall maintain personnel at any of the Covered Sites.\",\"modality\":\"MUST\",\"obligor_alias\":\"TIBCO\",\"obligee_alias\":\"Client\",\"action\":\"MAINTAIN\",\"object_class\":\"personnel\",\"object_raw_text\":\"personnel\",\"temporal_raw\":null,\"condition_raws\":[\"As requested by Client\",\"upon reasonable notice and approval by TIBCO\"],\"confidence\":0.9},{\"span_text\":\"On-site personnel will perform ongoing system administration, monitoring, reconfiguration and tuning, problem diagnosis, and resolution, and interfacing with Client personnel on production system issues, to the extent possible during normal business hours.\",\"modality\":\"MUST\",\"obligor_alias\":\"On-site personnel\",\"obligee_alias\":\"\",\"action\":\"PERFORM\",\"object_class\":\"system_administration\",\"object_raw_text\":\"system administration, monitoring, reconfiguration and tuning, problem diagnosis, and resolution, and interfacing with Client personnel on production system issues\",\"temporal_raw\":\"during normal business hours\",\"condition_raws\":[],\"confidence\":0.9},{\"span_text\":\"These personnel shall also be responsible for the installation of new TIBCO software releases on the production system and the distribution of documentation updates.\",\"modality\":\"MUST\",\"obligor_alias\":\"These personnel\",\"obligee_alias\":\"\",\"action\":\"INSTALL\",\"object_class\":\"software_releases\",\"object_raw_text\":\"the installation of new TIBCO software releases on the production system\",\"temporal_raw\":null,\"condition_raws\":[],\"confidence\":0.9}]}",
+              "reasoning": "We need to extract obligations. Read segment:\n\n\"As requested by Client, and upon reasonable notice and approval by TIBCO, TIBCO shall maintain personnel at any of the Covered Sites. On-site personnel will perform ongoing -------------------------------------------------------------------------------- 98-9-14 TIBCO Maintenance Agreement Page 3 CONFIDENTIAL INFORMATION system administration, monitoring, reconfiguration and tuning, problem diagnosis, and resolution, and interfacing with Client personnel on production system issues, to the extent possible during normal business hours. These personnel shall also be responsible for the installation of new TIBCO software releases on the production system and the distribution of documentation updates.\"\n\nWe need to find obligations.\n\nFirst sentence: \"As requested by Client, and upon reasonable notice and approval by TIBCO, TIBCO shall maintain personnel at any of the Covered Sites.\"\n\nObligation: TIBCO shall maintain personnel at any of the Covered Sites. Modality: MUST? \"shall\" indicates must. So modality MUST. Obligor_alias \"TIBCO\". Obligee_alias \"Client\"? The clause says \"As requested by Client\". The obligation is to maintain personnel, presumably for Client. The obligee is not explicitly mentioned in the clause; but \"as requested by Client\" indicates the request is from Client, but the obligation is to maintain personnel. The party to whom the duty is owed could be Client. The text includes \"Client\". So we can set obligee_alias \"Client\". Action: MAINTAIN. Object_class: personnel? maybe \"personnel\". object_raw_text: \"personnel\". Temporal_raw: none. Condition_raws: maybe \"As requested by Client, and upon reasonable notice and approval by TIBCO\". That's a leading clause with conditions. The condition phrase includes \"upon reasonable notice and approval by TIBCO\". That's a condition. Also \"As requested by Client\". So condition_raws list should include those literal substrings. Must be literal substrings of span_text. So we need to include them in span_text. The span_text currently is \"As requested by Client, and upon reasonable notice and approval by TIBCO, TIBCO shall maintain personnel at any of the Covered Sites.\" That includes both condition phrases. So condition_raws can be [\"As requested by Client\", \"upon reasonable notice and approval by TIBCO\"]? The phrase \"upon reasonable notice and approval by TIBCO\" appears exactly. Yes. So include both.\n\nSecond sentence: \"On-site personnel will perform ongoing ... system administration, monitoring, reconfiguration and tuning, problem diagnosis, and resolution, and interfacing with Client personnel on production system issues, to the extent possible during normal business hours.\"\n\nObligation: On-site personnel will perform ongoing system administration, monitoring, reconfiguration and tuning, problem diagnosis, and resolution, and interfacing with Client personnel on production system issues, to the extent possible during normal business hours.\n\nModalities: \"will\" indicates expectation, maybe SHOULD? But \"will\" is more like a statement of fact, but in contracts \"shall\" is mandatory, \"will\" can be used as future but may be considered MUST. However guidelines: modality must be one of MUST, MUST_NOT, SHOULD, MAY. \"will perform\" likely indicates obligation, could be MUST. But \"will\" is not \"shall\". Might be considered SHOULD? I'd lean to SHOULD? But typical extraction: \"shall\" => MUST, \"may\" => MAY, \"must not\" => MUST_NOT, \"should\" => SHOULD. \"will\" ambiguous. I'd choose SHOULD? However \"will perform\" could be considered a commitment, maybe MUST. The guidelines: \"your best guess\". I'd choose MUST because it's a commitment to perform. Let's decide MUST.\n\nObligor_alias: \"On-site personnel\". Obligee_alias: maybe \"Client\"? The clause mentions \"interfacing with Client personnel\". The obligation is to perform tasks, not necessarily owed to Client. Could be to the client. But not explicit. Might leave obligee empty? The schema expects a string; can be empty. In example they left empty. So we can set obligee_alias \"\".\n\nAction: PERFORM? Or maybe \"PERFORM\". object_class: \"system_administration\" maybe but we need short label. Could be \"system_administration\". object_raw_text: the list of tasks: \"system administration, monitoring, reconfiguration and tuning, problem diagnosis, and resolution, and interfacing with Client personnel on production system issues\". That's long. Must be literal substring. Could pick \"system administration, monitoring, reconfiguration and tuning, problem diagnosis, and resolution, and interfacing with Client personnel on production system issues\". That's okay.\n\nTemporal_raw: \"during normal business hours\". That's literal substring. Condition_raws: none.\n\nThird sentence: \"These personnel shall also be responsible for the installation of new TIBCO software releases on the production system and the distribution of documentation updates.\"\n\nObligation: These personnel shall also be responsible for the installation of new TIBCO software releases on the production system and the distribution of documentation updates.\n\nModalities: \"shall\" => MUST. Obligor_alias: \"These personnel\". Obligee_alias: maybe none. Action: INSTALL? Actually \"shall also be responsible for the installation ... and the distribution\". Could be \"INSTALL\" and \"DISTRIBUTE\". But we need one action. Could choose \"INSTALL\". object_class: \"software_releases\" maybe. object_raw_text: \"the installation of new TIBCO software releases on the production system\". Temporal_raw: none. Condition_raws: none.\n\nBut note that the clause includes two objects: installation and distribution. Could treat as one combined object. We'll pick the first.\n\nNow ensure each span_text includes any condition phrases referenced. For first, we have condition_raws that are substrings of span_text. Good.\n\nSecond: no condition.\n\nThird: no condition.\n\nNow produce JSON with obligations list.\n\nNeed confidence values? Not required but example includes confidence. Not required by spec? The spec didn't mention confidence field, but examples include it. The shape described earlier includes confidence. The initial description of output format includes confidence? In first example they had confidence. In second example they also had confidence. So we should include confidence field. Provide a numeric between 0 and 1. We'll assign 0.9 for each.\n\nNow construct JSON compact.\n\nCheck each field.\n\nFirst obligation:\n\nspan_text: \"As requested by Client, and upon reasonable notice and approval by TIBCO, TIBCO shall maintain personnel at any of the Covered Sites.\"\n\nmodality: \"MUST\"\n\nobligor_alias: \"TIBCO\"\n\nobligee_alias: \"Client\"\n\naction: \"MAINTAIN\"\n\nobject_class: \"personnel\"\n\nobject_raw_text: \"personnel\"\n\ntemporal_raw: null\n\ncondition_raws: [\"As requested by Client\", \"upon reasonable notice and approval by TIBCO\"]\n\nconfidence: 0.9\n\nSecond:\n\nspan_text: \"On-site personnel will perform ongoing system administration, monitoring, reconfiguration and tuning, problem diagnosis, and resolution, and interfacing with Client personnel on production system issues, to the extent possible during normal business hours.\"\n\nmodality: \"MUST\" (or SHOULD). Choose \"MUST\".\n\nobligor_alias: \"On-site personnel\"\n\nobligee_alias: \"\" (empty string)\n\naction: \"PERFORM\"\n\nobject_class: \"system_administration\"\n\nobject_raw_text: \"system administration, monitoring, reconfiguration and tuning, problem diagnosis, and resolution, and interfacing with Client personnel on production system issues\"\n\ntemporal_raw: \"during normal business hours\"\n\ncondition_raws: []\n\nconfidence: 0.9\n\nThird:\n\nspan_text: \"These personnel shall also be responsible for the installation of new TIBCO software releases on the production system and the distribution of documentation updates.\"\n\nmodality: \"MUST\"\n\nobligor_alias: \"These personnel\"\n\nobligee_alias: \"\" (empty)\n\naction: \"INSTALL\"\n\nobject_class: \"software_releases\"\n\nobject_raw_text: \"the installation of new TIBCO software releases on the production system\"\n\ntemporal_raw: null\n\ncondition_raws: []\n\nconfidence: 0.9\n\nCheck that object_raw_text is literal substring. Yes.\n\nNow produce JSON."
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.051864611,
+          "prompt_tokens": 1528,
+          "prompt_time": 0.034897716,
+          "completion_tokens": 2038,
+          "completion_time": 2.356907591,
+          "total_tokens": 3566,
+          "total_time": 2.391805307,
+          "completion_tokens_details": {
+            "reasoning_tokens": 1694
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_aa6c5e9d8f",
+        "x_groq": {
+          "id": "req_01mb9gwr4yeqfvzcnyhazd7jfr",
+          "seed": 507935906
+        },
+        "service_tier": "on_demand"
+      }
+    },
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-50706c14-23c1-4e0c-9411-0f9859127a35",
+        "object": "chat.completion",
+        "created": 1798837324,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"repairs\":[{\"index\":0,\"action\":\"PROVIDE\"}]}",
+              "reasoning": "We need to produce JSON repairs. Only one candidate index 0, field to correct: action. Need to map \"installation of new TIBCO software releases\" to a verb from list. Closest is \"PROVIDE\" or \"DELIVER\" or \"INSTALL\" not in list. Could be \"PROVIDE\" (to provide software releases) or \"DELIVER\". The clause: \"shall also be responsible for the installation of new TIBCO software releases on the production system and the distribution of documentation updates.\" The action could be \"PROVIDE\" (install) or \"DELIVER\". Distribution of documentation updates maybe \"PROVIDE\". Choose \"PROVIDE\". Modality already correct (MUST). No other fields to correct. So output repair with index 0, action \"PROVIDE\". No other fields. JSON: {\"repairs\":[{\"index\":0,\"action\":\"PROVIDE\"}]}. Ensure compact."
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.050417428,
+          "prompt_tokens": 1818,
+          "prompt_time": 0.032156402,
+          "completion_tokens": 220,
+          "completion_time": 0.281875917,
+          "total_tokens": 2038,
+          "total_time": 0.314032319,
+          "prompt_tokens_details": {
+            "cached_tokens": 1024
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 195
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_28a29178df",
+        "x_groq": {
+          "id": "req_01mb9gyjr1e69vj1sj7z9c3ccc",
+          "seed": 90632290
+        },
+        "service_tier": "on_demand"
+      }
+    }
+  ]
+}

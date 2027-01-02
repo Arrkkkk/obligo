@@ -1,0 +1,94 @@
+{
+  "segment_id": "C20-005",
+  "run": 1,
+  "recorded_at": "2027-01-02T08:41:55+00:00",
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_version": "v3",
+  "segment_sha256": "e0b5118a2bc9f63eadff3fc4d0b1c94d704cfc1c73c69d31a741497a3d1cfaa5",
+  "guideline_version": "v0.68",
+  "responses": [
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-bcbecf6b-477f-48fe-beec-5d298503cf9b",
+        "object": "chat.completion",
+        "created": 1798879256,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"obligations\":[{\"span_text\":\"a) For the first sixty (60) minutes of Downtime during Normal Business Hours or the first four (4) hours of Downtime outside of Normal Business Hours (\\\"Initial Downtime\\\"), eGain will credit Customer's account for one (1) day of service.\",\"modality\":\"MUST\",\"obligor_alias\":\"eGain\",\"obligee_alias\":\"Customer\",\"action\":\"CREDIT\",\"object_class\":\"service_credit\",\"object_raw_text\":\"Customer's account\",\"temporal_raw\":\"For the first sixty (60) minutes of Downtime during Normal Business Hours or the first four (4) hours of Downtime outside of Normal Business Hours (\\\"Initial Downtime\\\")\",\"condition_raws\":[],\"confidence\":0.95}]}",
+              "reasoning": "We need to extract obligations. The segment: \"a) For the first sixty (60) minutes of Downtime during Normal Business Hours or the first four (4) hours of Downtime outside of Normal Business Hours (\"Initial Downtime\"), eGain will credit Customer's account for one (1) day of service.\"\n\nWe need to identify obligation: eGain will credit Customer's account for one day of service. Modality? \"will\" indicates a future obligation, likely MUST. In contracts, \"will\" often is a promise = must. So modality = MUST.\n\nObligor_alias: \"eGain\". Obligee_alias: \"Customer\". Action: CREDIT. Object_class: maybe \"service_credit\". object_raw_text: \"Customer's account for one (1) day of service\" or maybe \"Customer's account\". The object is the credit to account. Could be \"Customer's account\". We'll include that phrase.\n\nTemporal_raw: The leading clause includes \"For the first sixty (60) minutes of Downtime during Normal Business Hours or the first four (4) hours of Downtime outside of Normal Business Hours (\"Initial Downtime\")\". That's a condition of when the credit applies, not a deadline. It's a temporal condition. Should be captured as condition_raws? It's a \"for the first ...\". It's not an \"if\". Condition_raws expects \"if\"-type conditional phrases. This is not \"if\". So we may leave condition_raws empty, and temporal_raw maybe null because it's not a deadline but a scope. However we could treat that as temporal_raw: \"For the first sixty (60) minutes of Downtime during Normal Business Hours or the first four (4) hours of Downtime outside of Normal Business Hours (\"Initial Downtime\")\". That's a literal substring. It's part of span_text. The rule: temporal_raw is literal deadline or timing phrase. This qualifies as timing phrase. So we can set temporal_raw to that phrase.\n\nBut need to ensure span_text includes that phrase. So span_text should be the whole sentence: \"a) For the first sixty (60) minutes of Downtime during Normal Business Hours or the first four (4) hours of Downtime outside of Normal Business Hours (\"Initial Downtime\"), eGain will credit Customer's account for one (1) day of service.\"\n\nMake sure includes leading clause. Yes.\n\nNow fields:\n\nspan_text: exactly as in segment, including leading \"a) \" maybe. The segment includes \"a) \" at start. Should we include? Yes, it's part of the clause. So include exactly.\n\nmodality: \"MUST\". (We guess)\n\nobligor_alias: \"eGain\". Must be literal substring of span_text. Yes.\n\nobligee_alias: \"Customer\". In span_text appears as \"Customer's\". The substring \"Customer\" appears within \"Customer's\". That's okay. The alias must be exactly as appears. \"Customer\" appears as part of \"Customer's\". That's fine.\n\naction: \"CREDIT\". Uppercase.\n\nobject_class: maybe \"service_credit\". Lowercase snake_case.\n\nobject_raw_text: \"Customer's account\". That's literal substring.\n\ntemporal_raw: \"For the first sixty (60) minutes of Downtime during Normal Business Hours or the first four (4) hours of Downtime outside of Normal Business Hours (\\\"Initial Downtime\\\")\". Must match exactly substring. Include quotes escaped? In JSON string, need to escape double quotes. The phrase includes parentheses and quotes. In original text: (\"Initial Downtime\") with double quotes inside parentheses. So we need to include that exactly. In JSON string, we need to escape inner double quotes with backslash.\n\ncondition_raws: empty list.\n\nconfidence: we need to include confidence field? The example includes confidence. The spec didn't mention confidence explicitly but examples have it. The shape described earlier didn't include confidence, but examples include it. The instruction says \"respond with a single JSON object of exactly this shape (illustrative values shown, always return real data or an empty list): {\"obligations\": [{... \"confidence\": 0.9}]}\". So we should include confidence field. Provide a numeric confidence, maybe 0.95.\n\nNow ensure JSON compact, no extra spaces beyond needed.\n\nConstruct JSON:\n\n{\n\"obligations\":[\n{\n\"span_text\":\"a) For the first sixty (60) minutes of Downtime during Normal Business Hours or the first four (4) hours of Downtime outside of Normal Business Hours (\\\"Initial Downtime\\\"), eGain will credit Customer's account for one (1) day of service.\",\n\"modality\":\"MUST\",\n\"obligor_alias\":\"eGain\",\n\"obligee_alias\":\"Customer\",\n\"action\":\"CREDIT\",\n\"object_class\":\"service_credit\",\n\"object_raw_text\":\"Customer's account\",\n\"temporal_raw\":\"For the first sixty (60) minutes of Downtime during Normal Business Hours or the first four (4) hours of Downtime outside of Normal Business Hours (\\\"Initial Downtime\\\")\",\n\"condition_raws\":[],\n\"confidence\":0.95\n}\n]\n}\n\nCheck that all substrings are present in span_text.\n\n- temporal_raw substring appears exactly? In span_text after \"a) \" there is \"For the first sixty (60) minutes of Downtime during Normal Business Hours or the first four (4) hours of Downtime outside of Normal Business Hours (\\\"Initial Downtime\\\"),\". Yes includes same phrase up to before the comma. Our temporal_raw ends without comma. That's okay; substring still present.\n\n- object_raw_text \"Customer's account\" appears in span_text: \"... eGain will credit Customer's account for ...\". Yes.\n\n- obligor_alias \"eGain\" appears.\n\n- obligee_alias \"Customer\" appears as part of \"Customer's\". That's substring.\n\nAll good.\n\nReturn JSON."
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.158973969,
+          "prompt_tokens": 1465,
+          "prompt_time": 0.00540578,
+          "completion_tokens": 1369,
+          "completion_time": 1.812594577,
+          "total_tokens": 2834,
+          "total_time": 1.8180003569999998,
+          "prompt_tokens_details": {
+            "cached_tokens": 1280
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 1201
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_f78e8edd60",
+        "x_groq": {
+          "id": "req_01mbary5mte9zaej7xgbyn0452",
+          "seed": 1033243747
+        },
+        "service_tier": "on_demand"
+      }
+    },
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-45780f05-9f7b-47c3-9a7c-5dd0cfdb61c2",
+        "object": "chat.completion",
+        "created": 1798879314,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"repairs\":[{\"index\":0,\"action\":\"PROVIDE\"}]}",
+              "reasoning": "We need to produce JSON repairs. Only one candidate index 0, field to correct is action. Must choose an action from list that best matches \"credit\". The clause: \"eGain will credit Customer's account for one day of service.\" This is providing a credit, maybe \"PROVIDE\" (to provide a credit). Could also be \"PAY\" (pay credit). The best is PROVIDE (provide a credit). So action = PROVIDE.\n\nWe also need to include only corrected fields. So output:\n\n{\n \"repairs\": [\n   {\"index\":0, \"action\":\"PROVIDE\"}\n ]\n}\n\nCheck format: fields to correct only action. No other fields. Ensure JSON compact.\n\n"
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.275674922,
+          "prompt_tokens": 1806,
+          "prompt_time": 0.0420192,
+          "completion_tokens": 169,
+          "completion_time": 0.230306097,
+          "total_tokens": 1975,
+          "total_time": 0.272325297,
+          "completion_tokens_details": {
+            "reasoning_tokens": 144
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_6a7ff1cbf7",
+        "x_groq": {
+          "id": "req_01mbas007mert9zptgwf7nzq47",
+          "seed": 1976480294
+        },
+        "service_tier": "on_demand"
+      }
+    }
+  ]
+}

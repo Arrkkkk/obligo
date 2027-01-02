@@ -1,0 +1,94 @@
+{
+  "segment_id": "C14-044",
+  "run": 1,
+  "recorded_at": "2027-01-01T21:22:58+00:00",
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_version": "v3",
+  "segment_sha256": "99d29dff0e8d9b22df7eb7dae62d88162f155a2e8622fc1c3a665cad163a8067",
+  "guideline_version": "v0.41",
+  "responses": [
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-17f866a2-952a-4ca3-81d5-76dc92a3179c",
+        "object": "chat.completion",
+        "created": 1798838517,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"obligations\":[{\"span_text\":\"NICE may, at its discretion, reschedule delivery of units of Products for which a PO has already been issued, by shortening the Due Date, without any implication.\",\"modality\":\"MAY\",\"obligor_alias\":\"NICE\",\"obligee_alias\":\"\",\"action\":\"RESCHEDULE\",\"object_class\":\"delivery\",\"object_raw_text\":\"delivery of units of Products\",\"temporal_raw\":null,\"condition_raws\":[],\"confidence\":0.9},{\"span_text\":\"Contractor will perform its best reasonable commercial efforts to complete such rescheduled Products at the new requested Due Date.\",\"modality\":\"MUST\",\"obligor_alias\":\"Contractor\",\"obligee_alias\":\"\",\"action\":\"PERFORM\",\"object_class\":\"rescheduled_products\",\"object_raw_text\":\"such rescheduled Products\",\"temporal_raw\":\"at the new requested Due Date\",\"condition_raws\":[],\"confidence\":0.9}]}",
+              "reasoning": "We need to extract obligations. Let's read segment:\n\n\"3.6. RESCHEDULING OF RELEASED ORDERS. NICE may, at its discretion, reschedule delivery of units of Products for which a PO has already been issued, by shortening the Due Date, without any implication. In this respect, Contractor is aware that by the last three weeks of every calendar Quarter, a high level of flexibility is required to meet NICE' end of Quarter requirements. Contractor will perform its best reasonable commercial efforts to complete such rescheduled Products at the new requested Due Date. All such rescheduling shall be performed by sending Contractor a written request for rescheduling.\"\n\nWe need to find obligations: sentences that impose duty, prohibition, permission, expectation.\n\nPotential obligations:\n\n1. \"NICE may, at its discretion, reschedule delivery of units of Products for which a PO has already been issued, by shortening the Due Date, without any implication.\" This is a permission (MAY) for NICE. It's not an obligation, it's a permission. But may be considered an allowed action, not a duty. The instruction says obligations include duty, prohibition, permission, expectation. So permission counts as obligation? It says \"obligation-bearing clauses\" includes duty, prohibition, permission, or expectation. So \"NICE may ... reschedule delivery\" is a permission, so we can include it as modality MAY, obligor NICE, obligee maybe none? The clause doesn't specify a obligee. Could be to itself. Usually obligee is the party to whom the duty is owed. For permission, maybe no obligee. But we need to fill obligee_alias field; if none, maybe empty string. The example shows empty string for obligee_alias. So we can set obligee_alias \"\".\n\nAction: RESCHEDULE (verb). object_class maybe \"delivery\". object_raw_text \"delivery of units of Products\". temporal_raw maybe none. condition_raws none.\n\n2. \"Contractor is aware that by the last three weeks of every calendar Quarter, a high level of flexibility is required to meet NICE' end of Quarter requirements.\" This is a statement of awareness, not an obligation. Might be expectation? \"is aware that\" not an obligation.\n\n3. \"Contractor will perform its best reasonable commercial efforts to complete such rescheduled Products at the new requested Due Date.\" This is an expectation/obligation: Contractor will perform ... to complete ... So modality MUST? \"will\" indicates future intent, but not necessarily \"must\". Could be \"SHOULD\"? The phrase \"will perform its best reasonable commercial efforts\" suggests an obligation, but the modality is maybe \"MUST\". However we must choose from MUST, MUST_NOT, SHOULD, MAY. \"will\" is not explicit \"shall\". The phrase \"will perform\" could be considered a commitment, but not a deontic \"shall\". The guidelines: we guess modality. I'd choose \"MUST\" maybe. But could be \"SHOULD\". I'd go with \"MUST\" as strong.\n\nObligor: Contractor. Obligee: maybe none? It's to itself? Could be to NICE? Not explicit. Could be to \"NICE\". The clause says \"Contractor will perform ... to complete such rescheduled Products at the new requested Due Date.\" It's an obligation to complete the products, presumably for NICE. But not explicit. Might leave obligee empty.\n\nAction: COMPLETE (or PERFORM). The governing verb maybe \"PERFORM\". object_class: \"rescheduled_products\". object_raw_text: \"such rescheduled Products\". temporal_raw: \"at the new requested Due Date\". That's a timing phrase. Include as literal substring.\n\nCondition_raws: none.\n\n4. \"All such rescheduling shall be performed by sending Contractor a written request for rescheduling.\" This is an obligation: \"shall be performed by sending Contractor a written request for rescheduling.\" Who is obligated? The subject is \"All such rescheduling\". That's not a party. The clause says the rescheduling shall be performed by sending Contractor a written request. So the party performing is presumably NICE? Actually earlier \"NICE may ... reschedule\". So the rescheduling action is performed by sending Contractor a request. So the obligor is NICE? Not explicit. Could be \"NICE\". The clause doesn't mention NICE explicitly, but the context suggests the party that initiates rescheduling is NICE. However the clause's subject is \"All such rescheduling\". Not a party. Might be ambiguous. Might skip this as not a clear party.\n\nBetter to include only clear obligations.\n\nThus we have two obligations: the permission for NICE, and the commitment for Contractor.\n\nCheck each span_text includes any leading clause for temporal/condition.\n\nFirst: \"NICE may, at its discretion, reschedule delivery of units of Products for which a PO has already been issued, by shortening the Due Date, without any implication.\"\n\nTemporal_raw none. Condition_raws none.\n\nSecond: \"Contractor will perform its best reasonable commercial efforts to complete such rescheduled Products at the new requested Due Date.\"\n\nTemporal_raw \"at the new requested Due Date\" is substring. Good.\n\nNow produce JSON.\n\nNeed confidence field? Example includes confidence. Not required? The spec didn't mention confidence but examples include. The shape includes confidence. Should we include? The spec didn't require but examples have it. Safer to include confidence numeric.\n\nWe'll include confidence 0.9 for each.\n\nNow produce JSON compact.\n\n"
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.280131028,
+          "prompt_tokens": 1526,
+          "prompt_time": 0.006710694,
+          "completion_tokens": 1305,
+          "completion_time": 1.7913971960000001,
+          "total_tokens": 2831,
+          "total_time": 1.79810789,
+          "prompt_tokens_details": {
+            "cached_tokens": 1280
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 1109
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_0fc10cd6f0",
+        "x_groq": {
+          "id": "req_01mb9j2y03e5ys6exbaxh5fhmq",
+          "seed": 1563967212
+        },
+        "service_tier": "on_demand"
+      }
+    },
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-e3ee6731-9a32-4d79-9a96-e89d0e1c8eee",
+        "object": "chat.completion",
+        "created": 1798838577,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"repairs\":[{\"index\":0,\"action\":\"EXECUTE\"},{\"index\":1,\"action\":\"DELIVER\"}]}",
+              "reasoning": "We need to produce repairs JSON with corrected fields.\n\nWe have two candidates.\n\nCandidate 0: action \"RESCHEDULE\" not allowed. Need to map to allowed verb. The clause: \"NICE may, at its discretion, reschedule delivery of units of Products...\" The governing verb is \"reschedule\". Among allowed actions, which is closest? Possibly \"PROVIDE\"? Not really. \"RESCHEDULE\" is about changing schedule. Could map to \"REPORT\"? No. \"EXECUTE\"? Not. \"COOPERATE\"? No. \"COMPLY\"? No. \"ENSURE\"? Could be \"ENSURE\" the rescheduling? But the action is the party performing rescheduling. Maybe \"PROVIDE\" (provide a new schedule). However we must choose from list. The instruction: choose verb closest in meaning to clause's governing verb. For \"reschedule\", maybe \"PROCURE\"? No. \"NEGOTIATE\"? Not. \"REVISE\"? Not in list. \"REPORT\"? Not. \"EXECUTE\"? Could be executing a reschedule. \"ENSURE\"? Not. \"COOPERATE\"? Not.\n\nWe might consider \"PROVIDE\" as providing a new delivery date. But the clause says NICE may reschedule delivery. The action is \"RESCHEDULE\". Among list, \"EXECUTE\" could be generic for performing an action. \"EXECUTE\" is close to \"perform\". Could be \"EXECUTE\". Let's think: \"NICE may ... reschedule delivery\". That's an action of changing schedule. \"EXECUTE\" is generic. Might be acceptable.\n\nWe need to ensure we are not inventing semantics incorrectly. The instruction says choose the listed verb closest in meaning. If none fits, omit candidate entirely. Is there any verb that fits better? \"PROCURE\" is to obtain. Not. \"REVISE\" not present. \"NEGOTIATE\" is about discussing. Not. \"REPORT\" is about informing. Not. \"PROVIDE\" is about giving. Not. \"ENSURE\" is about making sure. Not. \"EXECUTE\" is about carrying out. That seems plausible.\n\nThus for candidate 0, we set action to \"EXECUTE\". Modality remains \"MAY\". No other fields need correction. So we output index 0 with action \"EXECUTE\". Also object_class remains \"delivery\". That's fine.\n\nCandidate 1: action \"PERFORM\" not allowed. Clause: \"Contractor will perform its best reasonable commercial efforts to complete such rescheduled Products at the new requested Due Date.\" The governing verb is \"perform\" but meaning is to \"complete\" the products. The action could be \"DELIVER\" (deliver the products). Or \"PROVIDE\". Or \"COMPLY\". The clause says \"complete such rescheduled Products\". That is delivering them. So \"DELIVER\" seems appropriate. Choose \"DELIVER\". Modality is \"MUST\". object_class remains \"rescheduled_products\". temporal_raw is \"at the new requested Due Date\". The diagnostic didn't ask to correct temporal_raw, only action. So we keep temporal_raw unchanged (no need to output). We only output corrected fields.\n\nThus produce JSON:\n\n{\n \"repairs\": [\n   {\"index\":0, \"action\":\"EXECUTE\"},\n   {\"index\":1, \"action\":\"DELIVER\"}\n ]\n}\n\nCheck format: need to include only fields being corrected. So each object includes index and corrected field(s). No extra fields.\n\nReturn compact JSON.\n\n"
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.27761304,
+          "prompt_tokens": 2182,
+          "prompt_time": 0.05044594,
+          "completion_tokens": 744,
+          "completion_time": 1.044442477,
+          "total_tokens": 2926,
+          "total_time": 1.094888417,
+          "completion_tokens_details": {
+            "reasoning_tokens": 711
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_f5a72866e5",
+        "x_groq": {
+          "id": "req_01mb9j4rmcemhtnds79w38xsgz",
+          "seed": 711716030
+        },
+        "service_tier": "on_demand"
+      }
+    }
+  ]
+}

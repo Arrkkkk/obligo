@@ -1,0 +1,91 @@
+{
+  "segment_id": "C14-076",
+  "run": 1,
+  "recorded_at": "2027-01-01T20:49:44+00:00",
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_version": "v3",
+  "segment_sha256": "b8f749157104358c4f282a361904c1d9d0f009b1975983fd3d0c500ad67dbbd5",
+  "guideline_version": "v0.28",
+  "responses": [
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-db5b10d4-cd50-4399-accb-1c3e01acc976",
+        "object": "chat.completion",
+        "created": 1798836525,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"obligations\":[{\"span_text\":\"Each party shall deduct such taxes from the payments due to the other party hereunder as required by law including withholding taxes (unless an exemption is provided)\",\"modality\":\"MUST\",\"obligor_alias\":\"Each party\",\"obligee_alias\":\"the other party\",\"action\":\"DEDUCT\",\"object_class\":\"taxes\",\"object_raw_text\":\"such taxes\",\"temporal_raw\":null,\"condition_raws\":[],\"confidence\":0.95},{\"span_text\":\"Each party shall deduct such taxes from the payments due to the other party hereunder as required by law including withholding taxes (unless an exemption is provided), and shall promptly furnish such other party with appropriate tax receipts\",\"modality\":\"MUST\",\"obligor_alias\":\"Each party\",\"obligee_alias\":\"such other party\",\"action\":\"FURNISH\",\"object_class\":\"tax_receipts\",\"object_raw_text\":\"appropriate tax receipts\",\"temporal_raw\":null,\"condition_raws\":[],\"confidence\":0.94},{\"span_text\":\"Each party will be solely responsible for any and all taxes imposed thereon, including, without limitation, all income taxes, sales taxes, goods and services taxes\",\"modality\":\"MUST\",\"obligor_alias\":\"Each party\",\"obligee_alias\":\"\",\"action\":\"BE\",\"object_class\":\"taxes\",\"object_raw_text\":\"any and all taxes imposed thereon, including, without limitation, all income taxes, sales taxes, goods and services taxes\",\"temporal_raw\":null,\"condition_raws\":[],\"confidence\":0.93}]}",
+              "reasoning": "We need to extract obligations. Let's read segment:\n\n\"8.5. TAXES. Each party shall deduct such taxes from the payments due to the other party hereunder as required by law including withholding taxes (unless an exemption is provided), and shall promptly furnish such other party with appropriate tax receipts. Each party will be solely responsible for any and all taxes imposed thereon, including, without limitation, all income taxes, sales taxes, goods and services taxes. Israel value added tax shall be added, if applicable, to all amounts payable hereunder and will be paid against submission of appropriate tax invoices.\"\n\nWe need to find obligations: sentences with duty, prohibition, permission, expectation.\n\nFirst sentence: \"Each party shall deduct such taxes from the payments due to the other party hereunder as required by law including withholding taxes (unless an exemption is provided), and shall promptly furnish such other party with appropriate tax receipts.\"\n\nObligation: \"Each party shall deduct such taxes from the payments due to the other party hereunder as required by law including withholding taxes (unless an exemption is provided), and shall promptly furnish such other party with appropriate tax receipts.\"\n\nWe may split into two obligations: deduct taxes, furnish receipts. But they are combined with \"and\". Could treat as one clause with two actions. But we need separate candidate per obligation? Could produce two candidates: one for deduct taxes, one for furnish receipts. However the span_text must be exact substring containing the obligation. For each, we need to include leading clause if any. Here no leading clause. So we can have two separate spans: maybe \"Each party shall deduct such taxes from the payments due to the other party hereunder as required by law including withholding taxes (unless an exemption is provided)\" and \"Each party shall promptly furnish such other party with appropriate tax receipts.\"\n\nBut note the original sentence includes both separated by \", and\". The first part ends before \", and\". The second part starts after \"and\". The second part includes \"shall promptly furnish such other party with appropriate tax receipts.\" That's fine.\n\nSecond sentence: \"Each party will be solely responsible for any and all taxes imposed thereon, including, without limitation, all income taxes, sales taxes, goods and services taxes.\"\n\nObligation: \"Each party will be solely responsible for any and all taxes imposed thereon, including, without limitation, all income taxes, sales taxes, goods and services taxes.\"\n\nModality: MUST? \"will be solely responsible\" is a statement of responsibility, not a duty to act, but it's an obligation. Could be \"MUST\". Usually \"shall\" is mandatory, \"will\" is future but can be considered \"MUST\". The guidelines: modality must be one of MUST, MUST_NOT, SHOULD, MAY. \"will be solely responsible\" expresses an obligation, likely MUST. We'll set modality \"MUST\". Obligor: \"Each party\". Obligee: none? It's about responsibility, not owed to another party. Could leave empty string. But spec expects obligee_alias exactly as appears. If none, maybe empty string. In example they left \"\" for obligee. So we can set \"\".\n\nAction: \"BE_RESPONSIBLE_FOR\"? But we need verb in upper case. Could be \"BE\". But maybe \"RESPONSIBLE_FOR\". The governing verb is \"be\". But we can choose \"BE\". However object_class: \"taxes\". object_raw_text: \"any and all taxes imposed thereon, including, without limitation, all income taxes, sales taxes, goods and services taxes\". That's long. Acceptable.\n\nTemporal_raw: none.\n\nCondition_raws: none.\n\nThird sentence: \"Israel value added tax shall be added, if applicable, to all amounts payable hereunder and will be paid against submission of appropriate tax invoices.\"\n\nObligation: \"Israel value added tax shall be added, if applicable, to all amounts payable hereunder\". Also \"and will be paid against submission of appropriate tax invoices.\" Could be two obligations: adding VAT, paying VAT. The subject is \"Israel value added tax\". Obligor? It's the tax itself? Actually it's a clause about amounts payable: the tax shall be added to amounts payable, and will be paid against submission of invoices. The obligor is likely the party paying (the payer). But the clause doesn't specify party. Could be \"the parties\". But not explicit. The phrase \"Israel value added tax shall be added, if applicable, to all amounts payable hereunder and will be paid against submission of appropriate tax invoices.\" The obligor is ambiguous. According to rule, obligor_alias must be exactly as appears in span_text. The only party mention is none. So we cannot assign obligor. Could leave empty string? But example had obligor alias required. Might be okay to leave empty string if not present. But maybe we should not extract because ambiguous. However it's still an obligation (must add tax). The obligor is the payer (the party making payments). Not explicit. Might be better to skip this clause due to missing party.\n\nBut we could treat \"Each party\" implied, but not in sentence. Not safe.\n\nThus we will extract two obligations from first sentence, and one from second sentence.\n\nNow fill fields.\n\nFirst obligation: deduct taxes.\n\nspan_text: \"Each party shall deduct such taxes from the payments due to the other party hereunder as required by law including withholding taxes (unless an exemption is provided)\". Must be exact substring. Let's verify original: \"Each party shall deduct such taxes from the payments due to the other party hereunder as required by law including withholding taxes (unless an exemption is provided), and shall promptly furnish such other party with appropriate tax receipts.\"\n\nSo the first part ends before the comma before \"and\". The substring includes the trailing comma? The comma is after the closing parenthesis. The substring we want should not include the comma? The comma is part of original text. The clause ends with \")\" then comma. The substring up to \")\" is fine. But we need exact substring. Let's capture up to \")\" (without comma). The original includes \", and\". So the substring before comma is \"... (unless an exemption is provided)\". That is exact.\n\nThus span_text = \"Each party shall deduct such taxes from the payments due to the other party hereunder as required by law including withholding taxes (unless an exemption is provided)\". Good.\n\nmodality: MUST (shall)\n\nobligor_alias: \"Each party\"\n\nobligee_alias: \"the other party\" appears as \"the other party\". In text: \"to the other party\". So phrase \"the other party\". We'll use that.\n\naction: \"DEDUCT\"\n\nobject_class: \"taxes\"\n\nobject_raw_text: \"such taxes\"\n\ntemporal_raw: null (no timing)\n\ncondition_raws: [] (no if clause; there is \"(unless an exemption is provided)\" which is a condition but it's in parentheses not \"if\". It's a conditional phrase but not \"if\". The rule says list of literal \"if\"-type conditional phrases. So none.\n\nSecond obligation: furnish receipts.\n\nspan_text: \"Each party shall promptly furnish such other party with appropriate tax receipts\". Need exact substring. In original: \"... and shall promptly furnish such other party with appropriate tax receipts.\" So after \"and \" the clause starts \"shall promptly furnish...\" but we need include obligor \"Each party\". The full clause is \"Each party shall promptly furnish such other party with appropriate tax receipts\". However original includes \"and shall promptly...\" preceded by \"and\". The phrase \"Each party\" is not repeated after \"and\". The original text: \"... and shall promptly furnish such other party with appropriate tax receipts.\" So the subject \"Each party\" is implied from earlier part. The exact substring containing \"Each party\" is not present. So we cannot have \"Each party\" in span_text if we only take after \"and\". To include obligor, we may need to include earlier part: \"Each party shall deduct ... and shall promptly furnish such other party with appropriate tax receipts\". That includes both obligations. But we want separate. Could we extract the combined clause as one span with two actions? Might be easier to keep combined as one obligation with action \"DEDUCT_AND_FURNISH\"? Not ideal.\n\nBetter to treat the second obligation as part of same sentence, but we can still have span_text that includes the whole sentence, and action maybe \"DEDUCT\" and \"FURNISH\"? The spec expects single action. Might be okay to have combined action \"FURNISH\". But we need obligor alias present. Since \"Each party\" appears earlier in same sentence, we can include the whole sentence as span_text, which includes both obligations. Then we could have two separate candidates each with same span_text? That would duplicate. But we could have one candidate for \"furnish\" with span_text being the whole sentence, but action \"FURNISH\". That would be okay because obligor appears earlier. The span_text must include leading clause establishing timing etc. It's okay to have longer span.\n\nThus for second obligation, span_text = \"Each party shall deduct such taxes from the payments due to the other party hereunder as required by law including withholding taxes (unless an exemption is provided), and shall promptly furnish such other party with appropriate tax receipts\". That's the whole sentence (without final period). That includes both obligations, but we focus on furnish. However object_raw_text would be \"appropriate tax receipts\". That's present.\n\nBut the verb \"shall promptly furnish\". So action \"FURNISH\". object_class \"tax_receipts\". object_raw_text \"appropriate tax receipts\". temporal_raw null. condition_raws [].\n\nBut the span_text includes the earlier part about deduct taxes, which is okay.\n\nAlternatively we could keep the same span_text as earlier but include \"and shall promptly furnish...\" part. That includes \"Each party\" earlier. So fine.\n\nThird obligation: responsibility.\n\nspan_text: \"Each party will be solely responsible for any and all taxes imposed thereon, including, without limitation, all income taxes, sales taxes, goods and services taxes\". Must be exact. Original includes period at end. We'll omit period.\n\nmodality: MUST (interpret as obligation)\n\nobligor_alias: \"Each party\"\n\nobligee_alias: \"\" (none)\n\naction: \"BE\" or \"RESPONSIBLE\". Choose \"BE\". But maybe \"RESPONSIBLE_FOR\". The governing verb is \"be\". We'll use \"BE\". object_class: \"taxes\". object_raw_text: \"any and all taxes imposed thereon, including, without limitation, all income taxes, sales taxes, goods and services taxes\". temporal_raw null. condition_raws [].\n\nNow produce JSON with confidence values. Provide confidence maybe 0.95.\n\nWe have three obligations.\n\nCheck each field substring existence.\n\nFirst: object_raw_text \"such taxes\" appears in span_text. Yes.\n\nSecond: object_raw_text \"appropriate tax receipts\" appears. Yes.\n\nThird: object_raw_text appears.\n\nTemporal_raw null okay.\n\nCondition_raws empty.\n\nNow produce JSON compact.\n\n"
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.287491318,
+          "prompt_tokens": 1520,
+          "prompt_time": 0.035388441,
+          "completion_tokens": 2577,
+          "completion_time": 3.353918321,
+          "total_tokens": 4097,
+          "total_time": 3.389306762,
+          "completion_tokens_details": {
+            "reasoning_tokens": 2253
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_a5e2698f4b",
+        "x_groq": {
+          "id": "req_01mb9g62zsexsrv11xv6sqgs4d",
+          "seed": 1386626074
+        },
+        "service_tier": "on_demand"
+      }
+    },
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-2d454426-dee0-4739-9383-7ab2d354382f",
+        "object": "chat.completion",
+        "created": 1798836582,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"repairs\":[{\"index\":0,\"action\":\"WITHHOLD\"},{\"index\":1,\"action\":\"PROVIDE\"},{\"index\":2,\"action\":\"PAY\"}]}",
+              "reasoning": "We need to produce repairs JSON with corrected fields for each candidate where possible.\n\nWe have three candidates, each failure due to action not in taxonomy. We must replace action with an allowed verb that best matches the clause.\n\nWe must not change other fields. Also modality is already correct (MUST). object_class is fine. No temporal_raw needed.\n\nWe need to map:\n\n1. \"Each party shall deduct such taxes from the payments due to the other party hereunder as required by law including withholding taxes (unless an exemption is provided)\" Action: deduct taxes. Which allowed verb is closest? Options include WITHHOLD (makes sense for deduct taxes). Also PAY, etc. Deduct taxes from payments is akin to WITHHOLD. So action = WITHHOLD.\n\n2. \"Each party shall ... furnish such other party with appropriate tax receipts\". Furnish = provide. So action = PROVIDE (or DELIVER). Provide seems appropriate. Use PROVIDE.\n\n3. \"Each party will be solely responsible for any and all taxes imposed thereon...\" This is a responsibility, not an action verb. Could map to \"PAY\"? But it's about being responsible for taxes, maybe \"PAY\". However the clause says they are responsible for taxes, meaning they must pay them. So action = PAY.\n\nCheck allowed verbs list includes PAY. Yes.\n\nThus we produce repairs for indices 0,1,2 with corrected action fields.\n\nWe must output JSON with \"repairs\": list of objects each with index and action.\n\nOnly include fields we are correcting: action. So each object: {\"index\":0,\"action\":\"WITHHOLD\"} etc.\n\nMake sure JSON compact.\n\nThus final answer: {\"repairs\":[{\"index\":0,\"action\":\"WITHHOLD\"},{\"index\":1,\"action\":\"PROVIDE\"},{\"index\":2,\"action\":\"PAY\"}]}\n\nCheck no extra fields. Ensure correct case.\n\nReturn exactly that."
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.279406627,
+          "prompt_tokens": 2573,
+          "prompt_time": 0.059018402,
+          "completion_tokens": 431,
+          "completion_time": 0.587531924,
+          "total_tokens": 3004,
+          "total_time": 0.646550326,
+          "completion_tokens_details": {
+            "reasoning_tokens": 388
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_0fc10cd6f0",
+        "x_groq": {
+          "id": "req_01mb9g7xk9eskrxephfvvzt1jr",
+          "seed": 430290735
+        },
+        "service_tier": "on_demand"
+      }
+    }
+  ]
+}

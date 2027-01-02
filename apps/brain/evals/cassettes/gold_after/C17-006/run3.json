@@ -1,0 +1,51 @@
+{
+  "segment_id": "C17-006",
+  "run": 3,
+  "recorded_at": "2027-01-02T13:06:54+00:00",
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_version": "v3",
+  "segment_sha256": "21d2cf067e2fafb368390660ecbab48ad28f66fafcb73d4f308244b78300006d",
+  "guideline_version": "v0.68",
+  "responses": [
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-2ba6106c-9d13-4c40-a581-0d95650935d7",
+        "object": "chat.completion",
+        "created": 1798895213,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"obligations\":[{\"span_text\":\"(b) During the applicable Term of any Service, and in accordance with the terms and conditions of this Agreement, Company shall provide, or shall cause its Affiliates or, subject to Section 2.2, third parties to provide, to RGHI or one or more of its Affiliates, the services described on Exhibit B hereto (the \\\"Reverse Transition Services\\\").\",\"modality\":\"MUST\",\"obligor_alias\":\"Company\",\"obligee_alias\":\"RGHI\",\"action\":\"PROVIDE\",\"object_class\":\"reverse_transition_services\",\"object_raw_text\":\"the services described on Exhibit B hereto (the \\\"Reverse Transition Services\\\")\",\"temporal_raw\":\"During the applicable Term of any Service\",\"condition_raws\":[],\"confidence\":0.95}]}",
+              "reasoning": "We need to extract obligations. The segment:\n\n\"(b) During the applicable Term of any Service, and in accordance with the terms and conditions of this Agreement, Company shall provide, or shall cause its Affiliates or, subject to Section 2.2, third parties to provide, to RGHI or one or more of its Affiliates, the services described on Exhibit B hereto (the \"Reverse Transition Services\").\"\n\nWe need to identify obligations: \"Company shall provide, or shall cause its Affiliates or, subject to Section 2.2, third parties to provide, to RGHI or one or more of its Affiliates, the services described on Exhibit B hereto (the \"Reverse Transition Services\").\"\n\nModality: \"shall\" => MUST.\n\nObligor_alias: \"Company\". Must be exactly as appears. Yes \"Company\".\n\nObligee_alias: \"RGHI\" or \"one or more of its Affiliates\". The clause says \"to RGHI or one or more of its Affiliates\". So the obligee is RGHI (or its affiliates). We need to pick literal phrase. Probably \"RGHI\". The phrase \"RGHI or one or more of its Affiliates\" is the recipient. We could set obligee_alias as \"RGHI\". Must be literal substring. Yes \"RGHI\" appears.\n\nAction: governing verb: \"PROVIDE\". Upper case.\n\nObject_class: something like \"reverse_transition_services\". Use snake case.\n\nobject_raw_text: the phrase naming the object: \"the services described on Exhibit B hereto (the \\\"Reverse Transition Services\\\")\". Must be literal substring. That phrase appears exactly. Let's capture: \"the services described on Exhibit B hereto (the \\\"Reverse Transition Services\\\")\". Ensure quotes are correct. In original text: ... \"the services described on Exhibit B hereto (the \"Reverse Transition Services\").\" So object_raw_text includes the parentheses and quotes. We'll include exactly as in text: `the services described on Exhibit B hereto (the \"Reverse Transition Services\")`. Note the period after closing parenthesis is outside. So we exclude period.\n\nTemporal_raw: leading clause \"During the applicable Term of any Service\". That's literal substring. Must be included in span_text. So span_text must include that leading clause. Also includes \"and in accordance with the terms and conditions of this Agreement,\" which is also part of leading clause. The entire leading clause is: \"During the applicable Term of any Service, and in accordance with the terms and conditions of this Agreement,\". So span_text should start from \"(b) During the applicable Term of any Service, and in accordance with the terms and conditions of this Agreement, Company shall provide, ...\". Include \"(b) \" maybe part of clause. The leading clause includes \"During the applicable Term of any Service, and in accordance with the terms and conditions of this Agreement,\". So temporal_raw is \"During the applicable Term of any Service\". That's a substring of span_text. Good.\n\nCondition_raws: any \"if\"-type conditional phrases. There's \"subject to Section 2.2\". That's not an \"if\". It's \"subject to\". Not an \"if\". So none.\n\nNow construct JSON.\n\nConfidence: we need to include confidence field. Not required but example includes. Should we include? The spec says each candidate includes fields listed plus confidence? The example includes confidence. The instruction didn't explicitly require confidence but examples have it. The shape described earlier: {\"obligations\": [{\"span_text\": ..., \"modality\": ..., \"obligor_alias\": ..., \"obligee_alias\": ..., \"action\": ..., \"object_class\": ..., \"object_raw_text\": ..., \"temporal_raw\": ..., \"condition_raws\": [], \"confidence\": 0.9}]} So include confidence. We'll set 0.95.\n\nNow ensure span_text includes everything up to period? Should include the whole clause ending with period. So span_text: \"(b) During the applicable Term of any Service, and in accordance with the terms and conditions of this Agreement, Company shall provide, or shall cause its Affiliates or, subject to Section 2.2, third parties to provide, to RGHI or one or more of its Affiliates, the services described on Exhibit B hereto (the \\\"Reverse Transition Services\\\").\"\n\nMake sure quotes escaped properly in JSON. Use double quotes for JSON, need to escape inner double quotes. So object_raw_text includes escaped quotes.\n\nNow produce JSON compact."
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.276885822,
+          "prompt_tokens": 1491,
+          "prompt_time": 0.036246396,
+          "completion_tokens": 1090,
+          "completion_time": 1.304656076,
+          "total_tokens": 2581,
+          "total_time": 1.340902472,
+          "completion_tokens_details": {
+            "reasoning_tokens": 917
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_99ca07f5c3",
+        "x_groq": {
+          "id": "req_01mbb8556retbv570q68q7spbf",
+          "seed": 1710839600
+        },
+        "service_tier": "on_demand"
+      }
+    }
+  ]
+}

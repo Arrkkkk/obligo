@@ -1,0 +1,51 @@
+{
+  "segment_id": "C06-016",
+  "run": 1,
+  "recorded_at": "2026-12-25T16:31:29+00:00",
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_version": "v3",
+  "segment_sha256": "871a71a8954b8de2e74f4b20acb131a217d9695937ba265fbbafccaca44460be",
+  "guideline_version": "v0.41",
+  "responses": [
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-4509044e-b65b-436b-b847-9c44c470576e",
+        "object": "chat.completion",
+        "created": 1798216288,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"obligations\":[{\"span_text\":\"(xviii) the designee under any Lease/Contract Assumption Notice shall be required, if requested by the applicable counterparty, to provide adequate assurance of future performance with respect to such Lease or Contract if the applicable counterparty so requests;\",\"modality\":\"MUST\",\"obligor_alias\":\"the designee\",\"obligee_alias\":\"the applicable counterparty\",\"action\":\"PROVIDE\",\"object_class\":\"future_performance_assurance\",\"object_raw_text\":\"adequate assurance of future performance\",\"temporal_raw\":null,\"condition_raws\":[\"if requested by the applicable counterparty\",\"if the applicable counterparty so requests\"],\"confidence\":0.9}]}",
+              "reasoning": "We need to extract obligations. The segment: \"(xviii) the designee under any Lease/Contract Assumption Notice shall be required, if requested ... to provide adequate assurance of future performance with respect to such Lease or Contract if the applicable counterparty so requests;\"\n\nWe need to identify obligation: \"the designee ... shall be required, if requested by the applicable counterparty, to provide adequate assurance of future performance with respect to such Lease or Contract if the applicable counterparty so requests;\"\n\nBut the phrasing \"shall be required\" is a bit odd: It says the designee shall be required, if requested, to provide assurance. So the obligation is on the designee to provide assurance, conditional on request.\n\nWe need to capture span_text exactly as appears, including leading clause. The clause includes \"(xviii) \" maybe part of the clause. Should we include that? The clause starts with \"(xviii) the designee ...\". The leading clause is \"(xviii)\" which is a label, not a temporal or condition. The condition is \"if requested by the applicable counterparty\" and later \"if the applicable counterparty so requests\". Both are conditionals.\n\nWe need to extract modality: \"MUST\"? The phrase \"shall be required\" indicates a requirement. So modality = MUST.\n\nObligor_alias: \"the designee\". Must be exactly as appears. It appears as \"the designee\". Good.\n\nObligee_alias: Who is the obligee? The party to whom the designee owes the duty. The clause says \"if requested by the applicable counterparty\". So the applicable counterparty is the party requesting. So obligee_alias: \"the applicable counterparty\". It appears twice. Use that literal.\n\nAction: \"PROVIDE\". Upper case.\n\nObject_class: maybe \"adequate_assurance_of_future_performance\". But we need short snake_case label. Could be \"future_performance_assurance\". We'll choose \"future_performance_assurance\". Must be lowercase snake_case.\n\nobject_raw_text: the literal phrase naming the object: \"adequate assurance of future performance\". That's in the text: \"provide adequate assurance of future performance\". So object_raw_text = \"adequate assurance of future performance\". Must be exact substring. The phrase includes \"adequate assurance of future performance\". Yes.\n\ntemporal_raw: none.\n\ncondition_raws: list of condition phrases. There are two \"if\" clauses: \"if requested by the applicable counterparty\" and \"if the applicable counterparty so requests\". Both are literal substrings. Need to include them exactly as in text.\n\nCheck span_text includes them. So span_text must include the whole clause: \"(xviii) the designee under any Lease/Contract Assumption Notice shall be required, if requested by the applicable counterparty, to provide adequate assurance of future performance with respect to such Lease or Contract if the applicable counterparty so requests;\"\n\nMake sure includes both condition phrases.\n\nNow produce JSON with confidence maybe 0.9.\n\nCheck fields: span_text exactly as in segment, including trailing semicolon? The segment ends with \";\". Include that.\n\nMake sure no extra whitespace changes. The segment line: \"(xviii) the designee under any Lease/Contract Assumption Notice shall be required, if requested by the applicable counterparty, to provide adequate assurance of future performance with respect to such Lease or Contract if the applicable counterparty so requests;\"\n\nYes.\n\nNow produce JSON."
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.086700054,
+          "prompt_tokens": 1456,
+          "prompt_time": 0.033691567,
+          "completion_tokens": 865,
+          "completion_time": 1.113222085,
+          "total_tokens": 2321,
+          "total_time": 1.146913652,
+          "completion_tokens_details": {
+            "reasoning_tokens": 711
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_0be54467ae",
+        "x_groq": {
+          "id": "req_01maq0p1egea0v86y66qayz8dh",
+          "seed": 621619067
+        },
+        "service_tier": "on_demand"
+      }
+    }
+  ]
+}

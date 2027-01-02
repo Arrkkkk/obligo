@@ -1,0 +1,91 @@
+{
+  "segment_id": "E03-005",
+  "run": 1,
+  "recorded_at": "2027-01-01T20:52:43+00:00",
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_version": "v3",
+  "segment_sha256": "69928f265ca715c8f8ff451e663938224b988651e17da651dd222230bb0e6b43",
+  "guideline_version": "v0.28",
+  "responses": [
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-b60a4826-5095-4709-b58b-05ddae4374d1",
+        "object": "chat.completion",
+        "created": 1798836705,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"obligations\":[{\"span_text\":\"At least ** before the ** of each Calendar Quarter during the Term of this Supply Agreement, Kissei shall provide Rigel a rolling forecast of its monthly requirements for the quantity of Products to be used for (i) Development purposes for the following ** period commencing from such Calendar Quarter and (ii) Commercial use for the following ** period commencing from such Calendar Quarter (\u201cOrder Forecast\u201d).\",\"modality\":\"MUST\",\"obligor_alias\":\"Kissei\",\"obligee_alias\":\"Rigel\",\"action\":\"PROVIDE\",\"object_class\":\"order_forecast\",\"object_raw_text\":\"a rolling forecast of its monthly requirements for the quantity of Products to be used for (i) Development purposes for the following ** period commencing from such Calendar Quarter and (ii) Commercial use for the following ** period commencing from such Calendar Quarter\",\"temporal_raw\":\"At least ** before the ** of each Calendar Quarter during the Term of this Supply Agreement\",\"condition_raws\":[],\"confidence\":0.95},{\"span_text\":\"Each Order Forecast shall itemize the applicable quantity (i.e., the unit of Drum or naked bottle, but not limited to such unit) of the Product and its placebo (if applicable) for each of Development and Commercial use.\",\"modality\":\"MUST\",\"obligor_alias\":\"Each Order Forecast\",\"obligee_alias\":\"\",\"action\":\"ITEMIZE\",\"object_class\":\"quantity\",\"object_raw_text\":\"the applicable quantity (i.e., the unit of Drum or naked bottle, but not limited to such unit) of the Product and its placebo (if applicable)\",\"temporal_raw\":null,\"condition_raws\":[],\"confidence\":0.94},{\"span_text\":\"Each Order Forecast shall be made in good faith for budget and capacity planning purposes only and shall be non\u2011binding on Kissei and Rigel, except as provided in Section 2.2(b).\",\"modality\":\"MUST\",\"obligor_alias\":\"Each Order Forecast\",\"obligee_alias\":\"\",\"action\":\"MAKE\",\"object_class\":\"good_faith\",\"object_raw_text\":\"in good faith for budget and capacity planning purposes only\",\"temporal_raw\":null,\"condition_raws\":[],\"confidence\":0.93},{\"span_text\":\"The Parties shall discuss and review the Order Forecast at each regularly scheduled meeting of the JSC established by the Parties under the Collaboration and License Agreement (or by a subcommittee established by the JSC to oversee the manufacture and supply of the Product).\",\"modality\":\"MUST\",\"obligor_alias\":\"The Parties\",\"obligee_alias\":\"\",\"action\":\"DISCUSS\",\"object_class\":\"order_forecast\",\"object_raw_text\":\"the Order Forecast\",\"temporal_raw\":\"at each regularly scheduled meeting of the JSC established by the Parties under the Collaboration and License Agreement (or by a subcommittee established by the JSC to oversee the manufacture and supply of the Product)\",\"condition_raws\":[],\"confidence\":0.94}]}",
+              "reasoning": "We need to extract obligations. Read segment.\n\nText:\n\n\"(a)Rolling Forecast. At least ** before the ** of each Calendar Quarter during the Term of this Supply Agreement, Kissei shall provide Rigel a rolling forecast of its monthly requirements for the quantity of Products to be used for (i) Development purposes for the following ** period commencing from such Calendar Quarter and (ii) Commercial use for the following ** period commencing from such Calendar Quarter (\u201cOrder Forecast\u201d). For clarity, each Order Forecast shall itemize the applicable quantity (i.e., the unit of Drum or naked bottle, but not limited to such unit) of the Product and its placebo (if applicable) for each of Development and Commercial use. Each Order Forecast shall be made in good faith for budget and capacity planning purposes only and shall be non\u2011binding on Kissei and Rigel, except as provided in Section 2.2(b). The Parties shall discuss and review the Order Forecast at each regularly scheduled meeting of the JSC established by the Parties under the Collaboration and License Agreement (or by a subcommittee established by the JSC to oversee the manufacture and supply of the Product). The Order Forecast will be in substantially the form attached hereto as Exhibit B.\"\n\nWe need to find obligations: sentences with shall, must, may, etc.\n\nPotential obligations:\n\n1. \"Kissei shall provide Rigel a rolling forecast of its monthly requirements for the quantity of Products to be used for (i) Development purposes for the following ** period commencing from such Calendar Quarter and (ii) Commercial use for the following ** period commencing from such Calendar Quarter (\u201cOrder Forecast\u201d).\"\n\nObligor: Kissei, obligee: Rigel. Action: PROVIDE. Object: a rolling forecast of its monthly requirements for the quantity of Products... maybe object_class \"order_forecast\". object_raw_text: \"a rolling forecast of its monthly requirements for the quantity of Products to be used for (i) Development purposes ...\". Temporal: \"At least ** before the ** of each Calendar Quarter during the Term of this Supply Agreement\". That's a leading clause. Must include that in span_text. Condition none.\n\n2. \"Each Order Forecast shall itemize the applicable quantity (i.e., the unit of Drum or naked bottle, but not limited to such unit) of the Product and its placebo (if applicable) for each of Development and Commercial use.\"\n\nObligor: Each Order Forecast? Actually the party is not explicit; but \"Each Order Forecast shall itemize...\" The subject is \"Each Order Forecast\". That's not a party. Might be Kissei? But ambiguous. Probably the obligation is on Kissei because they produce the forecast. But the clause doesn't specify party. Might be considered an obligation of Kissei implicitly. However obligor_alias must be literal substring of span_text. \"Each Order Forecast\" is literal. So obligor_alias = \"Each Order Forecast\". Obligee not mentioned. Could be none. But we need obligee_alias literal; if none, maybe empty string. The spec earlier example had empty string for obligee. So okay.\n\nAction: ITEMIZE. Object: \"the applicable quantity (i.e., the unit of Drum or naked bottle, but not limited to such unit) of the Product and its placebo (if applicable)\". object_class maybe \"quantity\". Temporal none. Condition none.\n\n3. \"Each Order Forecast shall be made in good faith for budget and capacity planning purposes only and shall be non\u2011binding on Kissei and Rigel, except as provided in Section 2.2(b).\"\n\nObligation: \"Each Order Forecast shall be made in good faith...\" Obligor: \"Each Order Forecast\". Action: BE MADE? maybe \"MAKE\". object: \"in good faith for budget and capacity planning purposes only\". object_class maybe \"good_faith\". No temporal.\n\nBut also \"shall be non\u2011binding on Kissei and Rigel\" is a statement of effect, not an obligation.\n\n4. \"The Parties shall discuss and review the Order Forecast at each regularly scheduled meeting of the JSC established by the Parties under the Collaboration and License Agreement (or by a subcommittee established by the JSC to oversee the manufacture and supply of the Product).\"\n\nObligor: \"The Parties\". Obligee: none? Actually they discuss and review the Order Forecast. Could be both parties. So obligee maybe empty. Action: DISCUSS and REVIEW (two verbs). We need one action; maybe \"DISCUSS\". object: \"the Order Forecast\". object_class \"order_forecast\". Temporal: \"at each regularly scheduled meeting of the JSC established by the Parties under the Collaboration and License Agreement (or by a subcommittee established by the JSC to oversee the manufacture and supply of the Product)\". That's a timing phrase. Must be literal substring.\n\n5. \"The Order Forecast will be in substantially the form attached hereto as Exhibit B.\"\n\nObligation? \"will be\" is future, not necessarily an obligation. Could be a statement of form. Not a duty.\n\nThus we have 4 obligations.\n\nNow need to construct each candidate with fields.\n\nCheck each span_text includes leading clause for temporal.\n\n1. Span_text: include leading clause \"At least ** before the ** of each Calendar Quarter during the Term of this Supply Agreement, Kissei shall provide Rigel a rolling forecast of its monthly requirements for the quantity of Products to be used for (i) Development purposes for the following ** period commencing from such Calendar Quarter and (ii) Commercial use for the following ** period commencing from such Calendar Quarter (\u201cOrder Forecast\u201d).\"\n\nMake sure includes the leading clause. Yes.\n\nModality: MUST (shall). So \"MUST\". Obligor_alias: \"Kissei\". Obligee_alias: \"Rigel\". Action: \"PROVIDE\". object_class: maybe \"order_forecast\". object_raw_text: \"a rolling forecast of its monthly requirements for the quantity of Products to be used for (i) Development purposes for the following ** period commencing from such Calendar Quarter and (ii) Commercial use for the following ** period commencing from such Calendar Quarter\". Temporal_raw: \"At least ** before the ** of each Calendar Quarter during the Term of this Supply Agreement\". Condition_raws: [].\n\nCheck that temporal_raw is substring of span_text: yes.\n\n2. Span_text: \"Each Order Forecast shall itemize the applicable quantity (i.e., the unit of Drum or naked bottle, but not limited to such unit) of the Product and its placebo (if applicable) for each of Development and Commercial use.\"\n\nModality: MUST. Obligor_alias: \"Each Order Forecast\". Obligee_alias: \"\" (empty). Action: \"ITEMIZE\". object_class: \"quantity\". object_raw_text: \"the applicable quantity (i.e., the unit of Drum or naked bottle, but not limited to such unit) of the Product and its placebo (if applicable)\". Temporal_raw: null. condition_raws: [].\n\n3. Span_text: \"Each Order Forecast shall be made in good faith for budget and capacity planning purposes only and shall be non\u2011binding on Kissei and Rigel, except as provided in Section 2.2(b).\"\n\nWe need to capture the obligation \"shall be made in good faith\". So action \"MAKE\". object_raw_text: \"in good faith for budget and capacity planning purposes only\". object_class maybe \"good_faith\". Obligor_alias: \"Each Order Forecast\". Obligee_alias: \"\".\n\nModality: MUST. Temporal null. condition_raws: [].\n\n4. Span_text: \"The Parties shall discuss and review the Order Forecast at each regularly scheduled meeting of the JSC established by the Parties under the Collaboration and License Agreement (or by a subcommittee established by the JSC to oversee the manufacture and supply of the Product).\"\n\nModality: MUST. Obligor_alias: \"The Parties\". Obligee_alias: \"\" (none). Action: \"DISCUSS\". object_class: \"order_forecast\". object_raw_text: \"the Order Forecast\". Temporal_raw: \"at each regularly scheduled meeting of the JSC established by the Parties under the Collaboration and License Agreement (or by a subcommittee established by the JSC to oversee the manufacture and supply of the Product)\". condition_raws: [].\n\nNow need confidence values. Provide maybe 0.95 each.\n\nMake JSON compact.\n\nCheck each field literal substrings.\n\nFor #2, object_raw_text includes parentheses; ensure exact.\n\nFor #3, object_raw_text: \"in good faith for budget and capacity planning purposes only\". That's exact substring? In span_text: \"shall be made in good faith for budget and capacity planning purposes only\". Yes.\n\nNow produce JSON.\n\n"
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.28676995,
+          "prompt_tokens": 1644,
+          "prompt_time": 0.042944139,
+          "completion_tokens": 2396,
+          "completion_time": 2.82162261,
+          "total_tokens": 4040,
+          "total_time": 2.8645667489999997,
+          "completion_tokens_details": {
+            "reasoning_tokens": 1789
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_0ab0882f27",
+        "x_groq": {
+          "id": "req_01mb9gbjs9eymr3nzwyydxgjj6",
+          "seed": 1374965515
+        },
+        "service_tier": "on_demand"
+      }
+    },
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-8f2ffc8c-1d49-489e-bd08-71db23a3f689",
+        "object": "chat.completion",
+        "created": 1798836762,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"repairs\":[{\"index\":0,\"action\":\"CONSULT\"}]}",
+              "reasoning": "We need to produce JSON repairs. Only one candidate index 0, field to correct: action. Must choose an action from list that best matches \"discuss and review\". Options: COOPERATE, CONSULT, NEGOTIATE, REPORT, etc. \"discuss and review\" could map to CONSULT (since discuss) or COOPERATE. The list includes CONSULT. That seems appropriate. So set action to \"CONSULT\". Also need to ensure modality is correct? Only action field is flagged. So we keep other fields unchanged, not needed to output. Output JSON with repairs array containing object with index 0, action \"CONSULT\". No other fields. Ensure proper JSON compact.\n\nThus: {\"repairs\":[{\"index\":0,\"action\":\"CONSULT\"}]}\n\nCheck: Must include only fields being corrected. Yes.\n\nReturn exactly that."
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.158825597,
+          "prompt_tokens": 1986,
+          "prompt_time": 0.049151981,
+          "completion_tokens": 197,
+          "completion_time": 0.294156053,
+          "total_tokens": 2183,
+          "total_time": 0.343308034,
+          "completion_tokens_details": {
+            "reasoning_tokens": 173
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_461d711d19",
+        "x_groq": {
+          "id": "req_01mb9gddcdepar66a873a5tfyn",
+          "seed": 1156437966
+        },
+        "service_tier": "on_demand"
+      }
+    }
+  ]
+}

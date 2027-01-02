@@ -1,0 +1,94 @@
+{
+  "segment_id": "C14-080",
+  "run": 2,
+  "recorded_at": "2027-01-02T08:51:29+00:00",
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_version": "v3",
+  "segment_sha256": "403d5c7a8fc2cbe9701168af9742106dbbbb4859defb3b7d3562660dbc352999",
+  "guideline_version": "v0.68",
+  "responses": [
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-fc74226c-3c97-416d-a0f0-6c667ad88087",
+        "object": "chat.completion",
+        "created": 1798879830,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"obligations\":[{\"span_text\":\"Contractor warrants to NICE that each of the Products manufactured, configured or tested by Contractor will have been manufactured, configured and tested in conformance with the Specifications therefor as provided by NICE and be free from defects in workmanship or material for the Warranty Period.\",\"modality\":\"MUST\",\"obligor_alias\":\"Contractor\",\"obligee_alias\":\"NICE\",\"action\":\"WARRANT\",\"object_class\":\"product_warranty\",\"object_raw_text\":\"each of the Products manufactured, configured or tested by Contractor\",\"temporal_raw\":\"for the Warranty Period\",\"condition_raws\":[],\"confidence\":0.9},{\"span_text\":\"if Contractor cannot obtain warranty service for same from the supplier (and Contractor shall notify NICE accordingly)\",\"modality\":\"MUST\",\"obligor_alias\":\"Contractor\",\"obligee_alias\":\"NICE\",\"action\":\"NOTIFY\",\"object_class\":\"notification\",\"object_raw_text\":\"NICE\",\"temporal_raw\":null,\"condition_raws\":[\"if Contractor cannot obtain warranty service for same from the supplier\"],\"confidence\":0.9}]}",
+              "reasoning": "We need to extract obligations. Read segment.\n\nText:\n\n\"9.4. PRODUCT WARRANTY. Contractor warrants to NICE that each of the Products manufactured, configured or tested by Contractor will have been manufactured, configured and tested in conformance with the Specifications therefor as provided by NICE and be free from defects in workmanship or material for the Warranty Period. It is clarified for the avoidance of doubt, that the aforesaid warranty of Contractor for the Products applies to the entire Product, including components and workmanship, except when the defect or malfunction results from the design, NICE Software or the Nice Components supplied by NICE under this Agreement if Contractor cannot obtain warranty service for same from the supplier (and Contractor shall notify NICE accordingly), for which NICE shall be responsible.\"\n\nWe need to find obligations: sentences that impose duty, prohibition, permission, expectation.\n\nFirst sentence: \"Contractor warrants to NICE that each of the Products ... will have been ... and be free from defects ... for the Warranty Period.\"\n\n\"Warrants\" is a promise, but is that an obligation? It's a representation. Could be considered an obligation: Contractor must warrant. The modality: MUST? \"warrants\" is present tense, but it's a promise. Usually \"warrants\" is a guarantee, not a duty to do something later. Might treat as MUST? The clause says \"Contractor warrants to NICE that ... will have been ... and be free ...\". The obligation is that Contractor must ensure products are free from defects. So we can extract: \"Contractor warrants to NICE that each of the Products manufactured, configured or tested by Contractor will have been manufactured, configured and tested in conformance with the Specifications therefor as provided by NICE and be free from defects in workmanship or material for the Warranty Period.\"\n\nModality: MUST? But the verb is \"warrants\". The obligation is a guarantee. Could treat as \"MUST\". We'll set modality \"MUST\". Obligor: Contractor. Obligee: NICE. Action: WARRANT. object_class: product_warranty? maybe \"product\". object_raw_text: \"each of the Products manufactured, configured or tested by Contractor\". temporal_raw: \"for the Warranty Period\". condition_raws: none.\n\nCheck that temporal_raw substring appears in span_text: yes \"for the Warranty Period\". Good.\n\nSecond clause: \"Contractor shall notify NICE accordingly\". This is within parentheses: \"(and Contractor shall notify NICE accordingly)\". That's an obligation: Contractor must notify NICE. Modality: MUST (shall). Obligor: Contractor. Obligee: NICE. Action: NOTIFY. object_class: maybe \"warranty_issue\"? object_raw_text: \"accordingly\"? Actually the phrase \"Contractor shall notify NICE accordingly\". The object is not explicit; maybe \"NICE\". But object_raw_text should be phrase naming object. Could be \"NICE\". But object is the party being notified, not object. Might set object_class \"notification\". object_raw_text \"NICE\". temporal_raw: none. condition_raws: there is condition: \"if Contractor cannot obtain warranty service for same from the supplier\". The clause: \"if Contractor cannot obtain warranty service for same from the supplier (and Contractor shall notify NICE accordingly)\". So condition_raws includes \"if Contractor cannot obtain warranty service for same from the supplier\". Must be literal substring. Yes.\n\nBut need to ensure span_text includes that condition phrase. The parenthetical includes condition inside parentheses? Actually condition is outside parentheses: \"... supplied by NICE under this Agreement if Contractor cannot obtain warranty service for same from the supplier (and Contractor shall notify NICE accordingly)\". So the condition phrase is \"if Contractor cannot obtain warranty service for same from the supplier\". The obligation \"Contractor shall notify NICE accordingly\" is inside parentheses after condition. To include condition in span_text, we need to include the leading clause that contains condition. So span_text should be something like: \"if Contractor cannot obtain warranty service for same from the supplier (and Contractor shall notify NICE accordingly)\". But we need the whole clause that includes the obligation. Better to include from \"if Contractor cannot obtain warranty service for same from the supplier (and Contractor shall notify NICE accordingly)\". That includes condition and obligation. However we also need to include the leading clause that sets condition? The condition phrase is part of the same sentence. So span_text could be: \"if Contractor cannot obtain warranty service for same from the supplier (and Contractor shall notify NICE accordingly)\". That includes condition and obligation. Does it include obligor and obligee? Yes \"Contractor shall notify NICE\". Good.\n\nNow check temporal_raw: none.\n\nNow any other obligations? The last part: \"for which NICE shall be responsible.\" That's an obligation on NICE: must be responsible. Could be considered an obligation: NICE shall be responsible. Modality: MUST (shall). Obligor: NICE. Obligee: maybe none? It says \"for which NICE shall be responsible.\" The obligee is not explicit; maybe the responsibility is to the Contractor? The phrase \"for which NICE shall be responsible\" refers to the warranty service? The antecedent is \"if Contractor cannot obtain warranty service for same from the supplier\". So NICE is responsible for that. The obligee could be Contractor? Not explicit. Might omit because no explicit obligee. The spec requires obligee_alias: the party the obligation is owed to, exactly as appears. If not present, maybe empty string? In example they left obligee empty when none. So we can set obligee_alias \"\".\n\nAction: BE_RESPONSIBLE? maybe \"RESPONSIBLE\". object_class: \"warranty_service\". object_raw_text: maybe \"for which\". Hard. Might skip this obligation due to ambiguity.\n\nBetter to include only clear obligations: the warranty guarantee and the notification.\n\nThus produce JSON with two obligations.\n\nNow construct fields.\n\nFirst obligation:\n\nspan_text: need verbatim substring. Let's copy exactly:\n\n\"Contractor warrants to NICE that each of the Products manufactured, configured or tested by Contractor will have been manufactured, configured and tested in conformance with the Specifications therefor as provided by NICE and be free from defects in workmanship or material for the Warranty Period.\"\n\nCheck punctuation: original: \"Contractor warrants to NICE that each of the Products manufactured, configured or tested by Contractor will have been manufactured, configured and tested in conformance with the Specifications therefor as provided by NICE and be free from defects in workmanship or material for the Warranty Period.\"\n\nYes.\n\nmodality: MUST (since \"warrants\" is a guarantee). Could also be SHOULD? We'll choose MUST.\n\nobligor_alias: \"Contractor\"\n\nobligee_alias: \"NICE\"\n\naction: WARRANT\n\nobject_class: \"product_warranty\"\n\nobject_raw_text: \"each of the Products manufactured, configured or tested by Contractor\"\n\ntemporal_raw: \"for the Warranty Period\"\n\ncondition_raws: [].\n\nSecond obligation:\n\nspan_text: need include condition phrase and obligation. Let's capture:\n\n\"if Contractor cannot obtain warranty service for same from the supplier (and Contractor shall notify NICE accordingly)\"\n\nCheck original: \"... if Contractor cannot obtain warranty service for same from the supplier (and Contractor shall notify NICE accordingly)\". Yes.\n\nBut need to include leading \"if\". So span_text exactly as above.\n\nmodality: MUST (shall)\n\nobligor_alias: \"Contractor\"\n\nobligee_alias: \"NICE\"\n\naction: NOTIFY\n\nobject_class: \"notification\"\n\nobject_raw_text: \"NICE\" maybe? The phrase \"notify NICE\". The object is \"NICE\". We'll set object_raw_text: \"NICE\"\n\ntemporal_raw: null\n\ncondition_raws: [\"if Contractor cannot obtain warranty service for same from the supplier\"]\n\nCheck that condition substring appears in span_text: yes.\n\nNow produce JSON with confidence maybe 0.9 each.\n\nReturn compact JSON.\n\n"
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.282591656,
+          "prompt_tokens": 1540,
+          "prompt_time": 0.035947691,
+          "completion_tokens": 1828,
+          "completion_time": 2.24857064,
+          "total_tokens": 3368,
+          "total_time": 2.284518331,
+          "completion_tokens_details": {
+            "reasoning_tokens": 1597
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_0fc10cd6f0",
+        "x_groq": {
+          "id": "req_01mbasfnz9emgrfpdmys4ynct9",
+          "seed": 1401710103
+        },
+        "service_tier": "on_demand"
+      }
+    },
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-44a3e264-8752-492c-805d-9d8d44033e5a",
+        "object": "chat.completion",
+        "created": 1798879888,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"repairs\":[{\"index\":0,\"action\":\"ENSURE\"}]}",
+              "reasoning": "We need to produce JSON with repairs array. Only one candidate index 0, field to correct is action. Need to map the clause's governing verb \"warrants\" to one of allowed actions. The closest verb? \"WARRANT\" is not in list. Could map to \"PROVIDE\" maybe? The clause: \"Contractor warrants to NICE that each of the Products ... will have been ... and be free from defects ...\". The action is a warranty, which is a guarantee. Among allowed verbs, maybe \"ENSURE\" (to ensure that products are free from defects). Or \"COMPLY\"? No. \"PROVIDE\" could be providing warranty. \"ENSURE\" seems appropriate: Contractor ensures that each product will be free from defects. So action = ENSURE.\n\nWe must output JSON with index 0, action \"ENSURE\". Only include corrected field(s). So include \"action\": \"ENSURE\". No other fields.\n\nThus output: {\"repairs\":[{\"index\":0,\"action\":\"ENSURE\"}]}\n\nCheck format: compact JSON, no extra spaces? It's okay.\n\n"
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.156331849,
+          "prompt_tokens": 1877,
+          "prompt_time": 0.02080729,
+          "completion_tokens": 251,
+          "completion_time": 0.368642,
+          "total_tokens": 2128,
+          "total_time": 0.38944929,
+          "prompt_tokens_details": {
+            "cached_tokens": 1024
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 227
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_461d711d19",
+        "x_groq": {
+          "id": "req_01mbashgjpefcvezcybad1n1rr",
+          "seed": 624451682
+        },
+        "service_tier": "on_demand"
+      }
+    }
+  ]
+}

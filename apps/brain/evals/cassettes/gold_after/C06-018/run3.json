@@ -1,0 +1,91 @@
+{
+  "segment_id": "C06-018",
+  "run": 3,
+  "recorded_at": "2027-01-02T11:50:28+00:00",
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_version": "v3",
+  "segment_sha256": "bf9d0df2a77dbd39fff7cda8c7f5085c547a3cceead69ba7272950639d1a91c6",
+  "guideline_version": "v0.68",
+  "responses": [
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-dc3f9094-f3d9-4986-89bd-81f56f7c40dc",
+        "object": "chat.completion",
+        "created": 1798890592,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"obligations\":[{\"span_text\":\"(xx) in addition to the Lease/Contract Designation Rights, Purchaser shall have the right, upon written notice to Merchant and as reflected in notices filed in the Bankruptcy Cases from time to time, direct Merchant to reject any Lease or Contract as specified by Purchaser;\",\"modality\":\"MAY\",\"obligor_alias\":\"Purchaser\",\"obligee_alias\":\"Merchant\",\"action\":\"DIRECT\",\"object_class\":\"lease_or_contract\",\"object_raw_text\":\"any Lease or Contract\",\"temporal_raw\":null,\"condition_raws\":[\"upon written notice to Merchant and as reflected in notices filed in the Bankruptcy Cases from time to time\"],\"confidence\":0.9}]}",
+              "reasoning": "We need to extract obligations. The segment: \"(xx) in addition to the Lease/Contract Designation Rights, Purchaser shall have the right, upon written notice to Merchant and as reflected in notices filed in the Bankruptcy Cases from time to time, direct Merchant to reject any Lease or Contract as specified by Purchaser;\"\n\nWe need to identify obligations: It says \"Purchaser shall have the right ... direct Merchant to reject any Lease or Contract as specified by Purchaser\". This is a permission (right) not a duty. The modality: \"MAY\" perhaps? The phrase \"shall have the right\" indicates permission, not obligation. So not an obligation? The instruction says obligations are duty, prohibition, permission, or expectation. Permission counts as obligation? It says \"obligation-candidate extractor\" and includes permission. So we can treat as \"MAY\". The obligor is Purchaser? Actually the action is \"direct\". Purchaser shall have the right to direct Merchant to reject... So the obligor is Purchaser (who may direct). The obligee is Merchant (the one being directed). The object is \"any Lease or Contract\". Temporal: none. Condition: there is condition \"upon written notice to Merchant and as reflected in notices filed in the Bankruptcy Cases from time to time\". That's a condition phrase starting with \"upon\". Should be included in condition_raws list. Must be literal substring of span_text. So we need to include the whole clause. The span_text must include leading clause if any. The sentence starts with \"(xx) in addition to the Lease/Contract Designation Rights, Purchaser shall have the right, upon written notice to Merchant and as reflected in notices filed in the Bankruptcy Cases from time to time, direct Merchant to reject any Lease or Contract as specified by Purchaser;\"\n\nWe need to include the entire sentence as span_text. That includes the leading \"(xx) in addition to the Lease/Contract Designation Rights,\" which is a leading clause. So include it.\n\nNow fill fields:\n\nspan_text: exactly as in segment, including punctuation. Must copy verbatim. Let's copy:\n\n\"(xx) in addition to the Lease/Contract Designation Rights, Purchaser shall have the right, upon written notice to Merchant and as reflected in notices filed in the Bankruptcy Cases from time to time, direct Merchant to reject any Lease or Contract as specified by Purchaser;\"\n\nCheck spaces: after semicolon? The segment ends with semicolon. We'll include that.\n\nmodality: Since it's a right, \"MAY\". Use \"MAY\".\n\nobligor_alias: \"Purchaser\"\n\nobligee_alias: \"Merchant\"\n\naction: \"DIRECT\"\n\nobject_class: maybe \"lease_or_contract\". Use snake_case.\n\nobject_raw_text: \"any Lease or Contract\"\n\ntemporal_raw: null (none)\n\ncondition_raws: list includes \"upon written notice to Merchant and as reflected in notices filed in the Bankruptcy Cases from time to time\". Must be literal substring. Yes.\n\nCheck that condition phrase appears exactly in span_text. It does: \"upon written notice to Merchant and as reflected in notices filed in the Bankruptcy Cases from time to time\". Good.\n\nNow produce JSON with confidence maybe 0.9.\n\nReturn {\"obligations\": [ ... ]}. Ensure compact JSON.\n\n"
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.271657568,
+          "prompt_tokens": 1461,
+          "prompt_time": 0.039885181,
+          "completion_tokens": 823,
+          "completion_time": 0.994725292,
+          "total_tokens": 2284,
+          "total_time": 1.034610473,
+          "completion_tokens_details": {
+            "reasoning_tokens": 670
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_cd1f275931",
+        "x_groq": {
+          "id": "req_01mbb3r4f7eg1th4czgmgyh0hd",
+          "seed": 192696322
+        },
+        "service_tier": "on_demand"
+      }
+    },
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-2a8c30e0-7a10-4646-b6bd-2f46b6d92614",
+        "object": "chat.completion",
+        "created": 1798890627,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"repairs\":[{\"index\":0,\"action\":\"ENSURE\"}]}",
+              "reasoning": "We need to produce JSON repairs for index 0, correcting action field. Also possibly modality? The failure only mentions action. So we must replace action with a valid verb from list that best matches \"direct Merchant to reject any Lease or Contract\". The clause: \"Purchaser shall have the right ... direct Merchant to reject any Lease or Contract\". The governing verb is \"direct\". Not in list. Closest maybe \"INSTRUCT\"? Not in list. Could be \"COMPLY\"? No. \"REQUEST\"? Not in list. \"ORDER\"? Not in list. \"DIRECT\" could map to \"INSTRUCT\" but not allowed. Could map to \"COOPERATE\"? Not. \"EXECUTE\"? Not. \"PROVIDE\"? Not. \"REPORT\"? No. \"TERMINATE\"? No. \"ASSIGN\"? No. \"TRANSFER\"? No. \"GRANT\"? No. \"USE\"? No. \"ENSURE\"? Could be \"ENSURE\" that Merchant rejects. But the action is to direct Merchant to reject. Could be \"COMPLY\" (Merchant must comply). But the obligor is Purchaser, action is Purchaser directs Merchant. So the action is about Purchaser's duty to direct. Could be \"NOTIFY\"? They give written notice. But the clause says \"upon written notice to Merchant ... direct Merchant to reject\". So the action is \"DIRECT\". The closest allowed verb might be \"INSTRUCT\" but not allowed. \"REQUEST\" not allowed. \"ORDER\" not allowed. \"COMPLY\" is about the other party's duty. \"ENSURE\" could be used: Purchaser must ensure Merchant rejects. That seems plausible. So we can set action to ENSURE.\n\nCheck modality: currently \"MAY\". The clause says \"Purchaser shall have the right ... direct Merchant\". That's a right, not an obligation. So modality MAY is appropriate (right to do). So keep as is.\n\nobject_class: lease_or_contract is fine.\n\ntemporal_raw: none needed.\n\nThus output JSON with index 0, action \"ENSURE\". Also need to include only corrected fields: action. So JSON: {\"repairs\":[{\"index\":0,\"action\":\"ENSURE\"}]}\n\nMake sure format matches required: include only fields you are correcting. Yes.\n\nReturn compact JSON."
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.277201788,
+          "prompt_tokens": 1803,
+          "prompt_time": 0.178579558,
+          "completion_tokens": 493,
+          "completion_time": 0.670844826,
+          "total_tokens": 2296,
+          "total_time": 0.849424384,
+          "completion_tokens_details": {
+            "reasoning_tokens": 469
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_ecd4761a2d",
+        "x_groq": {
+          "id": "req_01mbb3s78qed5b6vda6ct5ysge",
+          "seed": 1339377554
+        },
+        "service_tier": "on_demand"
+      }
+    }
+  ]
+}

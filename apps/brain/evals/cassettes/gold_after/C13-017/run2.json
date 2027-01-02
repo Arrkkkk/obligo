@@ -1,0 +1,97 @@
+{
+  "segment_id": "C13-017",
+  "run": 2,
+  "recorded_at": "2027-01-01T21:26:44+00:00",
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_version": "v3",
+  "segment_sha256": "8fd3978b565a76344a83e6fcbb19326c98ad646cf21dd82559c0a16c82dd4486",
+  "guideline_version": "v0.41",
+  "responses": [
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-a66465b7-9105-424a-abea-8ea7b004dea8",
+        "object": "chat.completion",
+        "created": 1798838744,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"obligations\":[{\"span_text\":\"In such a situation, DD will make available to MBRK, upon request, all of DD's pertinent records on MOXATAG.\",\"modality\":\"MUST\",\"obligor_alias\":\"DD\",\"obligee_alias\":\"MBRK\",\"action\":\"MAKE_AVAILABLE\",\"object_class\":\"pertinent_records\",\"object_raw_text\":\"all of DD's pertinent records on MOXATAG\",\"temporal_raw\":null,\"condition_raws\":[],\"confidence\":0.9},{\"span_text\":\"Any and all reasonable and documented costs and expenses incurred by DD in the conduct of any such recall or market withdrawal of MOXATAG shall be reimbursed by MBRK, except to the extent such recall or market withdrawal was the direct result of the negligence or failure of DD to comply with its obligations under this Agreement\",\"modality\":\"MUST\",\"obligor_alias\":\"MBRK\",\"obligee_alias\":\"DD\",\"action\":\"REIMBURSE\",\"object_class\":\"costs_and_expenses\",\"object_raw_text\":\"Any and all reasonable and documented costs and expenses incurred by DD in the conduct of any such recall or market withdrawal of MOXATAG\",\"temporal_raw\":null,\"condition_raws\":[],\"confidence\":0.9}]}",
+              "reasoning": "We need to parse the segment. It's a list of activities (a)-(j). Need to find obligations: sentences that impose duty, prohibition, permission, expectation. The segment includes many clauses describing responsibilities, but not all are clearly obligations with \"shall\", \"must\", \"may\", etc. Let's read:\n\n\"(a) manufacturing, storage, and distribution of MOXATAG trade and sample product; (b) the scope and strategies ...; (c) booking sales and distribution ...; (d) handling all aspects of order processing, invoicing and collection, inventory and receivables; (e) providing customer support, including handling medical queries, and performing other functions consistent with consumer practice for prescription pharmaceuticals; (f) responding to product and medical complaints relating to MOXATAG; (g) handling all returns of MOXATAG trade and sample product; (h) handling all voluntary recalls and market withdrawals of MOXATAG. In such a situation, DD will make available to MBRK, upon request, all of DD's pertinent records on MOXATAG. Any and all reasonable and documented costs and expenses incurred by DD in the conduct ... shall be reimbursed by MBRK, except to the extent such recall or market withdrawal was the direct result of the negligence or failure of DD to comply with its obligations under this Agreement; (i) communicating ...; (j) reporting adverse reaction reports to US regulatory authorities as required by applicable US law or regulation;\"\n\nWe have obligations:\n\n- \"DD will make available to MBRK, upon request, all of DD's pertinent records on MOXATAG.\" This is a duty: \"will make available\". Modality? \"will\" indicates future, but not \"shall\". According to allowed modalities: MUST, MUST_NOT, SHOULD, MAY. \"will\" is not one of them. But we can interpret as MUST? Usually \"shall\" is MUST, \"will\" maybe SHOULD? The guidelines: we must choose one of exactly those. We need best guess. \"will make available\" is a definite obligation, akin to MUST. So modality: MUST.\n\n- \"Any and all reasonable and documented costs and expenses incurred by DD ... shall be reimbursed by MBRK\". This is an obligation on MBRK to reimburse. So obligor: MBRK, obligee: DD. Action: REIMBURSE. Object: \"Any and all reasonable and documented costs and expenses incurred by DD in the conduct of any such recall or market withdrawal of MOXATAG\". Temporal: none. Condition: \"except to the extent such recall or market withdrawal was the direct result of the negligence or failure of DD to comply with its obligations under this Agreement\". That's a condition phrase starting with \"except to the extent\". Not \"if\". The rule says condition_raws are list of literal \"if\"-type conditional phrases. This is \"except to the extent\". Not an \"if\". So maybe no condition. Could also treat as condition but not \"if\". So we leave empty.\n\n- Possibly other obligations: The list (a)-(j) are descriptions of services, but not phrased as obligations. They are enumerated responsibilities but not using \"shall\". However they could be considered obligations implied by the contract. But the text does not contain explicit modal verbs. The instruction: identify candidate obligations \u2014 sentences or clauses that impose a duty, prohibition, permission, or expectation. Even if not using \"shall\", but \"will make available\" is clear. The others are just nouns, not obligations.\n\nThus we have two obligations.\n\nNow need to extract fields.\n\nFirst obligation:\n\nSpan_text: need to include the whole clause: \"DD will make available to MBRK, upon request, all of DD's pertinent records on MOXATAG.\" Ensure verbatim. The segment includes: \"In such a situation, DD will make available to MBRK, upon request, all of DD's pertinent records on MOXATAG.\" So span_text should include leading clause \"In such a situation,\" because it's a leading clause establishing condition? It's a temporal/condition phrase. It starts with \"In such a situation,\" which is a condition. According to rule, if there is a leading clause that establishes timing, conditions, or scope, span_text must include it. So we need to include \"In such a situation, DD will make available to MBRK, upon request, all of DD's pertinent records on MOXATAG.\" That includes the leading phrase.\n\nNow fields:\n\nmodality: MUST (best guess)\n\nobligor_alias: \"DD\"\n\nobligee_alias: \"MBRK\"\n\naction: MAKE_AVAILABLE? The governing verb is \"make available\". Upper case: MAKE_AVAILABLE (maybe \"MAKE_AVAILABLE\").\n\nobject_class: maybe \"pertinent_records\". Use lowercase snake_case. Let's choose \"pertinent_records\". object_raw_text: \"all of DD's pertinent records on MOXATAG\". Must be literal substring. Yes.\n\ntemporal_raw: none? There's no explicit deadline. Could be null.\n\ncondition_raws: The leading phrase \"In such a situation\" is a condition? It's not \"if\". It's a phrase. Not \"if\". So condition list empty.\n\nSecond obligation:\n\nSpan_text: \"Any and all reasonable and documented costs and expenses incurred by DD in the conduct of any such recall or market withdrawal of MOXATAG shall be reimbursed by MBRK, except to the extent such recall or market withdrawal was the direct result of the negligence or failure of DD to comply with its obligations under this Agreement\". Need to capture entire clause. It starts with \"Any and all reasonable...\" and includes the \"except to the extent...\" part. That's part of the clause.\n\nNow fields:\n\nmodality: MUST (since \"shall be reimbursed\").\n\nobligor_alias: \"MBRK\"\n\nobligee_alias: \"DD\"\n\naction: REIMBURSE\n\nobject_class: maybe \"costs_and_expenses\". object_raw_text: \"Any and all reasonable and documented costs and expenses incurred by DD in the conduct of any such recall or market withdrawal of MOXATAG\". Must be literal substring. Yes.\n\ntemporal_raw: null.\n\ncondition_raws: The phrase \"except to the extent such recall or market withdrawal was the direct result of the negligence or failure of DD to comply with its obligations under this Agreement\" is a condition but not \"if\". So empty list.\n\nCheck that all substrings are present in span_text.\n\nNow produce JSON with confidence maybe 0.9 each.\n\nReturn object.\n\n"
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.047397627,
+          "prompt_tokens": 1740,
+          "prompt_time": 0.012364273,
+          "completion_tokens": 1611,
+          "completion_time": 2.056549206,
+          "total_tokens": 3351,
+          "total_time": 2.068913479,
+          "prompt_tokens_details": {
+            "cached_tokens": 1280
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 1343
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_aa6c5e9d8f",
+        "x_groq": {
+          "id": "req_01mb9j9vjgezj96natvjzh0y52",
+          "seed": 1764850716
+        },
+        "service_tier": "on_demand"
+      }
+    },
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-7afd70b6-b4d5-49be-abef-e0def877afce",
+        "object": "chat.completion",
+        "created": 1798838803,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"repairs\":[{\"index\":0,\"action\":\"PROVIDE\"}]}",
+              "reasoning": "We need to output repairs JSON. There's one candidate index 0, field to correct: action. Need to map \"make available\" to one of allowed verbs. Closest? Provide? \"MAKE_AVAILABLE\" means to provide records. So action should be PROVIDE. Modality is already MUST, fine. object_class is pertinent_records, fine. No temporal needed. So output:\n\n{\"repairs\":[{\"index\":0,\"action\":\"PROVIDE\"}]}\n\nCheck format: need compact JSON. Ensure no extra spaces? It's okay."
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.051837772,
+          "prompt_tokens": 2030,
+          "prompt_time": 0.533229176,
+          "completion_tokens": 135,
+          "completion_time": 0.217556633,
+          "total_tokens": 2165,
+          "total_time": 0.750785809,
+          "prompt_tokens_details": {
+            "cached_tokens": 1024
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 110
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_28a29178df",
+        "x_groq": {
+          "id": "req_01mb9jbp56ep4rzt4b24fsdmwr",
+          "seed": 1286099700
+        },
+        "service_tier": "on_demand"
+      }
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "segment_id": "C14-040",
+  "run": 1,
+  "recorded_at": "2027-01-02T08:38:08+00:00",
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_version": "v3",
+  "segment_sha256": "2effa5883aade31c6730c90618fe1a17528a80ec5bf694fa1cd758d3e0c2f1ca",
+  "guideline_version": "v0.68",
+  "responses": [
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-cc318a16-085f-4b12-8798-fdba15a0adbf",
+        "object": "chat.completion",
+        "created": 1798879052,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"obligations\":[{\"span_text\":\"NICE will purchase from Contractor inventory of Permitted Components not required (in whole or in part) according to the Forecast for the Quarter immediately following the time at which such inventory is reviewed as detailed below (hereinafter: the \\\"FIRST QUARTER\\\") as detailed below.\",\"modality\":\"MUST\",\"obligor_alias\":\"NICE\",\"obligee_alias\":\"Contractor\",\"action\":\"PURCHASE\",\"object_class\":\"inventory\",\"object_raw_text\":\"inventory of Permitted Components not required (in whole or in part) according to the Forecast for the Quarter immediately following the time at which such inventory is reviewed as detailed below (hereinafter: the \\\"FIRST QUARTER\\\")\",\"temporal_raw\":null,\"condition_raws\":[],\"confidence\":0.9}]}",
+              "reasoning": "We need to extract obligations. The segment: \"NICE will purchase from Contractor inventory ...\". This is an obligation: NICE will purchase ... So modality: WILL indicates future intent, likely MUST? The phrase \"will purchase\" is a promise, could be considered MUST. According to mapping, modality options: MUST, MUST_NOT, SHOULD, MAY. \"will purchase\" is a definite obligation, so treat as MUST. obligor_alias: \"NICE\". obligee_alias: \"Contractor\". action: PURCHASE. object_class: maybe \"inventory_of_permitted_components\". object_raw_text: \"inventory of Permitted Components not required (in whole or in part) according to the Forecast for the Quarter immediately following the time at which such inventory is reviewed as detailed below (hereinafter: the \\\"FIRST QUARTER\\\")\". temporal_raw: maybe none. condition_raws: none.\n\nBut need to ensure object_raw_text is a literal substring of span_text. The span_text must include the whole clause. Let's capture the entire sentence: \"NICE will purchase from Contractor inventory of Permitted Components not required (in whole or in part) according to the Forecast for the Quarter immediately following the time at which such inventory is reviewed as detailed below (hereinafter: the \\\"FIRST QUARTER\\\") as detailed below.\"\n\nActually the sentence repeats \"as detailed below\" twice. Let's copy exactly from segment: \"NICE will purchase from Contractor inventory of Permitted Components not required (in whole or in part) according to the Forecast for the Quarter immediately following the time at which such inventory is reviewed as detailed below (hereinafter: the \\\"FIRST QUARTER\\\") as detailed below.\"\n\nCheck: The segment text: \n\"NICE will purchase from Contractor inventory of Permitted Components not required (in whole or in part) according to the Forecast for the Quarter immediately following the time at which such inventory is reviewed as detailed below (hereinafter: the \"FIRST QUARTER\") as detailed below. The following terms shall have the definitions ascribed thereto:\"\n\nSo the sentence ends with period before \"The following terms...\". So span_text should be that sentence.\n\nNow object_raw_text: we need a phrase naming the object. Could be \"inventory of Permitted Components not required (in whole or in part) according to the Forecast for the Quarter immediately following the time at which such inventory is reviewed as detailed below (hereinafter: the \\\"FIRST QUARTER\\\")\". That's a literal substring.\n\nTemporal_raw: none.\n\nCondition_raws: none.\n\nNow produce JSON with confidence maybe 0.9.\n\nCheck that obligor_alias appears exactly as \"NICE\". obligee_alias appears as \"Contractor\". Yes.\n\nAction: PURCHASE.\n\nobject_class: maybe \"inventory\". Use \"inventory\". Lowercase snake_case.\n\nNow produce JSON.\n\n"
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.275310378,
+          "prompt_tokens": 1480,
+          "prompt_time": 0.036200021,
+          "completion_tokens": 749,
+          "completion_time": 0.830560615,
+          "total_tokens": 2229,
+          "total_time": 0.866760636,
+          "completion_tokens_details": {
+            "reasoning_tokens": 574
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_6a7ff1cbf7",
+        "x_groq": {
+          "id": "req_01mbarqzw1e64shqe1tspa04b5",
+          "seed": 1993731313
+        },
+        "service_tier": "on_demand"
+      }
+    },
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-bda63cb2-76c6-4e78-a50a-700ebd8d7aa1",
+        "object": "chat.completion",
+        "created": 1798879087,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"repairs\":[{\"index\":0,\"action\":\"PROCURE\"}]}",
+              "reasoning": "We need to correct the candidate's action field. The candidate has action \"PURCHASE\" which is not in allowed list. We must map to closest verb from list. The clause: \"NICE will purchase from Contractor inventory of Permitted Components not required ...\". The closest verb in list could be \"PROCURE\" (means to obtain/purchase). So action should be \"PROCURE\". Also modality is \"MUST\" but the clause uses \"will purchase\". According to mapping, \"will\" maps to MUST, so fine. No other fields to correct. Temporal_raw is null, not required. So we output repair for index 0 with action corrected to PROCURE. Also we must include only fields we are correcting: action. The JSON shape: {\"repairs\": [{\"index\":0,\"action\":\"PROCURE\"}]}. Ensure no extra fields."
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.277077187,
+          "prompt_tokens": 1837,
+          "prompt_time": 0.067914252,
+          "completion_tokens": 199,
+          "completion_time": 0.27042147,
+          "total_tokens": 2036,
+          "total_time": 0.338335722,
+          "completion_tokens_details": {
+            "reasoning_tokens": 175
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_81398fd456",
+        "x_groq": {
+          "id": "req_01mbars2ngecy8jkjjethvqxer",
+          "seed": 173318033
+        },
+        "service_tier": "on_demand"
+      }
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "segment_id": "C02-047",
+  "run": 2,
+  "recorded_at": "2027-01-01T21:46:33+00:00",
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_version": "v3",
+  "segment_sha256": "3e53fbe067b918f3cab100861e92da56afdd46544021463c99e20eb580d75b2b",
+  "guideline_version": "v0.62",
+  "responses": [
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-cc5264f5-786c-4f28-b1c9-d80bd3e8b403",
+        "object": "chat.completion",
+        "created": 1798839932,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"obligations\":[{\"span_text\":\"Antares and AMAG shall each maintain such records in compliance with Applicable Laws as is reasonably necessary to permit a Recall of any Products, sample Products and Trainers delivered to AMAG, AMAG's designee or customers of AMAG.\",\"modality\":\"MUST\",\"obligor_alias\":\"Antares and AMAG\",\"obligee_alias\":\"\",\"action\":\"MAINTAIN\",\"object_class\":\"records\",\"object_raw_text\":\"such records\",\"temporal_raw\":null,\"condition_raws\":[],\"confidence\":0.9},{\"span_text\":\"Each Party shall promptly (but no later than [***] of receipt of such information) notify the other by telephone (to be confirmed in writing) of any information which might affect the marketability, safety, or effectiveness of the Products, sample Products or Trainers and/or which might result in the Recall or seizure of the Products, sample Products, or Trainers.\",\"modality\":\"MUST\",\"obligor_alias\":\"Each Party\",\"obligee_alias\":\"the other\",\"action\":\"NOTIFY\",\"object_class\":\"information\",\"object_raw_text\":\"any information which might affect the marketability, safety, or effectiveness of the Products, sample Products or Trainers and/or which might result in the Recall or seizure of the Products, sample Products, or Trainers\",\"temporal_raw\":\"promptly (but no later than [***] of receipt of such information)\",\"condition_raws\":[],\"confidence\":0.9},{\"span_text\":\"Upon receiving any such notice or upon any such discovery, each Party shall cease and desist from further shipments of such Products, sample Products or Trainers in its possession or control until a decision by AMAG has been made whether a Recall or some other corrective action is necessary.\",\"modality\":\"MUST\",\"obligor_alias\":\"each Party\",\"obligee_alias\":\"\",\"action\":\"CEASE\",\"object_class\":\"shipments\",\"object_raw_text\":\"further shipments of such Products, sample Products or Trainers in its possession or control\",\"temporal_raw\":\"until a decision by AMAG has been made whether a Recall or some other corrective action is necessary\",\"condition_raws\":[],\"confidence\":0.9}]}",
+              "reasoning": "We need to extract obligations. Let's read segment.\n\n\"(a) Records and Notice. In addition to the requirements of Section 6.2, Antares and AMAG shall each maintain such records in compliance with Applicable Laws as is reasonably necessary to permit a Recall of any Products, sample Products and Trainers delivered to AMAG, AMAG's designee or customers of AMAG. Each Party shall promptly (but no later than [***] of receipt of such information) notify the other by telephone (to be confirmed in writing) of any information which might affect the marketability, safety, or effectiveness of the Products, sample Products or Trainers and/or which might result in the Recall or seizure of the Products, sample Products, or Trainers. Upon receiving any such notice or upon any such discovery, each Party shall cease and desist from further shipments of such Products, sample Products or Trainers in its possession or control until a decision by AMAG has been made whether a Recall or some other corrective action is necessary.\"\n\nWe need to identify obligations.\n\nFirst sentence: \"Antares and AMAG shall each maintain such records in compliance with Applicable Laws as is reasonably necessary to permit a Recall of any Products, sample Products and Trainers delivered ...\". Obligation: maintain records. Modality: MUST? \"shall\" => MUST. Obligor_alias: \"Antares and AMAG\". But we need exactly as appears. The phrase \"Antares and AMAG\". Obligee? Not explicit; maybe none. Could be no obligee. The spec: obligee_alias must be exactly as appears. If none, maybe empty string. In example they left empty string. So we can set \"\".\n\nAction: MAINTAIN. object_class: maybe \"records\". object_raw_text: \"such records\". temporal_raw: none. condition_raws: maybe \"In addition to the requirements of Section 6.2\". That's a leading clause. It is part of sentence: \"In addition to the requirements of Section 6.2, Antares and AMAG shall each maintain such records...\" So condition_raws should include that phrase. It's a prepositional phrase, not \"if\". The rule says condition_raws are \"if\"-type conditional phrases. This is not \"if\". So maybe no condition. So condition_raws empty.\n\nSecond obligation: \"Each Party shall promptly (but no later than [***] of receipt of such information) notify the other by telephone (to be confirmed in writing) of any information which might affect the marketability, safety, or effectiveness of the Products, sample Products or Trainers and/or which might result in the Recall or seizure of the Products, sample Products, or Trainers.\"\n\nObligor: \"Each Party\". Obligee: \"the other\". Action: NOTIFY. object_raw_text: \"any information which might affect the marketability, safety, or effectiveness of the Products, sample Products or Trainers and/or which might result in the Recall or seizure of the Products, sample Products, or Trainers\". object_class maybe \"information\". temporal_raw: \"promptly (but no later than [***] of receipt of such information)\"? The phrase includes \"but no later than [***] of receipt of such information\". That's a timing phrase. Should we include \"promptly (but no later than [***] of receipt of such information)\" as temporal_raw? It is a literal substring. Yes. So temporal_raw = \"promptly (but no later than [***] of receipt of such information)\". However \"promptly\" is adverb, but the timing phrase includes that. We'll include entire phrase.\n\nCondition_raws: none.\n\nThird obligation: \"Upon receiving any such notice or upon any such discovery, each Party shall cease and desist from further shipments of such Products, sample Products or Trainers in its possession or control until a decision by AMAG has been made whether a Recall or some other corrective action is necessary.\"\n\nObligor: \"each Party\". Obligee: none? It says \"each Party shall cease and desist ...\". No obligee. Action: CEASE (or CEASE_AND_DESIST). Use CEASE. object_class: \"further shipments\". object_raw_text: \"further shipments of such Products, sample Products or Trainers in its possession or control\". temporal_raw: maybe \"until a decision by AMAG has been made whether a Recall or some other corrective action is necessary\". That's a timing phrase. Include that. Condition_raws: leading clause \"Upon receiving any such notice or upon any such discovery\". That's a condition but not \"if\". It's a temporal clause. The spec says condition_raws are \"if\"-type conditional phrases. This is not \"if\". So maybe not include. But we could include as condition? Probably not. So condition_raws empty.\n\nNow need to ensure span_text includes any leading clause needed for temporal_raw. For third, temporal_raw is \"until a decision by AMAG has been made whether a Recall or some other corrective action is necessary\". That phrase is within the sentence after \"shall cease and desist ...\". So span_text should include entire sentence: \"Upon receiving any such notice or upon any such discovery, each Party shall cease and desist from further shipments of such Products, sample Products or Trainers in its possession or control until a decision by AMAG has been made whether a Recall or some other corrective action is necessary.\"\n\nTemporal_raw is substring of that. Good.\n\nSecond: temporal_raw includes \"promptly (but no later than [***] of receipt of such information)\". That phrase appears within the sentence after \"shall\". So span_text must include that phrase. We'll include whole sentence: \"Each Party shall promptly (but no later than [***] of receipt of such information) notify the other by telephone (to be confirmed in writing) of any information which might affect the marketability, safety, or effectiveness of the Products, sample Products or Trainers and/or which might result in the Recall or seizure of the Products, sample Products, or Trainers.\"\n\nThird: done.\n\nFirst: no temporal. Span_text: \"Antares and AMAG shall each maintain such records in compliance with Applicable Laws as is reasonably necessary to permit a Recall of any Products, sample Products and Trainers delivered to AMAG, AMAG's designee or customers of AMAG.\"\n\nCheck object_raw_text: \"such records\". That's substring. Good.\n\nNow produce JSON with obligations list. Need confidence values; we can assign 0.9 each.\n\nMake sure fields: span_text, modality, obligor_alias, obligee_alias, action, object_class, object_raw_text, temporal_raw (or null), condition_raws (list), confidence.\n\nFor first: obligee_alias empty string. temporal_raw null. condition_raws [].\n\nSecond: obligee_alias \"the other\". temporal_raw as above. condition_raws [].\n\nThird: obligee_alias \"\" (empty). temporal_raw as above. condition_raws [].\n\nNow produce compact JSON."
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.053133274,
+          "prompt_tokens": 1605,
+          "prompt_time": 0.008660556,
+          "completion_tokens": 1868,
+          "completion_time": 2.119011249,
+          "total_tokens": 3473,
+          "total_time": 2.127671805,
+          "prompt_tokens_details": {
+            "cached_tokens": 1280
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 1419
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_2247b7f56b",
+        "x_groq": {
+          "id": "req_01mb9ke3t6efk9sd2sqbka75bz",
+          "seed": 1433373806
+        },
+        "service_tier": "on_demand"
+      }
+    },
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-08c7f21c-9b64-48f6-ae47-996f5658d00f",
+        "object": "chat.completion",
+        "created": 1798839991,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"repairs\":[{\"index\":0,\"action\":\"WITHHOLD\"}]}",
+              "reasoning": "We need to produce JSON repairs. Only one candidate index 0, field to correct: action. Must choose an action from closed list that best matches \"cease and desist from further shipments\". The closest verb? Possibly \"STOP\" not in list. Could map to \"TERMINATE\" (stop shipments) or \"WITHHOLD\". \"Cease and desist from further shipments\" means to stop shipping. \"WITHHOLD\" is about not providing. \"TERMINATE\" is end something. Could be \"STOP\" but not allowed. \"WITHHOLD\" maybe appropriate: they must withhold further shipments. So action = WITHHOLD.\n\nWe must output only corrected fields: index, action. Also maybe modality etc not needed. Only include fields we correct. So JSON: {\"repairs\":[{\"index\":0,\"action\":\"WITHHOLD\"}]}\n\nCheck format: compact JSON, no extra spaces? It's okay.\n\nReturn exactly that."
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.051464826,
+          "prompt_tokens": 1940,
+          "prompt_time": 0.026867653,
+          "completion_tokens": 220,
+          "completion_time": 0.321742081,
+          "total_tokens": 2160,
+          "total_time": 0.348609734,
+          "prompt_tokens_details": {
+            "cached_tokens": 1024
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 195
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_28a29178df",
+        "x_groq": {
+          "id": "req_01mb9kfyg5e7h9s2ssn8syn0as",
+          "seed": 177107845
+        },
+        "service_tier": "on_demand"
+      }
+    }
+  ]
+}

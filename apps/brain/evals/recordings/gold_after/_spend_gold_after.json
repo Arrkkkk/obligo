@@ -1,0 +1,81 @@
+{
+  "pass": "gold-after-change",
+  "pass_cap": 234,
+  "pass_calls_used": 107,
+  "sessions": {
+    "session1-attempt1": {
+      "guideline_version": "v0.28",
+      "recording_calls": 27,
+      "catalogue_calls_charged": 0,
+      "invocations": 15,
+      "isolated": {
+        "C17-021": "HTTP 400 run1: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"\"}"
+      },
+      "halted": null
+    },
+    "session2-attempt1": {
+      "guideline_version": "v0.38",
+      "recording_calls": 3,
+      "catalogue_calls_charged": 0,
+      "invocations": 3,
+      "isolated": {},
+      "halted": null
+    },
+    "session3-attempt1": {
+      "guideline_version": "v0.41",
+      "recording_calls": 24,
+      "catalogue_calls_charged": 0,
+      "invocations": 15,
+      "isolated": {},
+      "halted": null
+    },
+    "session4-attempt1": {
+      "guideline_version": "v0.48",
+      "recording_calls": 4,
+      "catalogue_calls_charged": 0,
+      "invocations": 3,
+      "isolated": {},
+      "halted": null
+    },
+    "session5-attempt1": {
+      "guideline_version": "v0.62",
+      "recording_calls": 12,
+      "catalogue_calls_charged": 0,
+      "invocations": 6,
+      "isolated": {},
+      "halted": null
+    },
+    "session6-attempt1": {
+      "guideline_version": "v0.64",
+      "recording_calls": 6,
+      "catalogue_calls_charged": 0,
+      "invocations": 3,
+      "isolated": {},
+      "halted": null
+    },
+    "session7-attempt1": {
+      "guideline_version": "v0.65",
+      "recording_calls": 12,
+      "catalogue_calls_charged": 0,
+      "invocations": 6,
+      "isolated": {},
+      "halted": null
+    },
+    "session9-attempt1": {
+      "guideline_version": "v0.28",
+      "recording_calls": 4,
+      "catalogue_calls_charged": 0,
+      "invocations": 3,
+      "isolated": {},
+      "halted": null
+    },
+    "session10-attempt1": {
+      "guideline_version": "v0.68",
+      "recording_calls": 15,
+      "catalogue_calls_charged": 0,
+      "invocations": 2,
+      "isolated": {},
+      "halted": "call budget exhausted: 15/15 used. Cassettes already written are complete and will be skipped on resume."
+    }
+  }
+}

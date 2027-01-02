@@ -1,0 +1,94 @@
+{
+  "segment_id": "C20-005",
+  "run": 2,
+  "recorded_at": "2027-01-02T08:53:16+00:00",
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_version": "v3",
+  "segment_sha256": "e0b5118a2bc9f63eadff3fc4d0b1c94d704cfc1c73c69d31a741497a3d1cfaa5",
+  "guideline_version": "v0.68",
+  "responses": [
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-5025b3fd-464a-4491-93d8-f8afba74b335",
+        "object": "chat.completion",
+        "created": 1798879960,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"obligations\":[{\"span_text\":\"a) For the first sixty (60) minutes of Downtime during Normal Business Hours or the first four (4) hours of Downtime outside of Normal Business Hours (\\\"Initial Downtime\\\"), eGain will credit Customer's account for one (1) day of service.\",\"modality\":\"MUST\",\"obligor_alias\":\"eGain\",\"obligee_alias\":\"Customer\",\"action\":\"CREDIT\",\"object_class\":\"service_day\",\"object_raw_text\":\"Customer's account for one (1) day of service\",\"temporal_raw\":null,\"condition_raws\":[\"For the first sixty (60) minutes of Downtime during Normal Business Hours or the first four (4) hours of Downtime outside of Normal Business Hours (\\\"Initial Downtime\\\")\"],\"confidence\":0.95}]}",
+              "reasoning": "We need to extract obligations. The segment: \"a) For the first sixty (60) minutes of Downtime during Normal Business Hours or the first four (4) hours of Downtime outside of Normal Business Hours (\"Initial Downtime\"), eGain will credit Customer's account for one (1) day of service.\"\n\nWe need to identify obligation: eGain will credit Customer's account for one day of service. That's a duty (MUST? The language \"will\" indicates a promise, likely MUST). Modality: MUST (or SHOULD?). Usually \"will\" is a commitment, treat as MUST.\n\nSpan_text must include leading clause if any condition. The clause includes \"For the first sixty (60) minutes of Downtime during Normal Business Hours or the first four (4) hours of Downtime outside of Normal Business Hours (\"Initial Downtime\"), eGain will credit Customer's account for one (1) day of service.\"\n\nWe need to include the leading clause because it sets condition. So span_text is the whole sentence as above.\n\nNow fill fields:\n\nspan_text: exactly as in segment, including leading \"a) \" maybe? The segment includes \"a) \" at start. Should we include that? It's part of the clause. The obligation is after the comma. The leading clause includes the condition. The \"a) \" is just enumeration, but it's part of text. Should we include it? The obligation clause includes \"a) For the first ...\". The \"a)\" is part of the sentence. Probably include it as part of span_text.\n\nThus span_text = \"a) For the first sixty (60) minutes of Downtime during Normal Business Hours or the first four (4) hours of Downtime outside of Normal Business Hours (\\\"Initial Downtime\\\"), eGain will credit Customer's account for one (1) day of service.\"\n\nMake sure to escape quotes correctly in JSON.\n\nmodality: \"MUST\"\n\nobligor_alias: \"eGain\"\n\nobligee_alias: \"Customer\"\n\naction: \"CREDIT\"\n\nobject_class: maybe \"account_credit\" or \"service_day\". Use \"service_day\". object_raw_text: \"Customer's account for one (1) day of service\" maybe the object is \"Customer's account for one (1) day of service\". The object phrase is what is being credited. Could be \"Customer's account\". But the object of credit is \"one (1) day of service\". Let's choose object_raw_text: \"Customer's account for one (1) day of service\". That's literal substring.\n\ntemporal_raw: The condition is \"For the first sixty (60) minutes of Downtime during Normal Business Hours or the first four (4) hours of Downtime outside of Normal Business Hours (\\\"Initial Downtime\\\")\". That's a condition, not temporal deadline. But it's a condition phrase. The rule: temporal_raw is deadline/timing phrase. This is a condition phrase, not a deadline. So temporal_raw = null.\n\ncondition_raws: list of condition phrases. The leading clause is a condition: \"For the first sixty (60) minutes of Downtime during Normal Business Hours or the first four (4) hours of Downtime outside of Normal Business Hours (\\\"Initial Downtime\\\")\". That's a literal substring. So condition_raws = [\"For the first sixty (60) minutes of Downtime during Normal Business Hours or the first four (4) hours of Downtime outside of Normal Business Hours (\\\"Initial Downtime\\\")\"]\n\nCheck that substring appears exactly in span_text. Yes.\n\nNow confidence: we need to include confidence field? The example includes confidence. The spec didn't mention confidence explicitly but examples have it. The required shape includes confidence? The instruction says \"respond with a single JSON object of exactly this shape (illustrative values shown, always return real data or an empty list): {\"obligations\": [{... \"confidence\": 0.9}]}\". So we need confidence field. Provide maybe 0.95.\n\nNow produce JSON compact.\n\nMake sure to escape quotes inside string.\n\nSpan_text includes double quotes around Initial Downtime. In JSON need to escape them as \\\". Also need to escape backslashes? Not needed.\n\nThus final JSON.\n\n"
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.316039749,
+          "prompt_tokens": 1463,
+          "prompt_time": 0.035528067,
+          "completion_tokens": 1040,
+          "completion_time": 1.24017499,
+          "total_tokens": 2503,
+          "total_time": 1.2757030569999999,
+          "completion_tokens_details": {
+            "reasoning_tokens": 862
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_863d7a757a",
+        "x_groq": {
+          "id": "req_01mbaskp5ae3dvqcjxjp10fv74",
+          "seed": 1127775114
+        },
+        "service_tier": "on_demand"
+      }
+    },
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-cf31b8fa-3af9-4106-a784-75a9fdb97aa6",
+        "object": "chat.completion",
+        "created": 1798879995,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"repairs\":[{\"index\":0,\"action\":\"PROVIDE\"}]}",
+              "reasoning": "We need to produce repairs JSON. Only one candidate, index 0, field to correct: action. Must choose from allowed list, closest verb to \"credit\". The clause: \"eGain will credit Customer's account for one (1) day of service.\" Credit is like \"provide\" or \"grant\". Provide is about giving something. Grant also. Which is closer? Credit as in give a credit to account, i.e., \"provide\" a credit. I'd choose PROVIDE. Action must be uppercase from list. So action: \"PROVIDE\". No other fields to correct. So output JSON with repairs array containing object with index 0, action \"PROVIDE\". Only include corrected fields; we can include only action. The schema: {\"repairs\": [{\"index\": 0, \"action\": \"PROVIDE\"}]}. Ensure valid compact JSON."
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.276631432,
+          "prompt_tokens": 1819,
+          "prompt_time": 0.019256907,
+          "completion_tokens": 204,
+          "completion_time": 0.306469243,
+          "total_tokens": 2023,
+          "total_time": 0.32572615,
+          "prompt_tokens_details": {
+            "cached_tokens": 1024
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 179
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_ecd4761a2d",
+        "x_groq": {
+          "id": "req_01mbasmrz4e9994rybd13faz82",
+          "seed": 1786331444
+        },
+        "service_tier": "on_demand"
+      }
+    }
+  ]
+}

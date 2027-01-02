@@ -1,0 +1,51 @@
+{
+  "segment_id": "C04-139",
+  "run": 3,
+  "recorded_at": "2026-12-08T18:33:26+00:00",
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_version": "v3",
+  "segment_sha256": "d1a345da0c431502399e4ce82d9aa58ed2d36da9e667c6f50e27410013ca2b46",
+  "guideline_version": "v0.48",
+  "responses": [
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-c866533d-deac-4eff-a63a-c956ccb05ce9",
+        "object": "chat.completion",
+        "created": 1796754805,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"obligations\":[{\"span_text\":\"(5) Bellicum shall use, and will cause its Subcontractors and Licensees to use, Miltenyi Products in accordance with all Applicable Laws and all requirements of Regulatory Authorities applicable to such use.\",\"modality\":\"MUST\",\"obligor_alias\":\"Bellicum\",\"obligee_alias\":\"\",\"action\":\"USE\",\"object_class\":\"miltenyi_products\",\"object_raw_text\":\"Miltenyi Products\",\"temporal_raw\":null,\"condition_raws\":[],\"confidence\":0.9}]}",
+              "reasoning": "We need to extract obligations. The segment: \"(5) Bellicum shall use, and will cause its Subcontractors and Licensees to use, Miltenyi Products in accordance with all Applicable Laws and all requirements ...\". This is an obligation: Bellicum shall use ... and cause its Subcontractors and Licensees to use ... So obligor is \"Bellicum\". Obligee? Not explicitly mentioned; maybe it's implied to Miltenyi? The clause says \"use Miltenyi Products ...\". Obligee could be \"Miltenyi\"? Not in text. The clause does not specify a party to whom the duty is owed. The instruction expects obligee_alias: the party the obligation is owed to, exactly as appears within span_text. If none, we can leave empty string? In example they left obligee_alias empty string. So we can set \"\".\n\nSpan_text must include the whole clause. Include leading \"(5)\"? That's a numbering, not part of clause but part of text. Should we include? It's part of segment. The clause starts with \"(5) Bellicum shall use, and will cause its Subcontractors and Licensees to use, Miltenyi Products in accordance with all Applicable Laws and all requirements of Regulatory Authorities applicable to such use.\" So include that entire sentence.\n\nModality: \"shall\" => MUST. Also \"will cause\" also indicates must. So modality MUST.\n\nAction: governing verb: USE? Or \"USE\" maybe. Could be \"USE\". The clause includes \"shall use\" and \"will cause ... to use\". The primary action is \"USE\". So action \"USE\".\n\nObject_class: maybe \"miltenyi_products\". object_raw_text: \"Miltenyi Products\". Temporal_raw: none. Condition_raws: none.\n\nCheck that object_raw_text is substring: yes.\n\nSpan_text includes everything. Ensure no extra spaces.\n\nLet's craft JSON.\n\nConfidence: we need include confidence field? The spec example includes confidence. Not required? The shape includes confidence in example but not mandated. The instruction says respond with JSON object of exactly this shape (illustrative values shown). It includes confidence. Probably we need include confidence for each obligation. Not explicitly required but likely expected. We'll include confidence 0.9.\n\nThus output:\n\n{\n \"obligations\": [\n   {\n     \"span_text\": \"(5) Bellicum shall use, and will cause its Subcontractors and Licensees to use, Miltenyi Products in accordance with all Applicable Laws and all requirements of Regulatory Authorities applicable to such use.\",\n     \"modality\": \"MUST\",\n     \"obligor_alias\": \"Bellicum\",\n     \"obligee_alias\": \"\",\n     \"action\": \"USE\",\n     \"object_class\": \"miltenyi_products\",\n     \"object_raw_text\": \"Miltenyi Products\",\n     \"temporal_raw\": null,\n     \"condition_raws\": [],\n     \"confidence\": 0.9\n   }\n ]\n}\n\nCheck that temporal_raw null is allowed. Yes.\n\nReturn compact JSON, no extra whitespace? It's okay.\n\n"
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.514032155,
+          "prompt_tokens": 1456,
+          "prompt_time": 0.07537693,
+          "completion_tokens": 752,
+          "completion_time": 1.6156163719999999,
+          "total_tokens": 2208,
+          "total_time": 1.6909933019999999,
+          "completion_tokens_details": {
+            "reasoning_tokens": 632
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_e1a78f200e",
+        "x_groq": {
+          "id": "req_01m9bex2g5etwv9t1he34j7yrq",
+          "seed": 1865169142
+        },
+        "service_tier": "on_demand"
+      }
+    }
+  ]
+}

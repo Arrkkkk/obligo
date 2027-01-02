@@ -1,0 +1,91 @@
+{
+  "segment_id": "E02-006",
+  "run": 3,
+  "recorded_at": "2027-01-02T08:06:03+00:00",
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_version": "v3",
+  "segment_sha256": "24520d5cce374e6e56d2fb0e4c5cae10ad2e4af699c242679c0ac1be052805e7",
+  "guideline_version": "v0.64",
+  "responses": [
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-f3dfb0fb-2562-44c7-b393-69793fa82152",
+        "object": "chat.completion",
+        "created": 1798877127,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"obligations\":[{\"span_text\":\"b) MedQuist shall provide CBay with the billing data necessary for CBay to generate an invoice for the work performed by MedQuist to a Client Facility under this Agreement.\",\"modality\":\"MUST\",\"obligor_alias\":\"MedQuist\",\"obligee_alias\":\"CBay\",\"action\":\"PROVIDE\",\"object_class\":\"billing_data\",\"object_raw_text\":\"the billing data necessary for CBay to generate an invoice for the work performed by MedQuist to a Client Facility under this Agreement\",\"temporal_raw\":null,\"condition_raws\":[],\"confidence\":0.9},{\"span_text\":\"CBay will in turn generate an invoice to Client Facility consistent with the billing data from MedQuist within three (3) calendar days of receipt of the billing data from MedQuist.\",\"modality\":\"MUST\",\"obligor_alias\":\"CBay\",\"obligee_alias\":\"Client Facility\",\"action\":\"GENERATE\",\"object_class\":\"invoice\",\"object_raw_text\":\"an invoice to Client Facility consistent with the billing data from MedQuist\",\"temporal_raw\":\"within three (3) calendar days of receipt of the billing data from MedQuist\",\"condition_raws\":[],\"confidence\":0.9}]}",
+              "reasoning": "We need to extract obligations. The segment contains two sentences:\n\n1. \"b) MedQuist shall provide CBay with the billing data necessary for CBay to generate an invoice for the work performed by MedQuist to a Client Facility under this Agreement.\"\n\nObligation: MedQuist shall provide CBay with the billing data necessary...\n\nModality: MUST? The phrase \"shall\" indicates MUST. So modality MUST.\n\nObligor_alias: \"MedQuist\". Obligee_alias: \"CBay\". Action: PROVIDE. Object_class: maybe \"billing_data\". object_raw_text: \"the billing data necessary for CBay to generate an invoice for the work performed by MedQuist to a Client Facility under this Agreement\". That's long but it's literal substring. Temporal_raw: none. Condition_raws: none.\n\nCheck span_text must include entire clause. Should we include leading \"b)\"? The clause starts with \"b) MedQuist shall provide CBay with the billing data necessary for CBay to generate an invoice for the work performed by MedQuist to a Client Facility under this Agreement.\" Include \"b)\"? It's part of the text. The obligation phrase includes \"b)\". The leading \"b)\" is not a condition or temporal, but it's part of the text. Should we include it? The span_text should be the exact substring that states the obligation. Including \"b)\" is okay as it's part of the sentence. It doesn't affect fields.\n\n2. \"CBay will in turn generate an invoice to Client Facility consistent with the billing data from MedQuist within three (3) calendar days of receipt of the billing data from MedQuist.\"\n\nObligation: CBay will generate an invoice to Client Facility ... within three (3) calendar days of receipt... The modality: \"will\" indicates MUST? Usually \"will\" is a future obligation, considered MUST. According to guidelines, we map to MUST. So modality MUST.\n\nObligor_alias: \"CBay\". Obligee_alias: maybe \"Client Facility\". Action: GENERATE. Object_class: \"invoice\". object_raw_text: \"an invoice to Client Facility consistent with the billing data from MedQuist\". Temporal_raw: \"within three (3) calendar days of receipt of the billing data from MedQuist\". Condition_raws: none.\n\nCheck that temporal_raw is literal substring of span_text. Yes.\n\nNow produce JSON with two obligations, include confidence maybe 0.9 each.\n\nMake sure fields: span_text, modality, obligor_alias, obligee_alias, action, object_class, object_raw_text, temporal_raw, condition_raws, confidence.\n\nObligee_alias for first: \"CBay\". For second: \"Client Facility\". Ensure exact substrings.\n\nLet's copy exact text for span_text.\n\nFirst sentence: \"b) MedQuist shall provide CBay with the billing data necessary for CBay to generate an invoice for the work performed by MedQuist to a Client Facility under this Agreement.\"\n\nSecond sentence: \"CBay will in turn generate an invoice to Client Facility consistent with the billing data from MedQuist within three (3) calendar days of receipt of the billing data from MedQuist.\"\n\nMake sure no trailing spaces.\n\nNow produce JSON compact."
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.15552213,
+          "prompt_tokens": 1482,
+          "prompt_time": 0.03569681,
+          "completion_tokens": 929,
+          "completion_time": 1.053000045,
+          "total_tokens": 2411,
+          "total_time": 1.088696855,
+          "completion_tokens_details": {
+            "reasoning_tokens": 665
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_9ac03328a7",
+        "x_groq": {
+          "id": "req_01mbapx7njekrbj0a3pmvc6d93",
+          "seed": 1894507000
+        },
+        "service_tier": "on_demand"
+      }
+    },
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-224d15b8-b181-4a9e-bf0c-29b64ef50dd6",
+        "object": "chat.completion",
+        "created": 1798877162,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"repairs\":[{\"index\":0,\"action\":\"PROVIDE\"}]}",
+              "reasoning": "We need to produce JSON repairs for index 0, correcting action field. Must choose an action from list that best matches \"generate an invoice\". Options: REPORT, PROVIDE, DELIVER, PROCESS, etc. \"Generate\" is akin to \"produce\" maybe \"PROVIDE\" or \"REPORT\". Could be \"PROVIDE\" (provide an invoice). Or \"PROCESS\" (process invoice). The clause: \"CBay will ... generate an invoice to Client Facility\". The best verb from list: \"PROVIDE\" (to give). Or \"DELIVER\" (to deliver invoice). \"GENERATE\" is about creation, not in list. \"PROVIDE\" seems appropriate. So set action: \"PROVIDE\". Also need to ensure other fields unchanged. Only action field to correct. So output JSON with repairs array containing object with index 0, action \"PROVIDE\". No other fields. Ensure proper JSON compact.\n\n"
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.307019065,
+          "prompt_tokens": 1812,
+          "prompt_time": 0.063926629,
+          "completion_tokens": 219,
+          "completion_time": 0.288838704,
+          "total_tokens": 2031,
+          "total_time": 0.352765333,
+          "completion_tokens_details": {
+            "reasoning_tokens": 194
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_6334eaf895",
+        "x_groq": {
+          "id": "req_01mbapyaf1efsvjwrznz8ptmzy",
+          "seed": 638405927
+        },
+        "service_tier": "on_demand"
+      }
+    }
+  ]
+}

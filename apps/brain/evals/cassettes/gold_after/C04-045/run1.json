@@ -1,0 +1,51 @@
+{
+  "segment_id": "C04-045",
+  "run": 1,
+  "recorded_at": "2027-01-02T08:34:22+00:00",
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_version": "v3",
+  "segment_sha256": "0c507165fec276fd5fde2b27dd31f41ced18a48a803b1e112f4245107ff08d5f",
+  "guideline_version": "v0.68",
+  "responses": [
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-4dbeb990-24d7-40ef-98ba-81ae1bd1a3d4",
+        "object": "chat.completion",
+        "created": 1798878862,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"obligations\":[{\"span_text\":\"Within [...] days from the Effective Date (or such longer period as agreed by the Parties in writing, but in any event prior to the first delivery of Clinical Grade Product to Bellicum), the Parties shall enter into an agreement on mutually acceptable, commercially reasonable terms that details the quality assurance obligations of each Party relating to Clinical Grade Products (the \\\"Quality Agreement\\\").\",\"modality\":\"MUST\",\"obligor_alias\":\"the Parties\",\"obligee_alias\":\"\",\"action\":\"ENTER\",\"object_class\":\"quality_agreement\",\"object_raw_text\":\"an agreement on mutually acceptable, commercially reasonable terms that details the quality assurance obligations of each Party relating to Clinical Grade Products (the \\\"Quality Agreement\\\")\",\"temporal_raw\":\"Within [...] days from the Effective Date (or such longer period as agreed by the Parties in writing, but in any event prior to the first delivery of Clinical Grade Product to Bellicum)\",\"condition_raws\":[],\"confidence\":0.9}]}",
+              "reasoning": "We need to extract obligations. Let's read segment.\n\n\"(e) Quality Agreement. Within [...] days from the Effective Date (or such longer period as agreed by the Parties in writing, but in any event prior to the first delivery of Clinical Grade Product to Bellicum), the Parties shall enter into an agreement on mutually acceptable, commercially reasonable terms that details the quality assurance obligations of each Party relating to Clinical Grade Products (the \"Quality Agreement\"). In the event of a conflict between the terms of the Quality Agreement and the terms of this Agreement, the provisions of this Agreement shall govern; provided, however, that the Quality Agreement shall govern in respect of quality issues.\"\n\nWe have obligations:\n\n1. \"Within [...] days from the Effective Date (or such longer period as agreed by the Parties in writing, but in any event prior to the first delivery of Clinical Grade Product to Bellicum), the Parties shall enter into an agreement on mutually acceptable, commercially reasonable terms that details the quality assurance obligations of each Party relating to Clinical Grade Products (the \"Quality Agreement\").\"\n\nObligation: Parties shall enter into an agreement (the Quality Agreement). Modality: MUST? The phrase \"shall\" indicates MUST. Obligor: the Parties (both). Obligee: maybe each other? The clause doesn't specify a specific obligee; it's mutual. Could set obligee_alias as empty string? The spec expects obligee_alias exactly as appears. In span_text, there is no explicit obligee. So we could set obligee_alias to \"\" (empty). That's allowed? Example earlier had empty string for obligee. Yes.\n\nAction: ENTER (or ENTER_INTO?). The governing verb is \"enter\". Upper case: ENTER. Object: \"an agreement on mutually acceptable, commercially reasonable terms that details the quality assurance obligations of each Party relating to Clinical Grade Products (the \\\"Quality Agreement\\\")\". That's long. object_class: maybe \"quality_agreement\". object_raw_text: the phrase naming the object. Could be \"an agreement on mutually acceptable, commercially reasonable terms that details the quality assurance obligations of each Party relating to Clinical Grade Products (the \\\"Quality Agreement\\\")\". Must be literal substring of span_text. Yes.\n\nTemporal_raw: \"Within [...] days from the Effective Date (or such longer period as agreed by the Parties in writing, but in any event prior to the first delivery of Clinical Grade Product to Bellicum)\". That's the leading clause. Must be literal substring. Yes.\n\nCondition_raws: none? There's no \"if\". The leading clause is temporal, not condition. So empty list.\n\n2. Second clause: \"In the event of a conflict between the terms of the Quality Agreement and the terms of this Agreement, the provisions of this Agreement shall govern; provided, however, that the Quality Agreement shall govern in respect of quality issues.\"\n\nObligation: The provisions of this Agreement shall govern (i.e., must govern). Also \"the Quality Agreement shall govern in respect of quality issues\". These are statements of rule, not obligations? They are obligations on parties to follow? Could be considered obligations: parties must follow the governing provisions. But the clause is about which document governs. It's a rule, not a duty to act. Might be considered an obligation: \"the provisions of this Agreement shall govern\" is a statement of effect, not an action. Usually obligations are \"shall do something\". Here \"shall govern\" is a verb but it's about the provisions governing. Could be considered an obligation of the parties to apply the provisions. But ambiguous. Might still be extracted.\n\nWe need to decide. The instruction: identify candidate obligations \u2014 sentences or clauses that impose a duty, prohibition, permission, or expectation on one party toward another. \"shall govern\" imposes expectation that the provisions govern. That's a rule, not a duty to act. Might be considered an obligation of the parties to follow the provisions. However there is no explicit obligor; it's the provisions themselves. Not a party. So maybe not include.\n\nThus only one obligation.\n\nNow construct JSON.\n\nNeed confidence field? Example includes confidence. Not required but likely needed. The spec didn't mention confidence but examples include. The shape includes confidence. Should we include? The spec says \"For each candidate obligation you find, extract: ...\" It didn't list confidence, but examples include confidence. Probably we should include confidence. Safer to include confidence numeric.\n\nWe'll set confidence 0.9.\n\nNow produce JSON compact.\n\nCheck span_text includes leading clause. Must include entire sentence up to period. Let's capture exactly:\n\n\"Within [...] days from the Effective Date (or such longer period as agreed by the Parties in writing, but in any event prior to the first delivery of Clinical Grade Product to Bellicum), the Parties shall enter into an agreement on mutually acceptable, commercially reasonable terms that details the quality assurance obligations of each Party relating to Clinical Grade Products (the \\\"Quality Agreement\\\").\"\n\nMake sure to include the period at end. The segment includes parentheses and quotes. Use same double quotes escaped.\n\nNow object_raw_text: \"an agreement on mutually acceptable, commercially reasonable terms that details the quality assurance obligations of each Party relating to Clinical Grade Products (the \\\"Quality Agreement\\\")\". Must be exact substring. Yes.\n\nTemporal_raw: \"Within [...] days from the Effective Date (or such longer period as agreed by the Parties in writing, but in any event prior to the first delivery of Clinical Grade Product to Bellicum)\". Include exactly as in span_text (without trailing comma). In span_text, after that clause there is a comma then \"the Parties shall...\". So include up to before comma. That's fine.\n\nNow produce JSON.\n\n"
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.158819198,
+          "prompt_tokens": 1530,
+          "prompt_time": 0.036941942,
+          "completion_tokens": 1355,
+          "completion_time": 1.725865043,
+          "total_tokens": 2885,
+          "total_time": 1.762806985,
+          "completion_tokens_details": {
+            "reasoning_tokens": 1144
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_f78e8edd60",
+        "x_groq": {
+          "id": "req_01mbarj539esnrnjm1d56k7cv2",
+          "seed": 1752757258
+        },
+        "service_tier": "on_demand"
+      }
+    }
+  ]
+}

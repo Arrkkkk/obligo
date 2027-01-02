@@ -1,0 +1,91 @@
+{
+  "segment_id": "C06-018",
+  "run": 1,
+  "recorded_at": "2027-01-02T08:36:57+00:00",
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_version": "v3",
+  "segment_sha256": "bf9d0df2a77dbd39fff7cda8c7f5085c547a3cceead69ba7272950639d1a91c6",
+  "guideline_version": "v0.68",
+  "responses": [
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-98949752-7299-4456-8235-a77518145139",
+        "object": "chat.completion",
+        "created": 1798878981,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"obligations\":[{\"span_text\":\"(xx) in addition to the Lease/Contract Designation Rights, Purchaser shall have the right, upon written notice to Merchant and as reflected in notices filed in the Bankruptcy Cases from time to time, direct Merchant to reject any Lease or Contract as specified by Purchaser;\",\"modality\":\"MAY\",\"obligor_alias\":\"Purchaser\",\"obligee_alias\":\"\",\"action\":\"DIRECT\",\"object_class\":\"lease_or_contract\",\"object_raw_text\":\"any Lease or Contract\",\"temporal_raw\":null,\"condition_raws\":[],\"confidence\":0.9}]}",
+              "reasoning": "We need to extract obligations. The segment:\n\n\"(xx) in addition to the Lease/Contract Designation Rights, Purchaser shall have the right, upon written notice to Merchant and as reflected in notices filed in the Bankruptcy Cases from time to time, direct Merchant to reject any Lease or Contract as specified by Purchaser;\"\n\nWe need to find obligations: This clause says \"Purchaser shall have the right ... direct Merchant to reject any Lease or Contract as specified by Purchaser\". That's a permission (right) not a duty. The modality: \"MAY\" perhaps? The phrase \"shall have the right\" indicates permission, not obligation. So modality likely \"MAY\". The obligor is Purchaser? Actually the action is \"direct\". Purchaser shall have the right to direct Merchant to reject... So the obligation is that Purchaser may direct Merchant. That's a permission, not a duty. So we can still extract as an obligation candidate with modality MAY.\n\nSpan_text must be exact substring. Include leading clause \"(xx) in addition to the Lease/Contract Designation Rights, Purchaser shall have the right, upon written notice to Merchant and as reflected in notices filed in the Bankruptcy Cases from time to time, direct Merchant to reject any Lease or Contract as specified by Purchaser;\"\n\nWe need to include the whole clause. The object: \"any Lease or Contract\". Action: DIRECT. Object_class maybe \"lease_or_contract\". object_raw_text: \"any Lease or Contract\". temporal_raw: maybe none. condition_raws: there are conditions: \"upon written notice to Merchant\" and \"as reflected in notices filed in the Bankruptcy Cases from time to time\". Those are \"upon\" conditions, not \"if\". The rule says condition_raws are literal \"if\"-type conditional phrases. These are \"upon\" not \"if\". So maybe condition_raws empty. Temporal none.\n\nObligee: Merchant? The direction is to Merchant, but the obligation is Purchaser directing Merchant. The obligee is maybe Merchant? The clause is about Purchaser's right to direct Merchant. The obligation is on Purchaser to direct? Actually it's a permission, not an obligation. But we still list obligee maybe Merchant as the party being directed. The instruction: obligee_alias: the party the obligation is owed to. In this case, the action is \"direct Merchant\". The obligation is Purchaser may direct Merchant; the obligation is owed to Merchant? Not exactly. Could be no obligee. But we need to fill a literal string. Could be empty string. In example they left obligee empty when none. So we can set obligee_alias to \"\".\n\nConfidence maybe 0.9.\n\nNow produce JSON.\n\nCheck span_text includes everything. Ensure no extra spaces. Use exactly as in segment, including leading \"(xx)\". The segment includes newline? It's one line. We'll copy exactly.\n\nSpan_text: \"(xx) in addition to the Lease/Contract Designation Rights, Purchaser shall have the right, upon written notice to Merchant and as reflected in notices filed in the Bankruptcy Cases from time to time, direct Merchant to reject any Lease or Contract as specified by Purchaser;\"\n\nMake sure punctuation matches.\n\nNow produce JSON."
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.271416033,
+          "prompt_tokens": 1459,
+          "prompt_time": 0.035840304,
+          "completion_tokens": 785,
+          "completion_time": 0.995450913,
+          "total_tokens": 2244,
+          "total_time": 1.031291217,
+          "completion_tokens_details": {
+            "reasoning_tokens": 654
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_b122d113d3",
+        "x_groq": {
+          "id": "req_01mbarnt99e5fastwdy0erz798",
+          "seed": 1540941692
+        },
+        "service_tier": "on_demand"
+      }
+    },
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-80635f2e-ff90-4ed0-855f-4584b96ee268",
+        "object": "chat.completion",
+        "created": 1798879016,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"repairs\": []}",
+              "reasoning": "We need to produce repairs JSON. Only one candidate, index 0, field to correct: action. Must choose an action from list that best matches \"direct Merchant to reject any Lease or Contract\". The verb \"direct\" is not in list. Which listed verb is closest? Possibly \"INSTRUCT\" not there. Could map to \"COMPLY\"? No. \"DIRECT\" could be akin to \"ORDER\". Not in list. Could be \"REQUEST\"? Not there. Maybe \"NOTIFY\"? The clause says Purchaser shall have the right, upon written notice to Merchant ... direct Merchant to reject any Lease or Contract. The action is to \"direct\" meaning to instruct. Among list, maybe \"COMPLY\" (as in obligor must comply with direction) but action is about what Purchaser does: they direct. Could be \"NOTIFY\" (they give notice). But the core action is \"direct\". Could map to \"INSTRUCT\" but not allowed. Could map to \"REQUEST\". Not allowed. Could map to \"COMPLY\"? Not correct. Could map to \"EXECUTE\"? Not correct. Could map to \"PROVIDE\"? Not correct. Could map to \"REPORT\"? No.\n\nWe might consider that if no verb fits, we should omit the candidate entirely. The instruction: \"If genuinely none of the listed verbs fits the clause, omit that candidate from your response entirely rather than guessing a verb that changes what the clause means.\"\n\nThus we need to decide if any verb fits. The clause: Purchaser shall have the right ... direct Merchant to reject any Lease or Contract. The action is \"direct\". The list does not have a verb for giving direction. \"NOTIFY\" is about informing, but direction is more like \"order\". Not a good fit. Could \"COMPLY\" be used? That would be the Merchant complying with direction, not the Purchaser's action. So likely none fits. So we should omit this candidate entirely, resulting in empty repairs list.\n\nThus output: {\"repairs\": []}."
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.155912561,
+          "prompt_tokens": 1773,
+          "prompt_time": 0.046713787,
+          "completion_tokens": 429,
+          "completion_time": 0.597358485,
+          "total_tokens": 2202,
+          "total_time": 0.644072272,
+          "completion_tokens_details": {
+            "reasoning_tokens": 414
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_461d711d19",
+        "x_groq": {
+          "id": "req_01mbarpx2sexwrhqvx60m3zxpe",
+          "seed": 1679364374
+        },
+        "service_tier": "on_demand"
+      }
+    }
+  ]
+}

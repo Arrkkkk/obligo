@@ -1,0 +1,54 @@
+{
+  "segment_id": "C06-016",
+  "run": 2,
+  "recorded_at": "2026-12-25T16:36:38+00:00",
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_version": "v3",
+  "segment_sha256": "871a71a8954b8de2e74f4b20acb131a217d9695937ba265fbbafccaca44460be",
+  "guideline_version": "v0.41",
+  "responses": [
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-33c1aac9-aa9e-4b3f-929a-eb437e0f739a",
+        "object": "chat.completion",
+        "created": 1798216597,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"obligations\":[{\"span_text\":\"(xviii) the designee under any Lease/Contract Assumption Notice shall be required, if requested by the applicable counterparty, to provide adequate assurance of future performance with respect to such Lease or Contract if the applicable counterparty so requests;\",\"modality\":\"MUST\",\"obligor_alias\":\"the designee\",\"obligee_alias\":\"the applicable counterparty\",\"action\":\"PROVIDE\",\"object_class\":\"adequate_assurance\",\"object_raw_text\":\"adequate assurance of future performance\",\"temporal_raw\":null,\"condition_raws\":[\"if requested by the applicable counterparty\",\"if the applicable counterparty so requests\"],\"confidence\":0.9}]}",
+              "reasoning": "We need to extract obligations. The segment: \"(xviii) the designee under any Lease/Contract Assumption Notice shall be required, if requested by the applicable counterparty, to provide adequate assurance of future performance with respect to such Lease or Contract if the applicable counterparty so requests;\"\n\nWe need to identify obligation: \"the designee ... shall be required, if requested by the applicable counterparty, to provide adequate assurance of future performance with respect to such Lease or Contract if the applicable counterparty so requests;\"\n\nObligation modality: \"shall be required\" indicates MUST? It's a requirement. So modality MUST.\n\nObligor_alias: \"the designee\". Must be exactly as appears: \"the designee\". Obligee_alias: who is the party receiving? The clause says \"if requested by the applicable counterparty\". The obligation is to provide assurance to the applicable counterparty? The phrase \"to provide adequate assurance of future performance with respect to such Lease or Contract\" but not explicitly to whom. Could be to the applicable counterparty. But the obligee alias must be literal substring in span_text. The phrase \"applicable counterparty\" appears. So we could set obligee_alias as \"the applicable counterparty\". However the phrase appears twice: \"the applicable counterparty\". So we can use that.\n\nAction: \"PROVIDE\". Object_class: maybe \"adequate_assurance\". object_raw_text: \"adequate assurance of future performance\". Temporal_raw: none. Condition_raws: there are two conditional phrases: \"if requested by the applicable counterparty\" and \"if the applicable counterparty so requests\". Both are literal substrings. Need to include them as separate entries.\n\nSpan_text must include leading clause if any. The whole sentence is the clause. Include the leading \"(xviii)\"? The clause includes \"(xviii)\". Should we include it? It's part of the text. The obligation phrase includes it. The leading clause is \"(xviii)\". It's not a temporal or condition, but it's part of the clause. We can include it.\n\nThus span_text: \"(xviii) the designee under any Lease/Contract Assumption Notice shall be required, if requested by the applicable counterparty, to provide adequate assurance of future performance with respect to such Lease or Contract if the applicable counterparty so requests;\"\n\nMake sure all substrings are present.\n\nCheck condition_raws: \"if requested by the applicable counterparty\" appears exactly. Yes. \"if the applicable counterparty so requests\" appears exactly. Yes.\n\nTemporal_raw: null.\n\nNow produce JSON with confidence maybe 0.9.\n\nReturn {\"obligations\": [ ... ]}. Ensure compact JSON.\n\n"
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.018667488,
+          "prompt_tokens": 1460,
+          "prompt_time": 0.005682913,
+          "completion_tokens": 706,
+          "completion_time": 0.926423432,
+          "total_tokens": 2166,
+          "total_time": 0.932106345,
+          "prompt_tokens_details": {
+            "cached_tokens": 1280
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 553
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_a5e2698f4b",
+        "x_groq": {
+          "id": "req_01maq0zf3teg59ysdeeaknhkp3",
+          "seed": 1578491866
+        },
+        "service_tier": "on_demand"
+      }
+    }
+  ]
+}

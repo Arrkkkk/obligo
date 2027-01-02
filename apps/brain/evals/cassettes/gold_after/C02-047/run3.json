@@ -1,0 +1,97 @@
+{
+  "segment_id": "C02-047",
+  "run": 3,
+  "recorded_at": "2027-01-01T21:49:43+00:00",
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_version": "v3",
+  "segment_sha256": "3e53fbe067b918f3cab100861e92da56afdd46544021463c99e20eb580d75b2b",
+  "guideline_version": "v0.62",
+  "responses": [
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-166bd0d0-3d5c-42c0-b8c7-231da31a420a",
+        "object": "chat.completion",
+        "created": 1798840123,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"obligations\":[{\"span_text\":\"Antares and AMAG shall each maintain such records in compliance with Applicable Laws as is reasonably necessary to permit a Recall of any Products, sample Products and Trainers delivered to AMAG, AMAG's designee or customers of AMAG.\",\"modality\":\"MUST\",\"obligor_alias\":\"Antares and AMAG\",\"obligee_alias\":\"\",\"action\":\"MAINTAIN\",\"object_class\":\"records\",\"object_raw_text\":\"such records\",\"temporal_raw\":null,\"condition_raws\":[],\"confidence\":0.9},{\"span_text\":\"Each Party shall promptly (but no later than [***] of receipt of such information) notify the other by telephone (to be confirmed in writing) of any information which might affect the marketability, safety, or effectiveness of the Products, sample Products or Trainers and/or which might result in the Recall or seizure of the Products, sample Products, or Trainers.\",\"modality\":\"MUST\",\"obligor_alias\":\"Each Party\",\"obligee_alias\":\"the other\",\"action\":\"NOTIFY\",\"object_class\":\"information\",\"object_raw_text\":\"any information which might affect the marketability, safety, or effectiveness of the Products, sample Products or Trainers and/or which might result in the Recall or seizure of the Products, sample Products, or Trainers\",\"temporal_raw\":\"but no later than [***] of receipt of such information\",\"condition_raws\":[],\"confidence\":0.9},{\"span_text\":\"Upon receiving any such notice or upon any such discovery, each Party shall cease and desist from further shipments of such Products, sample Products or Trainers in its possession or control until a decision by AMAG has been made whether a Recall or some other corrective action is necessary.\",\"modality\":\"MUST\",\"obligor_alias\":\"each Party\",\"obligee_alias\":\"\",\"action\":\"CEASE\",\"object_class\":\"shipments\",\"object_raw_text\":\"further shipments of such Products, sample Products or Trainers in its possession or control\",\"temporal_raw\":\"until a decision by AMAG has been made whether a Recall or some other corrective action is necessary\",\"condition_raws\":[],\"confidence\":0.9}]}",
+              "reasoning": "We need to extract obligations. Let's read segment.\n\n\"(a) Records and Notice. In addition to the requirements ... Antares and AMAG shall each maintain such records in compliance with Applicable Laws as is reasonably necessary to permit a Recall of any Products, sample Products and Trainers delivered ... Each Party shall promptly (but no later than [***] of receipt of such information) notify the other by telephone (to be confirmed in writing) of any information which might affect the marketability, safety, or effectiveness of the Products, sample Products or Trainers and/or which might result in the Recall or seizure ... Upon receiving any such notice or upon any such discovery, each Party shall cease and desist from further shipments of such Products, sample Products or Trainers in its possession or control until a decision by AMAG has been made whether a Recall or some other corrective action is necessary.\"\n\nWe have multiple obligations:\n\n1. \"Antares and AMAG shall each maintain such records in compliance with Applicable Laws as is reasonably necessary to permit a Recall of any Products, sample Products and Trainers delivered to AMAG, AMAG's designee or customers of AMAG.\"\n\nObligor: \"Antares and AMAG\". That's two parties; but we need obligor_alias exactly as appears. It appears as \"Antares and AMAG\". That's okay. Obligee? Not explicit; maybe implied to each other? Not specified. Could be no obligee. But we need obligee_alias field; if none, empty string? In example they left empty string. So we can set \"\".\n\nModality: \"shall\" => MUST.\n\nAction: \"maintain\". Uppercase: MAINTAIN.\n\nObject_class: maybe \"records\". object_raw_text: \"such records\". Temporal: none. Condition: leading clause \"In addition to the requirements of Section 6.2\". That's a condition phrase? It's a prepositional phrase, not \"if\". Condition_raws expects \"if\"-type conditional phrases. Not present. So empty list.\n\nBut note there is leading clause \"In addition to the requirements of Section 6.2,\" which is not an \"if\". Not needed.\n\n2. \"Each Party shall promptly (but no later than [***] of receipt of such information) notify the other by telephone (to be confirmed in writing) of any information which might affect the marketability, safety, or effectiveness of the Products, sample Products or Trainers and/or which might result in the Recall or seizure of the Products, sample Products, or Trainers.\"\n\nObligor: \"Each Party\". Obligee: \"the other\". Action: NOTIFY. Object: \"any information which might affect the marketability, safety, or effectiveness of the Products, sample Products or Trainers and/or which might result in the Recall or seizure of the Products, sample Products, or Trainers\". That's long. Temporal: \"promptly (but no later than [***] of receipt of such information)\" includes phrase \"but no later than [***] of receipt of such information\". That's a temporal phrase. Should we include \"promptly (but no later than [***] of receipt of such information)\" as temporal_raw? The literal substring includes parentheses. We can set temporal_raw as \"but no later than [***] of receipt of such information\". That's a substring. Also \"promptly\" maybe also. We'll include the longer phrase.\n\nCondition: none.\n\n3. \"Upon receiving any such notice or upon any such discovery, each Party shall cease and desist from further shipments of such Products, sample Products or Trainers in its possession or control until a decision by AMAG has been made whether a Recall or some other corrective action is necessary.\"\n\nObligor: \"each Party\". Obligee: none. Action: CEASE (or CEASE AND DESIST). Probably \"CEASE\". Uppercase: CEASE. Object: \"further shipments of such Products, sample Products or Trainers in its possession or control\". Temporal: \"Upon receiving any such notice or upon any such discovery\" is a condition phrase (starts with \"Upon\", not \"if\"). Condition_raws expects \"if\"-type conditional phrases; but \"Upon receiving...\" is not \"if\". Might be considered condition but not \"if\". The rule says condition_raws list of literal \"if\"-type conditional phrases. So we should not include it. Temporal: also there is \"until a decision by AMAG has been made whether a Recall or some other corrective action is necessary.\" That's a temporal phrase \"until a decision by AMAG has been made whether a Recall or some other corrective action is necessary\". Include as temporal_raw.\n\nNow produce JSON with three obligations.\n\nNeed confidence field? Example includes confidence. Not required but likely expected. The schema includes confidence. We should include confidence numeric. Provide maybe 0.9 each.\n\nMake sure each field is present.\n\nCheck each span_text includes any temporal or condition substrings.\n\n1st span_text: \"Antares and AMAG shall each maintain such records in compliance with Applicable Laws as is reasonably necessary to permit a Recall of any Products, sample Products and Trainers delivered to AMAG, AMAG's designee or customers of AMAG.\"\n\nTemporal none. Condition none.\n\n2nd span_text: \"Each Party shall promptly (but no later than [***] of receipt of such information) notify the other by telephone (to be confirmed in writing) of any information which might affect the marketability, safety, or effectiveness of the Products, sample Products or Trainers and/or which might result in the Recall or seizure of the Products, sample Products, or Trainers.\"\n\nTemporal_raw: \"but no later than [***] of receipt of such information\". This substring is inside parentheses. It's present.\n\n3rd span_text: \"Upon receiving any such notice or upon any such discovery, each Party shall cease and desist from further shipments of such Products, sample Products or Trainers in its possession or control until a decision by AMAG has been made whether a Recall or some other corrective action is necessary.\"\n\nTemporal_raw: \"until a decision by AMAG has been made whether a Recall or some other corrective action is necessary\". It's present.\n\nCondition_raws: none for all.\n\nNow produce JSON compact.\n\n"
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.04693899,
+          "prompt_tokens": 1595,
+          "prompt_time": 0.008493299,
+          "completion_tokens": 1707,
+          "completion_time": 1.941791565,
+          "total_tokens": 3302,
+          "total_time": 1.950284864,
+          "prompt_tokens_details": {
+            "cached_tokens": 1280
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 1262
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_aa6c5e9d8f",
+        "x_groq": {
+          "id": "req_01mb9kkykbet189p72hfx40khe",
+          "seed": 1498309615
+        },
+        "service_tier": "on_demand"
+      }
+    },
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-bdb8e8bb-d499-48bb-b5c0-0a543b9ea6e4",
+        "object": "chat.completion",
+        "created": 1798840182,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"repairs\":[{\"index\":0,\"action\":\"WITHHOLD\"}]}",
+              "reasoning": "We need to produce repairs JSON. Only one candidate index 0, field to correct: action. Must choose an action from closed list that best matches \"cease and desist from further shipments\". The closest verb? Possibly \"STOP\" not in list. Could map to \"TERMINATE\"? Or \"WITHHOLD\"? Cease shipments = withhold shipments. Action list includes WITHHOLD. That seems appropriate. So set action: \"WITHHOLD\". Also need to include other fields? Only fields to correct. So output JSON with index 0, action \"WITHHOLD\". No other fields. Ensure correct format: {\"repairs\":[{\"index\":0,\"action\":\"WITHHOLD\"}]}. No extra spaces? Compact JSON."
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.051706643,
+          "prompt_tokens": 1940,
+          "prompt_time": 0.025130647,
+          "completion_tokens": 177,
+          "completion_time": 0.245265505,
+          "total_tokens": 2117,
+          "total_time": 0.270396152,
+          "prompt_tokens_details": {
+            "cached_tokens": 1024
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 152
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_28a29178df",
+        "x_groq": {
+          "id": "req_01mb9kns6he4wsm36fawexexv1",
+          "seed": 758867731
+        },
+        "service_tier": "on_demand"
+      }
+    }
+  ]
+}

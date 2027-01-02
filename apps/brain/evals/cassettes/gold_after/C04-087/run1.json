@@ -1,0 +1,51 @@
+{
+  "segment_id": "C04-087",
+  "run": 1,
+  "recorded_at": "2027-01-01T20:46:45+00:00",
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_version": "v3",
+  "segment_sha256": "50bec0117521c311a1d9b9aa30020c251326c5bf622f31cb2536e5655c5c9bf3",
+  "guideline_version": "v0.28",
+  "responses": [
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-1d1ceaff-1a4a-4e07-b77b-fcd3b950e60d",
+        "object": "chat.completion",
+        "created": 1798836404,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"obligations\":[{\"span_text\":\"(a) Each quantity of Miltenyi Product(s) ordered by Bellicum in a particular Purchase Order pursuant to this Agreement shall be delivered FCA (Incoterms 2010) Miltenyi's Facility by delivery 20 Miltenyi Biotec-Bellicum Supply Agreement (Execution Copy, March 27, 2019) of the shipped goods to Bellicum's designated carrier or freight forwarder, in adequate packaging and ready for loading, on the Delivery Date (\\\"Delivery\\\").\",\"modality\":\"MUST\",\"obligor_alias\":\"Miltenyi\",\"obligee_alias\":\"Bellicum's designated carrier or freight forwarder\",\"action\":\"DELIVER\",\"object_class\":\"miltenyi_product\",\"object_raw_text\":\"Miltenyi Product(s)\",\"temporal_raw\":\"on the Delivery Date\",\"condition_raws\":[],\"confidence\":0.9}]}",
+              "reasoning": "We need to extract obligations. The segment:\n\n\"(a) Each quantity ... shall be delivered FCA (Incoterms 2010) Miltenyi's Facility by delivery 20 Miltenyi Biotec-Bellicum Supply Agreement (Execution Copy, March 27, 2019) of the shipped goods ...\"\n\nThe text seems garbled. Let's read carefully:\n\n\"(a) Each quantity of Miltenyi Product(s) ordered by Bellicum in a particular Purchase Order pursuant to this Agreement shall be delivered FCA (Incoterms 2010) Miltenyi's Facility by delivery 20 Miltenyi Biotec-Bellicum Supply Agreement (Execution Copy, March 27, 2019) of the shipped goods to Bellicum's designated carrier or freight forwarder, in adequate packaging and ready for loading, on the Delivery Date (\"Delivery\").\"\n\nWe need to identify obligations: \"Each quantity ... shall be delivered ... on the Delivery Date\". Obligor? The clause says \"Each quantity ... ordered by Bellicum ... shall be delivered ...\". Who delivers? Likely Miltenyi (the seller). The phrase \"Each quantity ... shall be delivered ...\". The subject is \"Each quantity ...\", but the obligation is on the seller (Miltenyi). However the clause does not explicitly name Miltenyi as obligor; but \"shall be delivered\" is a passive construction; the implied obligor is the seller (Miltenyi). The text does not contain \"Miltenyi shall deliver\". The obligor alias must be exactly as appears in span_text. Since no party name appears as the subject, we might need to set obligor_alias as empty? The spec says obligor_alias: the party who owes the obligation, exactly as it literally appears within span_text. If not present, maybe empty string. In example they left obligee_alias empty when not present. So we can set obligor_alias as empty? But we need to capture the party. The phrase \"ordered by Bellicum\" indicates Bellicum is the buyer. The delivery is by Miltenyi. The clause does not state \"Miltenyi shall deliver\". However we could still set obligor_alias as empty, but that may be okay.\n\nObligee alias: who receives? Possibly Bellicum's designated carrier or freight forwarder. The phrase \"to Bellicum's designated carrier or freight forwarder\". So obligee alias could be \"Bellicum's designated carrier or freight forwarder\". Must be exact substring.\n\nAction: DELIVER.\n\nObject_class: maybe \"miltenyi_product\". object_raw_text: \"Miltenyi Product(s)\"? The phrase \"Miltenyi Product(s)\" appears.\n\nTemporal_raw: \"on the Delivery Date\". That's literal substring.\n\nCondition_raws: maybe none. There's a leading clause \"(a)\". Not a condition. There's \"in a particular Purchase Order pursuant to this Agreement\". That's not an if condition. So empty list.\n\nNow need to capture span_text exactly. Must include leading clause if any condition or temporal. The temporal phrase \"on the Delivery Date\" is at end. So include it. The span_text should be the whole sentence: \"(a) Each quantity of Miltenyi Product(s) ordered by Bellicum in a particular Purchase Order pursuant to this Agreement shall be delivered FCA (Incoterms 2010) Miltenyi's Facility by delivery 20 Miltenyi Biotec-Bellicum Supply Agreement (Execution Copy, March 27, 2019) of the shipped goods to Bellicum's designated carrier or freight forwarder, in adequate packaging and ready for loading, on the Delivery Date (\"Delivery\").\"\n\nWe need to ensure we capture exactly as in segment, including spaces and punctuation. Let's copy exactly.\n\nSegment text includes line break? It's one line. Let's copy:\n\n\"(a) Each quantity of Miltenyi Product(s) ordered by Bellicum in a particular Purchase Order pursuant to this Agreement shall be delivered FCA (Incoterms 2010) Miltenyi's Facility by delivery 20 Miltenyi Biotec-Bellicum Supply Agreement (Execution Copy, March 27, 2019) of the shipped goods to Bellicum's designated carrier or freight forwarder, in adequate packaging and ready for loading, on the Delivery Date (\"Delivery\").\"\n\nCheck for any extra spaces. The segment includes a line break after \"Delivery\". But we can include as single line.\n\nNow fill fields:\n\nspan_text: as above.\n\nmodality: \"MUST\" because \"shall be delivered\" indicates mandatory.\n\nobligor_alias: Since not explicit, maybe empty string \"\". In example they left obligee_alias empty when none. So we can set obligor_alias empty? But we need a party. Could set \"Miltenyi\". But \"Miltenyi\" appears as \"Miltenyi's Facility\". That's part of location, not necessarily party. The phrase \"Miltenyi's Facility\" includes \"Miltenyi\". Could we set obligor_alias as \"Miltenyi\"? It appears as \"Miltenyi's Facility\". The literal substring \"Miltenyi\" appears within \"Miltenyi's Facility\". The rule: obligor_alias must be exactly as it appears within span_text. So \"Miltenyi\" appears as part of \"Miltenyi's Facility\". That's okay. But is that the party? Probably yes. So we can set obligor_alias: \"Miltenyi\". However \"Miltenyi\" appears also in \"Miltenyi Product(s)\". So ambiguous. But we need a literal substring. We'll choose \"Miltenyi\". That is a party name.\n\nobligee_alias: \"Bellicum's designated carrier or freight forwarder\". Must be exact substring. That phrase appears exactly.\n\naction: \"DELIVER\".\n\nobject_class: maybe \"miltenyi_product\". object_raw_text: \"Miltenyi Product(s)\". That phrase appears.\n\ntemporal_raw: \"on the Delivery Date\". Must be literal substring. Yes.\n\ncondition_raws: empty list.\n\nconfidence: we need to include confidence field? The spec examples include confidence. Not required but likely needed. The shape includes confidence. We'll include a confidence value, say 0.9.\n\nNow produce JSON.\n\nCheck that all substrings are exact.\n\nSpan_text includes the phrase \"on the Delivery Date (\"Delivery\")\". The temporal_raw is \"on the Delivery Date\". That's substring.\n\nObligee alias: \"Bellicum's designated carrier or freight forwarder\". Yes appears.\n\nObject_raw_text: \"Miltenyi Product(s)\". Yes appears.\n\nObligor alias: \"Miltenyi\". That appears multiple times. Acceptable.\n\nNow produce JSON compact.\n\n"
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.276056647,
+          "prompt_tokens": 1505,
+          "prompt_time": 0.035793871,
+          "completion_tokens": 1577,
+          "completion_time": 1.9509733809999998,
+          "total_tokens": 3082,
+          "total_time": 1.986767252,
+          "completion_tokens_details": {
+            "reasoning_tokens": 1379
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_81398fd456",
+        "x_groq": {
+          "id": "req_01mb9g2dsre8nvtgfv71ax0gcm",
+          "seed": 1639365937
+        },
+        "service_tier": "on_demand"
+      }
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "segment_id": "C17-021",
+  "run": 3,
+  "recorded_at": "2027-01-02T11:48:52+00:00",
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_version": "v3",
+  "segment_sha256": "1c5172b280511949138bc49a65f3de225796c2b3681f7cd791ecdd3ad5647779",
+  "guideline_version": "v0.28",
+  "responses": [
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-9c7a7726-5bf9-4411-8f53-3226751887e6",
+        "object": "chat.completion",
+        "created": 1798890475,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"obligations\":[{\"span_text\":\"Provider and Recipient shall each use its commercially reasonable efforts consistent with its past practices to prevent the introduction or coding of viruses or similar items into the Systems of the other Party.\",\"modality\":\"MUST\",\"obligor_alias\":\"Provider and Recipient\",\"obligee_alias\":\"the other Party\",\"action\":\"USE\",\"object_class\":\"viruses_prevention\",\"object_raw_text\":\"its commercially reasonable efforts consistent with its past practices to prevent the introduction or coding of viruses or similar items into the Systems of the other Party\",\"temporal_raw\":null,\"condition_raws\":[],\"confidence\":0.9},{\"span_text\":\"Without limiting the rights and remedies of any party hereunder, in the event a virus or similar item is introduced into the Systems of a Party, whether or not such introduction is attributable to the other Party (including such other Party's failure to perform its obligations under this Agreement), the other Party shall, as soon as practicable, use its commercially reasonable efforts to assist such Party in reducing the effects of the virus or similar item, and if the virus or similar item causes a loss of operational efficiency or loss of data, upon such Party's request, work as soon as practicable to contain and remedy the problem and to restore lost data resulting from such introduction.\",\"modality\":\"MUST\",\"obligor_alias\":\"the other Party\",\"obligee_alias\":\"such Party\",\"action\":\"USE\",\"object_class\":\"assist_virus_effects\",\"object_raw_text\":\"its commercially reasonable efforts to assist such Party in reducing the effects of the virus or similar item\",\"temporal_raw\":\"as soon as practicable\",\"condition_raws\":[\"in the event a virus or similar item is introduced into the Systems of a Party, whether or not such introduction is attributable to the other Party (including such other Party's failure to perform its obligations under this Agreement)\"],\"confidence\":0.9},{\"span_text\":\"Without limiting the rights and remedies of any party hereunder, in the event a virus or similar item is introduced into the Systems of a Party, whether or not such introduction is attributable to the other Party (including such other Party's failure to perform its obligations under this Agreement), the other Party shall, as soon as practicable, use its commercially reasonable efforts to assist such Party in reducing the effects of the virus or similar item, and if the virus or similar item causes a loss of operational efficiency or loss of data, upon such Party's request, work as soon as practicable to contain and remedy the problem and to restore lost data resulting from such introduction.\",\"modality\":\"MUST\",\"obligor_alias\":\"the other Party\",\"obligee_alias\":\"such Party\",\"action\":\"WORK\",\"object_class\":\"contain_remedy\",\"object_raw_text\":\"to contain and remedy the problem and to restore lost data resulting from such introduction\",\"temporal_raw\":\"as soon as practicable\",\"condition_raws\":[\"in the event a virus or similar item is introduced into the Systems of a Party, whether or not such introduction is attributable to the other Party (including such other Party's failure to perform its obligations under this Agreement)\",\"if the virus or similar item causes a loss of operational efficiency or loss of data, upon such Party's request\"],\"confidence\":0.9}]}",
+              "reasoning": "We need to parse the segment and extract obligations.\n\nSegment text:\n\n\"Section 4.3 Viruses. Provider and Recipient shall each use its commercially reasonable efforts consistent with its past practices to prevent the introduction or coding of viruses or similar items into the Systems of the other Party. Without limiting the rights and remedies of any party hereunder, in the event a virus or similar item is introduced into the Systems of a Party, whether or not such introduction is attributable to the other Party (including such other Party's failure to perform its obligations under this Agreement), the other Party shall, as soon as practicable, use its commercially ...\"\n\nLet's break into sentences.\n\n1. \"Provider and Recipient shall each use its commercially reasonable efforts consistent with its past practices to prevent the introduction or coding of viruses or similar items into the Systems of the other Party.\"\n\nObligation: Provider and Recipient (both) shall each use ... to prevent ... So obligor_alias could be \"Provider and Recipient\". But we need exact alias as appears. The phrase \"Provider and Recipient\" appears. Obligee? Not explicit; it's a duty to themselves? It's a duty to prevent introduction into the Systems of the other Party. Could be both parties owe to each other. But obligee_alias maybe empty? The spec expects a party the obligation is owed to. Could be \"the other Party\". That's a phrase in the sentence. So we could set obligee_alias as \"the other Party\". That appears verbatim.\n\nAction: USE (or PREVENT?). The governing verb is \"shall each use\". So action \"USE\". object_class: maybe \"commercially reasonable efforts\" or \"prevent the introduction or coding of viruses or similar items\". The object is \"its commercially reasonable efforts ... to prevent the introduction or coding of viruses or similar items into the Systems of the other Party\". That's long. object_raw_text should be literal phrase naming object. Could be \"its commercially reasonable efforts consistent with its past practices to prevent the introduction or coding of viruses or similar items into the Systems of the other Party\". That's a substring.\n\nTemporal_raw: none.\n\nCondition_raws: none.\n\nModality: MUST (shall = must). So modality \"MUST\".\n\n2. Next sentence: \"Without limiting the rights and remedies of any party hereunder, in the event a virus or similar item is introduced into the Systems of a Party, whether or not such introduction is attributable to the other Party (including such other Party's failure to perform its obligations under this Agreement), the other Party shall, as soon as practicable, use its commercially reasonable efforts to assist such Party in reducing the effects of the virus or similar item, and if the virus or similar item causes a loss of operational efficiency or loss of data, upon such Party's request, work as soon as practicable to contain and remedy the problem and to restore lost data resulting from such introduction.\"\n\nThis is complex with multiple obligations.\n\nFirst part: \"the other Party shall, as soon as practicable, use its commercially reasonable efforts to assist such Party in reducing the effects of the virus or similar item\". So obligor: \"the other Party\". Obligee: \"such Party\" (the Party that had virus introduced). The phrase \"such Party\" appears. Action: USE (or ASSIST). The verb \"shall ... use ... to assist\". The governing verb maybe \"USE\". object_raw_text: \"its commercially reasonable efforts to assist such Party in reducing the effects of the virus or similar item\". Temporal_raw: \"as soon as practicable\". Condition_raws: there is leading condition \"in the event a virus or similar item is introduced into the Systems of a Party, whether or not such introduction is attributable to the other Party (including such other Party's failure to perform its obligations under this Agreement)\". Also \"Without limiting the rights and remedies of any party hereunder\" is a preface but not an \"if\". Condition phrase is \"in the event a virus or similar item is introduced into the Systems of a Party, whether or ...\". That's an \"in the event\" clause, qualifies as condition. Should be captured as condition_raws list containing that phrase.\n\nSecond part: \"and if the virus or similar item causes a loss of operational efficiency or loss of data, upon such Party's request, work as soon as practicable to contain and remedy the problem and to restore lost data resulting from such introduction.\"\n\nObligation: \"work as soon as practicable to contain and remedy the problem and to restore lost data\". Obligor: \"the other Party\" (still same). Obligee: maybe \"such Party\" (the party requesting). Action: WORK (or CONTTAIN/REMEDY). Probably \"WORK\". object_raw_text: \"to contain and remedy the problem and to restore lost data resulting from such introduction\". Temporal_raw: \"as soon as practicable\". Condition_raws: \"if the virus or similar item causes a loss of operational efficiency or loss of data, upon such Party's request\". Also the earlier condition still applies.\n\nWe need separate candidate obligations for each distinct duty? Could combine but better separate.\n\nWe must ensure span_text includes leading condition clause for each. For first obligation, include the whole sentence up to the period? The sentence includes the condition clause at start. So span_text should be the entire sentence: \"Without limiting the rights and remedies of any party hereunder, in the event a virus or similar item is introduced into the Systems of a Party, whether or not such introduction is attributable to the other Party (including such other Party's failure to perform its obligations under this Agreement), the other Party shall, as soon as practicable, use its commercially reasonable efforts to assist such Party in reducing the effects of the virus or similar item, and if the virus or similar item causes a loss of operational efficiency or loss of data, upon such Party's request, work as soon as practicable to contain and remedy the problem and to restore lost data resulting from such introduction.\"\n\nBut that contains two obligations. Might need to split at \"and\". Could treat as two obligations within same sentence. However condition for second includes \"if ...\". The \"and if ...\" is part of same sentence. We could create two obligations with same span_text? Might be okay but each candidate's span_text must be exact substring containing the obligation. Could we split at the \"and\"? The second obligation phrase starts after \", and\". The span_text could be \"if the virus or similar item causes a loss of operational efficiency or loss of data, upon such Party's request, work as soon as practicable to contain and remedy the problem and to restore lost data resulting from such introduction.\" But need leading condition \"if\". That's okay. However we need obligor and obligee within that substring. The phrase \"the other Party\" is not in that substring because earlier part had it. Actually after \", and if ...\" the phrase \"the other Party\" is not repeated; the subject is still \"the other Party\". The sentence structure: \"... the other Party shall, as soon as practicable, use ... to assist ... , and if the virus ... , upon such Party's request, work as soon as practicable ...\". The subject \"the other Party\" applies to both verbs \"use\" and \"work\". In the second clause, the subject is omitted but implied. The substring starting at \"if ...\" does not contain \"the other Party\". That would violate requirement that obligor_alias be literal substring of span_text. So we need to include the part that contains \"the other Party\". So span_text for second obligation should include up to \"the other Party shall, ... and if ... work ...\". So include the whole sentence up to period. That includes both obligations but we can still assign action \"WORK\". That's okay.\n\nThus we may have two obligations with same span_text (the whole sentence). That's acceptable.\n\nNow construct JSON.\n\nWe need confidence field? The example includes confidence. Not required? The spec didn't mention confidence but examples include it. The shape described earlier includes confidence. It wasn't listed in required fields but example includes. Safer to include confidence numeric. We'll include confidence 0.9 for each.\n\nNow produce JSON with list of obligations.\n\nObligation 1:\n\nspan_text: \"Provider and Recipient shall each use its commercially reasonable efforts consistent with its past practices to prevent the introduction or coding of viruses or similar items into the Systems of the other Party.\"\n\nmodality: \"MUST\"\n\nobligor_alias: \"Provider and Recipient\"\n\nobligee_alias: \"the other Party\"\n\naction: \"USE\"\n\nobject_class: maybe \"prevent_viruses\" or \"viruses_prevention\". Use \"viruses_prevention\". object_raw_text: \"its commercially reasonable efforts consistent with its past practices to prevent the introduction or coding of viruses or similar items into the Systems of the other Party\"\n\ntemporal_raw: null\n\ncondition_raws: []\n\nconfidence: 0.9\n\nObligation 2:\n\nspan_text: the long sentence.\n\nmodality: \"MUST\"\n\nobligor_alias: \"the other Party\"\n\nobligee_alias: \"such Party\"\n\naction: \"USE\"\n\nobject_class: \"assist_virus_effects\"\n\nobject_raw_text: \"its commercially reasonable efforts to assist such Party in reducing the effects of the virus or similar item\"\n\ntemporal_raw: \"as soon as practicable\"\n\ncondition_raws: [\"in the event a virus or similar item is introduced into the Systems of a Party, whether or not such introduction is attributable to the other Party (including such other Party's failure to perform its obligations under this Agreement)\"]\n\nBut need to include leading \"Without limiting the rights and remedies of any party hereunder, \" maybe not condition. That's not an if clause. Condition is the \"in the event ...\" phrase. Must be literal substring. Ensure it's present in span_text. Yes.\n\nObligation 3:\n\nspan_text same as above (or could be same). action \"WORK\". object_class \"contain_remedy\". object_raw_text: \"to contain and remedy the problem and to restore lost data resulting from such introduction\"\n\ntemporal_raw: \"as soon as practicable\"\n\ncondition_raws: [\"if the virus or similar item causes a loss of operational efficiency or loss of data, upon such Party's request\"]\n\nAlso maybe also include the earlier condition as well? The second clause also depends on earlier condition. Could include both. But condition_raws list can have multiple entries. We'll include both conditions.\n\nNow ensure each condition phrase is literal substring of span_text.\n\nCheck first condition phrase: \"in the event a virus or similar item is introduced into the Systems of a Party, whether or not such introduction is attributable to the other Party (including such other Party's failure to perform its obligations under this Agreement)\" Yes appears.\n\nSecond condition phrase: \"if the virus or similar item causes a loss of operational efficiency or loss of data, upon such Party's request\" appears.\n\nNow produce JSON compact.\n\n"
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 1.136275391,
+          "prompt_tokens": 1577,
+          "prompt_time": 0.037215044,
+          "completion_tokens": 2911,
+          "completion_time": 3.469667512,
+          "total_tokens": 4488,
+          "total_time": 3.506882556,
+          "completion_tokens_details": {
+            "reasoning_tokens": 2237
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_0120743396",
+        "x_groq": {
+          "id": "req_01mbb3mfb2exj9rd7e3tkpmxmf",
+          "seed": 1507446248
+        },
+        "service_tier": "on_demand"
+      }
+    },
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-9e1e08ff-e10f-45ab-94c0-96e74134302b",
+        "object": "chat.completion",
+        "created": 1798890531,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"repairs\":[{\"index\":0,\"action\":\"CURE\"}]}",
+              "reasoning": "We need to produce JSON repairs for candidate index 0, correcting only the field \"action\". The action must be one of the allowed list, closest meaning to \"work as soon as practicable to contain and remedy the problem and to restore lost data\". The verb \"work\" is vague; likely \"CURE\" (to remedy) or \"REPAIR\". The clause: \"work as soon as practicable to contain and remedy the problem and to restore lost data\". The best verb from list: \"CURE\" (to remedy) or \"REPAIR\". \"CURE\" is about remedying. \"REPAIR\" also. Choose one. Probably \"CURE\". So action: \"CURE\". No other fields to correct. We must output JSON with repairs array containing object with index 0, action \"CURE\". Only include corrected fields; we can include only action. The format: {\"repairs\": [{\"index\": 0, \"action\": \"CURE\"}]}. Ensure valid JSON, compact."
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.163594195,
+          "prompt_tokens": 2063,
+          "prompt_time": 0.048690784,
+          "completion_tokens": 233,
+          "completion_time": 0.296252447,
+          "total_tokens": 2296,
+          "total_time": 0.344943231,
+          "completion_tokens_details": {
+            "reasoning_tokens": 209
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_39014ac199",
+        "x_groq": {
+          "id": "req_01mbb3p9y7e55vaqxdypyxbxf6",
+          "seed": 213590145
+        },
+        "service_tier": "on_demand"
+      }
+    }
+  ]
+}

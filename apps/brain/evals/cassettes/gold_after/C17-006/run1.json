@@ -1,0 +1,51 @@
+{
+  "segment_id": "C17-006",
+  "run": 1,
+  "recorded_at": "2027-01-02T08:40:20+00:00",
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_version": "v3",
+  "segment_sha256": "21d2cf067e2fafb368390660ecbab48ad28f66fafcb73d4f308244b78300006d",
+  "guideline_version": "v0.68",
+  "responses": [
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-30c449bd-f8c3-4e4e-b2dd-42d0548f5a84",
+        "object": "chat.completion",
+        "created": 1798879219,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"obligations\":[{\"span_text\":\"(b) During the applicable Term of any Service, and in accordance with the terms and conditions of this Agreement, Company shall provide, or shall cause its Affiliates or, subject to Section 2.2, third parties to provide, to RGHI or one or more of its Affiliates, the services described on Exhibit B hereto (the \\\"Reverse Transition Services\\\").\",\"modality\":\"MUST\",\"obligor_alias\":\"Company\",\"obligee_alias\":\"RGHI\",\"action\":\"PROVIDE\",\"object_class\":\"reverse_transition_services\",\"object_raw_text\":\"the services described on Exhibit B hereto (the \\\"Reverse Transition Services\\\")\",\"temporal_raw\":\"During the applicable Term of any Service\",\"condition_raws\":[],\"confidence\":0.95}]}",
+              "reasoning": "We need to extract obligations. The segment:\n\n\"(b) During the applicable Term of any Service, and in accordance with the terms and conditions of this Agreement, Company shall provide, or shall cause its Affiliates or, subject to Section 2.2, third parties to provide, to RGHI or one or more of its Affiliates, the services described on Exhibit B hereto (the \"Reverse Transition Services\").\"\n\nWe need to identify obligations: \"Company shall provide, or shall cause its Affiliates or, subject to Section 2.2, third parties to provide, to RGHI or one or more of its Affiliates, the services described on Exhibit B hereto (the \"Reverse Transition Services\").\"\n\nModality: \"shall\" => MUST.\n\nObligor_alias: \"Company\". Must be exactly as appears. Yes \"Company\".\n\nObligee_alias: \"RGHI\" or \"one or more of its Affiliates\". The clause says \"to RGHI or one or more of its Affiliates\". So the obligee is \"RGHI\". Could also include \"one or more of its Affiliates\". But we need a single string exactly as appears. Probably \"RGHI\". We'll pick \"RGHI\". It appears exactly.\n\nAction: governing verb: \"PROVIDE\". Upper case.\n\nObject_class: something like \"reverse_transition_services\". Use snake_case.\n\nobject_raw_text: the phrase naming the object: \"the services described on Exhibit B hereto (the \\\"Reverse Transition Services\\\")\". Must be literal substring. Let's capture exactly: \"the services described on Exhibit B hereto (the \\\"Reverse Transition Services\\\")\". In the text, it's: \"the services described on Exhibit B hereto (the \"Reverse Transition Services\")\". So include quotes as in original. We'll keep double quotes inside string; need to escape in JSON.\n\nTemporal_raw: leading clause \"During the applicable Term of any Service\". That's a literal substring. Include that.\n\nCondition_raws: any \"if\"-type condition? There's \"subject to Section 2.2\". That's not an \"if\" phrase but could be considered condition. The rule says condition_raws are literal \"if\"-type conditional phrases. \"subject to Section 2.2\" is not \"if\". So none.\n\nCheck span_text must include leading clause. So span_text should be the whole sentence: \"(b) During the applicable Term of any Service, and in accordance with the terms and conditions of this Agreement, Company shall provide, or shall cause its Affiliates or, subject to Section 2.2, third parties to provide, to RGHI or one or more of its Affiliates, the services described on Exhibit B hereto (the \\\"Reverse Transition Services\\\").\"\n\nMake sure includes period at end. The original includes a period after the closing parenthesis? It ends with \").\". Yes.\n\nWe need confidence field. Provide a confidence value, maybe 0.95.\n\nNow produce JSON.\n\nCheck that all fields are substrings of span_text.\n\n- obligor_alias \"Company\" appears.\n- obligee_alias \"RGHI\" appears.\n- object_raw_text appears exactly.\n- temporal_raw \"During the applicable Term of any Service\" appears.\n- No condition_raws.\n\nAll good.\n\nNow produce JSON compact."
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.315934943,
+          "prompt_tokens": 1485,
+          "prompt_time": 0.035234464,
+          "completion_tokens": 842,
+          "completion_time": 0.962751294,
+          "total_tokens": 2327,
+          "total_time": 0.997985758,
+          "completion_tokens_details": {
+            "reasoning_tokens": 669
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_af78941f80",
+        "x_groq": {
+          "id": "req_01mbarx2vbekws9qm9hnqm5bmd",
+          "seed": 1507853370
+        },
+        "service_tier": "on_demand"
+      }
+    }
+  ]
+}

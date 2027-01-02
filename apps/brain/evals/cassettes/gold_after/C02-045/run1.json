@@ -1,0 +1,51 @@
+{
+  "segment_id": "C02-045",
+  "run": 1,
+  "recorded_at": "2027-01-01T21:17:59+00:00",
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_version": "v3",
+  "segment_sha256": "129acdf55d8b58eeb37459ca07d4810ff2540aed5f3fb2dff9bc699785d802d3",
+  "guideline_version": "v0.41",
+  "responses": [
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-fd61a2ff-193e-45c1-831e-e03770544142",
+        "object": "chat.completion",
+        "created": 1798838278,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"obligations\":[{\"span_text\":\"(b) Except where AMAG is required by Applicable Law to account for any VAT to the applicable Governmental Authority, Antares shall be solely responsible for the timely payment of all such VAT and taxes to the applicable Governmental Authority\",\"modality\":\"MUST\",\"obligor_alias\":\"Antares\",\"obligee_alias\":\"the applicable Governmental Authority\",\"action\":\"PAY\",\"object_class\":\"vat_and_taxes\",\"object_raw_text\":\"all such VAT and taxes\",\"temporal_raw\":\"timely\",\"condition_raws\":[\"Except where AMAG is required by Applicable Law to account for any VAT to the applicable Governmental Authority\"],\"confidence\":0.95}]}",
+              "reasoning": "We need to extract obligations. The segment:\n\n\"(b) Except where AMAG is required by Applicable Law to account for any VAT to the applicable Governmental Authority, Antares shall be solely responsible for the timely payment of all such VAT and taxes to the applicable Governmental Authority\"\n\nWe need to identify obligation-bearing clause. There's a clause: \"Antares shall be solely responsible for the timely payment of all such VAT and taxes to the applicable Governmental Authority\". Modality: MUST? \"shall be solely responsible\" indicates obligation, likely MUST. Use modality MUST.\n\nObligor_alias: \"Antares\". Obligee_alias: maybe none? The clause says responsible for payment to the Governmental Authority. The party receiving is the Governmental Authority, but it's not a party in contract maybe. The obligee alias should be exactly as appears: \"the applicable Governmental Authority\". That phrase appears. So obligee_alias: \"the applicable Governmental Authority\". The action: \"PAY\". The object_class: maybe \"vat_and_taxes\". object_raw_text: \"all such VAT and taxes\". temporal_raw: \"timely\". That's a timing phrase. It appears as \"timely payment\". So temporal_raw: \"timely\". Must be literal substring. Yes \"timely\" appears. Condition_raws: there is a leading clause \"Except where AMAG is required by Applicable Law to account for any VAT to the applicable Governmental Authority\". That's a condition. It starts with \"Except where\". It's a conditional phrase. Should be included in condition_raws list. Must be literal substring. So condition_raws: [\"Except where AMAG is required by Applicable Law to account for any VAT to the applicable Governmental Authority\"].\n\nCheck span_text must include leading clause if we reference condition. So span_text should include the whole sentence including leading clause. The segment includes \"(b) \" at start. Should we include that? The clause includes \"(b) Except where ... , Antares shall be ...\". So span_text: \"(b) Except where AMAG is required by Applicable Law to account for any VAT to the applicable Governmental Authority, Antares shall be solely responsible for the timely payment of all such VAT and taxes to the applicable Governmental Authority\". Include everything.\n\nNow ensure all fields are substrings of span_text. obligor_alias \"Antares\" appears. obligee_alias \"the applicable Governmental Authority\" appears. object_raw_text \"all such VAT and taxes\" appears. temporal_raw \"timely\" appears. condition_raws phrase appears exactly.\n\nAction: \"PAY\". The verb is \"payment\". Could be \"PAY\". Use upper case.\n\nobject_class: \"vat_and_taxes\". Good.\n\nNow produce JSON with confidence maybe 0.95.\n\nReturn {\"obligations\": [ ... ]}. Ensure compact JSON, no spaces except needed.\n\nLet's craft.\n\n"
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.277325133,
+          "prompt_tokens": 1457,
+          "prompt_time": 0.03323924,
+          "completion_tokens": 735,
+          "completion_time": 0.898552265,
+          "total_tokens": 2192,
+          "total_time": 0.931791505,
+          "completion_tokens_details": {
+            "reasoning_tokens": 583
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_b122d113d3",
+        "x_groq": {
+          "id": "req_01mb9hvndme7x8cf93bn87b2kj",
+          "seed": 584599396
+        },
+        "service_tier": "on_demand"
+      }
+    }
+  ]
+}

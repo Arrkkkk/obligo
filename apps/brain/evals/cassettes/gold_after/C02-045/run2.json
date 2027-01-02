@@ -1,0 +1,54 @@
+{
+  "segment_id": "C02-045",
+  "run": 2,
+  "recorded_at": "2027-01-01T21:23:58+00:00",
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_version": "v3",
+  "segment_sha256": "129acdf55d8b58eeb37459ca07d4810ff2540aed5f3fb2dff9bc699785d802d3",
+  "guideline_version": "v0.41",
+  "responses": [
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-792327f5-1ce6-4f94-a170-be7925a239ea",
+        "object": "chat.completion",
+        "created": 1798838637,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"obligations\":[{\"span_text\":\"Antares shall be solely responsible for the timely payment of all such VAT and taxes to the applicable Governmental Authority\",\"modality\":\"MUST\",\"obligor_alias\":\"Antares\",\"obligee_alias\":\"the applicable Governmental Authority\",\"action\":\"PAY\",\"object_class\":\"vat_and_taxes\",\"object_raw_text\":\"all such VAT and taxes\",\"temporal_raw\":\"timely\",\"condition_raws\":[],\"confidence\":0.9}]}",
+              "reasoning": "We need to extract obligations. The segment:\n\n\"(b) Except where AMAG is required by Applicable Law to account for any VAT to the applicable Governmental Authority, Antares shall be solely responsible for the timely payment of all such VAT and taxes to the applicable Governmental Authority\"\n\nWe need to identify obligation-bearing clause. There's a clause: \"Antares shall be solely responsible for the timely payment of all such VAT and taxes to the applicable Governmental Authority\". Modality: MUST? \"shall be solely responsible\" indicates obligation, likely MUST. Use modality MUST.\n\nObligor_alias: \"Antares\". Obligee_alias: maybe none? The clause says responsible for payment to the applicable Governmental Authority. The obligee is the Governmental Authority? The payment is to the authority, so the party receiving is \"the applicable Governmental Authority\". So obligee_alias: \"the applicable Governmental Authority\". Must be exact substring as appears. In span_text, we have \"the applicable Governmental Authority\". Yes.\n\nAction: \"PAY\". The verb is \"payment\". Could be \"PAY\". Use PAY.\n\nObject_class: maybe \"vat_and_taxes\". Use \"vat_and_taxes\". object_raw_text: \"all such VAT and taxes\". Must be literal substring. Yes.\n\nTemporal_raw: \"timely\". That's an adjective not a phrase. The phrase \"timely payment\" includes \"timely\". But temporal_raw expects deadline phrase. \"timely\" is not a deadline phrase but could be considered temporal. However it's a literal substring. Should we include? The rule: temporal_raw is literal deadline or timing phrase. \"timely\" is a timing word. Could include \"timely\". It's a substring of span_text. We'll include \"timely\". But maybe better to include \"timely payment\". However temporal_raw expects phrase like \"within 30 days\". \"timely\" is okay. We'll set temporal_raw: \"timely\". It's a substring.\n\nCondition_raws: There's a leading clause: \"Except where AMAG is required by Applicable Law to account for any VAT to the applicable Governmental Authority\". That's a condition. It's an \"Except where\" clause, not \"if\". The rule says condition_raws list of literal \"if\"-type conditional phrases. But maybe we can include this as condition even though not \"if\". The spec says \"if\"-type conditional phrases. This is \"Except where\". Might not count. Safer to leave condition_raws empty.\n\nBut we must ensure span_text includes any leading clause if we include condition. Since we are not including condition, we can keep span_text as the clause starting with \"Antares\". However the leading clause \"Except where...\" is part of the sentence before the main clause. The main clause is preceded by that clause. The obligation is within the sentence after the comma. The leading clause is a condition. Should we include it? The spec says condition_raws list of literal \"if\"-type conditional phrases. Since it's not \"if\", we can ignore. So condition_raws empty.\n\nNow span_text: Must include the exact substring that states the obligation. Should we include the leading clause? The obligation phrase is \"Antares shall be solely responsible for the timely payment of all such VAT and taxes to the applicable Governmental Authority\". That's the core. The leading clause is separated by comma. The obligation is after the comma. The leading clause is not part of the obligation statement. So span_text can be that part. Ensure includes \"Antares shall be solely responsible for the timely payment of all such VAT and taxes to the applicable Governmental Authority\". That's verbatim.\n\nCheck that object_raw_text \"all such VAT and taxes\" is substring. Yes.\n\nTemporal_raw \"timely\" is substring. Yes.\n\nNow produce JSON.\n\nConfidence maybe 0.9.\n\nReturn {\"obligations\": [ ... ]}."
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.047541611,
+          "prompt_tokens": 1457,
+          "prompt_time": 0.005060859,
+          "completion_tokens": 896,
+          "completion_time": 1.245562899,
+          "total_tokens": 2353,
+          "total_time": 1.250623758,
+          "prompt_tokens_details": {
+            "cached_tokens": 1280
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 789
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_aa6c5e9d8f",
+        "x_groq": {
+          "id": "req_01mb9j6k5zempae7s3qs8gk6jb",
+          "seed": 827066497
+        },
+        "service_tier": "on_demand"
+      }
+    }
+  ]
+}

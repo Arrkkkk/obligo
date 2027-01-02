@@ -1,0 +1,54 @@
+{
+  "segment_id": "C02-045",
+  "run": 3,
+  "recorded_at": "2027-01-01T21:29:56+00:00",
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_version": "v3",
+  "segment_sha256": "129acdf55d8b58eeb37459ca07d4810ff2540aed5f3fb2dff9bc699785d802d3",
+  "guideline_version": "v0.41",
+  "responses": [
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-c672b2fd-ccd5-41a9-8071-910db50aa9fb",
+        "object": "chat.completion",
+        "created": 1798838995,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"obligations\":[{\"span_text\":\"(b) Except where AMAG is required by Applicable Law to account for any VAT to the applicable Governmental Authority, Antares shall be solely responsible for the timely payment of all such VAT and taxes to the applicable Governmental Authority\",\"modality\":\"MUST\",\"obligor_alias\":\"Antares\",\"obligee_alias\":\"the applicable Governmental Authority\",\"action\":\"PAY\",\"object_class\":\"vat_and_taxes\",\"object_raw_text\":\"all such VAT and taxes\",\"temporal_raw\":\"timely\",\"condition_raws\":[\"Except where AMAG is required by Applicable Law to account for any VAT to the applicable Governmental Authority\"],\"confidence\":0.95}]}",
+              "reasoning": "We need to extract obligations. The segment:\n\n\"(b) Except where AMAG is required by Applicable Law to account for any VAT to the applicable Governmental Authority, Antares shall be solely responsible for the timely payment of all such VAT and taxes to the applicable Governmental Authority\"\n\nWe need to identify obligation-bearing clause. It says \"Antares shall be solely responsible for the timely payment of all such VAT and taxes to the applicable Governmental Authority\". That's an obligation (must). Modality: MUST (shall). Obligor: Antares. Obligee: not explicitly mentioned; maybe the Governmental Authority? The clause says payment to the applicable Governmental Authority, but the obligee is the Governmental Authority? Usually payment is to authority, but the party receiving is the authority. The clause does not say \"to\" as obligee, but it's the recipient. The instruction: obligee_alias: the party the obligation is owed to, exactly as appears within span_text. The phrase \"to the applicable Governmental Authority\" includes \"the applicable Governmental Authority\". So we can set obligee_alias as \"the applicable Governmental Authority\". That is literal substring.\n\nAction: \"PAY\". The governing verb is \"payment\". Could be \"PAY\". Use upper case.\n\nObject_class: maybe \"vat_and_taxes\". object_raw_text: \"all such VAT and taxes\". Temporal_raw: \"timely\". That's a timing phrase. It appears as \"timely payment\". The phrase \"timely\" is an adjective, but temporal phrase \"timely\" is a word. Should we include \"timely\"? The rule: temporal_raw is literal deadline or timing phrase. \"timely\" qualifies. So we can set temporal_raw: \"timely\". It is substring of span_text.\n\nCondition_raws: There's a leading clause: \"Except where AMAG is required by Applicable Law to account for any VAT to the applicable Governmental Authority\". That's a condition. It starts with \"Except where\". That's a conditional phrase. Should be included in condition_raws list. Must be literal substring. So condition_raws: [\"Except where AMAG is required by Applicable Law to account for any VAT to the applicable Governmental Authority\"].\n\nNow need to ensure span_text includes the leading clause if we reference condition. The rule: if condition_raws includes a phrase that is not within span_text, we must widen span_text to include it. So span_text should include the whole clause from \"(b) Except where ... Governmental Authority, Antares shall be solely responsible for the timely payment of all such VAT and taxes to the applicable Governmental Authority\". That includes the leading clause and the main clause. So span_text = the entire sentence as given (including \"(b) \" maybe). The segment includes \"(b) Except where ...\". Should we include \"(b)\"? It's part of the text. It's okay.\n\nThus span_text: \"(b) Except where AMAG is required by Applicable Law to account for any VAT to the applicable Governmental Authority, Antares shall be solely responsible for the timely payment of all such VAT and taxes to the applicable Governmental Authority\"\n\nMake sure it's exact.\n\nNow modality: \"MUST\". Since \"shall\" indicates must. Use \"MUST\".\n\nObligor_alias: \"Antares\". Exactly appears.\n\nObligee_alias: \"the applicable Governmental Authority\". Appear exactly.\n\nAction: \"PAY\". Upper case.\n\nobject_class: maybe \"vat_and_taxes\". Use snake_case.\n\nobject_raw_text: \"all such VAT and taxes\". Exactly appears.\n\ntemporal_raw: \"timely\". Exactly appears.\n\ncondition_raws: list with the leading clause phrase. Must be exact substring. The phrase includes \"Except where AMAG is required by Applicable Law to account for any VAT to the applicable Governmental Authority\". Ensure exact.\n\nNow confidence: we need to include confidence field. Not specified but examples include confidence. Must include. Provide a numeric like 0.95.\n\nNow produce JSON with obligations list.\n\nCheck that all fields are present: span_text, modality, obligor_alias, obligee_alias, action, object_class, object_raw_text, temporal_raw, condition_raws, confidence.\n\nAll substrings are literal.\n\nNow produce final answer."
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.047281237,
+          "prompt_tokens": 1449,
+          "prompt_time": 0.004851623,
+          "completion_tokens": 1018,
+          "completion_time": 1.314317797,
+          "total_tokens": 2467,
+          "total_time": 1.31916942,
+          "prompt_tokens_details": {
+            "cached_tokens": 1280
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 866
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_aa6c5e9d8f",
+        "x_groq": {
+          "id": "req_01mb9jhgy9em6v9z4qd1exmvn0",
+          "seed": 1696817088
+        },
+        "service_tier": "on_demand"
+      }
+    }
+  ]
+}

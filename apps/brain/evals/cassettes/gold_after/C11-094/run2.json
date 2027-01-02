@@ -1,0 +1,94 @@
+{
+  "segment_id": "C11-094",
+  "run": 2,
+  "recorded_at": "2027-01-01T20:56:31+00:00",
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_version": "v3",
+  "segment_sha256": "660150b0a17d90ee0544a5c54593fc20572686c00d8047e5732220234faf06f1",
+  "guideline_version": "v0.28",
+  "responses": [
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-f0195282-d5b1-4f9d-88f0-008a5abc5281",
+        "object": "chat.completion",
+        "created": 1798836931,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"obligations\":[{\"span_text\":\"If the Principal is a natural person, upon the death or mental incapacity of a Principal, the executor, administrator, or personal representative of such Principal shall transfer the Principal's interest in Franchisee to a third party approved by BKC within a reasonable time after the Principal's death or mental incapacity.\",\"modality\":\"MUST\",\"obligor_alias\":\"the executor, administrator, or personal representative of such Principal\",\"obligee_alias\":\"\",\"action\":\"TRANSFER\",\"object_class\":\"principal_interest\",\"object_raw_text\":\"the Principal's interest in Franchisee\",\"temporal_raw\":\"within a reasonable time after the Principal's death or mental incapacity\",\"condition_raws\":[\"If the Principal is a natural person, upon the death or mental incapacity of a Principal\"],\"confidence\":0.95},{\"span_text\":\"In the case of transfer by devise or inheritance, if the heir is not approved or there is no heir, the executor shall use best efforts to transfer the Principal's interest to another party approved by BKC within twelve (12) months from the date of the Principal's death.\",\"modality\":\"MUST\",\"obligor_alias\":\"the executor\",\"obligee_alias\":\"\",\"action\":\"TRANSFER\",\"object_class\":\"principal_interest\",\"object_raw_text\":\"the Principal's interest to another party approved by BKC\",\"temporal_raw\":\"within twelve (12) months from the date of the Principal's death\",\"condition_raws\":[\"if the heir is not approved or there is no heir\"],\"confidence\":0.95},{\"span_text\":\"If the conveyance of the Principal's interest to a party acceptable to BKC has not taken place within the twelve (12) month period, BKC shall have the option, to purchase the Principal's interest at fair market value.\",\"modality\":\"MAY\",\"obligor_alias\":\"BKC\",\"obligee_alias\":\"\",\"action\":\"PURCHASE\",\"object_class\":\"principal_interest\",\"object_raw_text\":\"the Principal's interest\",\"temporal_raw\":null,\"condition_raws\":[\"If the conveyance of the Principal's interest to a party acceptable to BKC has not taken place within the twelve (12) month period\"],\"confidence\":0.95}]}",
+              "reasoning": "We need to extract obligations. Read segment.\n\nParagraph 15.7: \"If the Principal is a natural person, upon the death or mental incapacity of a Principal, the executor, administrator, or personal representative of such Principal shall transfer the Principal's interest in Franchisee to a third party approved by BKC within a reasonable time after the Principal's death or mental incapacity.\"\n\nObligation: executor, administrator, or personal representative shall transfer ... to third party approved by BKC within a reasonable time after the Principal's death or mental incapacity.\n\nModality: SHALL => MUST.\n\nObligor_alias: \"the executor, administrator, or personal representative of such Principal\" (exact substring). Must be exactly as appears. In span_text we need include leading clause \"If the Principal is a natural person, upon the death or mental incapacity of a Principal,\" etc.\n\nObligee_alias: who receives? It says \"to a third party approved by BKC\". The obligee is BKC? Actually the obligation is to transfer interest to third party approved by BKC. The party to whom the obligation is owed maybe BKC (approval). But the clause doesn't explicitly state \"to BKC\". The object is \"the Principal's interest in Franchisee\". The obligee could be BKC as the approving party. However we need to extract obligee_alias as appears in span_text. The phrase \"approved by BKC\" includes BKC but not as obligee. Might be ambiguous. The instruction: \"obligee_alias: the party the obligation is owed to, exactly as it literally appears within span_text\". In this clause, the obligation is to transfer interest to a third party approved by BKC. The party receiving the transfer is the third party, not BKC. The third party is not named. So maybe obligee_alias is empty string? In example they left empty when not applicable. So we can set obligee_alias to \"\".\n\nAction: TRANSFER.\n\nObject_class: maybe \"principal_interest\". Use lower snake case.\n\nobject_raw_text: \"the Principal's interest in Franchisee\". Must be exact substring.\n\nTemporal_raw: \"within a reasonable time after the Principal's death or mental incapacity\". That's a phrase. Must be literal substring. Include that.\n\nCondition_raws: there is leading \"If the Principal is a natural person, upon the death or mental incapacity of a Principal\". That's an \"if\"-type conditional phrase. The phrase includes \"If the Principal is a natural person, upon the death or mental incapacity of a Principal\". That's a conditional clause. So condition_raws list includes that exact substring.\n\nCheck that temporal_raw is substring of span_text. Yes.\n\nNow other obligations:\n\nLater: \"In the case of transfer by devise or inheritance, if the heir is not approved or there is no heir, the executor shall use best efforts to transfer the Principal's interest to another party approved by BKC within twelve (12) months from the date of the Principal's death.\"\n\nObligation: executor shall use best efforts to transfer ... within twelve months.\n\nModality: SHALL => MUST? \"shall use best efforts\" indicates must use best efforts. So modality MUST.\n\nObligor_alias: \"the executor\". Must match exact substring.\n\nObligee_alias: maybe BKC again? Not explicit. Could be empty.\n\nAction: TRANSFER (or USE_BEST_EFFORTS?). The governing verb is \"transfer\". The phrase \"shall use best efforts to transfer\". The main verb is \"use\". But the obligation is to use best efforts to transfer. The governing verb could be \"USE\". But typical extraction picks main action. Let's choose \"TRANSFER\" as action because the purpose is to transfer. However \"use\" is the verb that is mandated. The instruction: \"action: your best guess at the governing verb\". I'd pick \"USE\". But object would be \"best efforts to transfer the Principal's interest to another party approved by BKC\". That's messy. Maybe better to capture \"TRANSFER\". Let's decide: action \"TRANSFER\". object_raw_text: \"the Principal's interest to another party approved by BKC\". That phrase appears.\n\nTemporal_raw: \"within twelve (12) months from the date of the Principal's death\". Must be literal.\n\nCondition_raws: \"if the heir is not approved or there is no heir\". Also the leading clause \"In the case of transfer by devise or inheritance,\" maybe not conditional but context. Condition is the if clause.\n\nNow another obligation: \"If the conveyance of the Principal's interest to a party acceptable to BKC has not taken place within the twelve (12) month period, BKC shall have the option, to purchase the Principal's interest at fair market value.\"\n\nObligation: BKC shall have the option, to purchase... This is a permission? \"shall have the option\" indicates BKC may purchase. It's not a mandatory action, it's a right. Modality maybe MAY? But \"shall have the option\" is not a must, it's a right. So modality MAY (or SHOULD?). I'd choose MAY.\n\nObligor_alias: \"BKC\". Obligee_alias: maybe empty.\n\nAction: PURCHASE.\n\nObject_class: \"principal_interest\". object_raw_text: \"the Principal's interest\". Temporal_raw: none (no deadline). Condition_raws: \"If the conveyance of the Principal's interest to a party acceptable to BKC has not taken place within the twelve (12) month period\". That's conditional.\n\nNow also earlier: \"Transfers by devise or inheritance shall not be subject to BKC's right of first refusal ... but shall be subject to the same conditions imposed on any INTER VIVOS transfer\". That's not an obligation, it's a statement of condition. Not needed.\n\nAlso \"All other transfers shall be subject to BKC's right of first refusal ...\". Not an obligation.\n\nThus we have three obligations.\n\nNow construct JSON.\n\nNeed confidence field? Example includes confidence. Not required but likely needed? The spec didn't mention confidence field in required list, but examples include it. The shape described earlier: {\"obligations\": [{\"span_text\": ..., \"modality\": ..., \"obligor_alias\": ..., \"obligee_alias\": ..., \"action\": ..., \"object_class\": ..., \"object_raw_text\": ..., \"temporal_raw\": ..., \"condition_raws\": [], \"confidence\": 0.9}]} So include confidence numeric. We'll assign 0.95 for each.\n\nNow ensure span_text includes leading clause for each.\n\nFirst span_text: \"If the Principal is a natural person, upon the death or mental incapacity of a Principal, the executor, administrator, or personal representative of such Principal shall transfer the Principal's interest in Franchisee to a third party approved by BKC within a reasonable time after the Principal's death or mental incapacity.\"\n\nSecond span_text: \"In the case of transfer by devise or inheritance, if the heir is not approved or there is no heir, the executor shall use best efforts to transfer the Principal's interest to another party approved by BKC within twelve (12) months from the date of the Principal's death.\"\n\nThird span_text: \"If the conveyance of the Principal's interest to a party acceptable to BKC has not taken place within the twelve (12) month period, BKC shall have the option, to purchase the Principal's interest at fair market value.\"\n\nCheck condition_raws for each.\n\nFirst: condition_raws list: [\"If the Principal is a natural person, upon the death or mental incapacity of a Principal\"]? The phrase includes both \"If\" and \"upon\". It's a combined clause. Must be literal substring. We'll include exactly that substring.\n\nSecond: condition_raws: [\"if the heir is not approved or there is no heir\"] (lowercase \"if\"? In text it's \"if the heir is not approved or there is no heir\". Yes.\n\nThird: condition_raws: [\"If the conveyance of the Principal's interest to a party acceptable to BKC has not taken place within the twelve (12) month period\"].\n\nTemporal_raw for first: \"within a reasonable time after the Principal's death or mental incapacity\". Must be exact.\n\nTemporal_raw for second: \"within twelve (12) months from the date of the Principal's death\". Exact.\n\nTemporal_raw for third: null.\n\nNow object_raw_text for first: \"the Principal's interest in Franchisee\". Ensure exact.\n\nSecond: \"the Principal's interest to another party approved by BKC\". Actually phrase is \"the Principal's interest to another party approved by BKC\". Let's verify: text: \"...transfer the Principal's interest to another party approved by BKC within twelve (12) months...\" So object phrase could be \"the Principal's interest to another party approved by BKC\". We'll use that.\n\nThird: \"the Principal's interest\". Exact.\n\nNow produce JSON compact.\n\n"
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.278259264,
+          "prompt_tokens": 1690,
+          "prompt_time": 0.03938869,
+          "completion_tokens": 2276,
+          "completion_time": 2.721077996,
+          "total_tokens": 3966,
+          "total_time": 2.760466686,
+          "completion_tokens_details": {
+            "reasoning_tokens": 1817
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_0fc10cd6f0",
+        "x_groq": {
+          "id": "req_01mb9gjgc1ebvr92r9n7vq10d7",
+          "seed": 656900727
+        },
+        "service_tier": "on_demand"
+      }
+    },
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-a9029c90-3a5a-4b71-8c9e-1cd1112bb329",
+        "object": "chat.completion",
+        "created": 1798836989,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"repairs\":[{\"index\":0,\"action\":\"PROCURE\"}]}",
+              "reasoning": "We need to output repairs JSON. There's one candidate index 0, field to correct: action. Need to map \"PURCHASE\" to allowed action list. Closest verb? Options include \"TRANSFER\", \"PROCURE\", \"ACQUIRE\"? Not in list. \"PURCHASE\" is similar to \"PROCURE\" (to obtain). So action should be \"PROCURE\". Also need to ensure modality is correct? Not asked. Only action field to correct. So output with index 0, action \"PROCURE\". No other fields. Ensure JSON compact. temporal_raw null not needed. Only include corrected fields. So:\n\n{\"repairs\":[{\"index\":0,\"action\":\"PROCURE\"}]}\n\nCheck format: must be exactly that."
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.050865033,
+          "prompt_tokens": 2021,
+          "prompt_time": 0.027311247,
+          "completion_tokens": 175,
+          "completion_time": 0.250150239,
+          "total_tokens": 2196,
+          "total_time": 0.277461486,
+          "prompt_tokens_details": {
+            "cached_tokens": 1024
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 151
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_28a29178df",
+        "x_groq": {
+          "id": "req_01mb9gmb16e1v9tv7hctwwemdd",
+          "seed": 1303846903
+        },
+        "service_tier": "on_demand"
+      }
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "segment_id": "C22-022",
+  "run": 2,
+  "recorded_at": "2027-01-01T21:12:03+00:00",
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_version": "v3",
+  "segment_sha256": "8cd1209681ee49b2f2159fd1bb8d860e46a8665d9c25e26803fa54b2da98e0a8",
+  "guideline_version": "v0.38",
+  "responses": [
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-ee6385ba-334c-4c9b-8183-a16c23332e30",
+        "object": "chat.completion",
+        "created": 1798837922,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"obligations\":[{\"span_text\":\"Effective as of the Initial Closing Date, the Seller hereby grants (and will cause each other Seller Party to grant, following each applicable Closing Date, to the Purchaser Licensees) a perpetual (unless terminated in accordance with Section 4.2(ii)(c)), fully paid-up, royalty-free, worldwide, non-transferable (except as set forth herein), non-exclusive license to use any and all Licensed Trademarks in the Business (including with respect to the Purchaser Licensed Activities), including with respect to all Derivative Works and natural evolutions of such Business, in a manner that is the same or substantially similar to the manner in which the Seller Entities have used the Licensed Trademarks in the Business.\",\"modality\":\"MUST\",\"obligor_alias\":\"Seller\",\"obligee_alias\":\"Purchaser Licensees\",\"action\":\"GRANT\",\"object_class\":\"license\",\"object_raw_text\":\"a perpetual (unless terminated in accordance with Section 4.2(ii)(c)), fully paid-up, royalty-free, worldwide, non-transferable (except as set forth herein), non-exclusive license to use any and all Licensed Trademarks in the Business (including with respect to the Purchaser Licensed Activities), including with respect to all Derivative Works and natural evolutions of such Business\",\"temporal_raw\":\"Effective as of the Initial Closing Date\",\"condition_raws\":[],\"confidence\":0.9}]}",
+              "reasoning": "We need to extract obligations. The segment is a license grant clause. It says \"the Seller hereby grants ... a perpetual ... license to use any and all Licensed Trademarks...\" That's a grant, which is an obligation? It's a permission/grant, not a duty. The clause is stating that the Seller grants a license. That's an action by Seller to grant license to Purchaser. That is an obligation? It's a promise to grant license. Could be considered an obligation: Seller must grant license. The language \"hereby grants\" is present tense, indicating the grant is happening now. It may be considered a present grant, not a future duty. However, we can still treat as an obligation: Seller must grant license. Modality: MUST? The clause says \"Seller hereby grants ... a perpetual ... license\". That's a present grant, not a \"shall\". The modality is ambiguous. The instruction says we must guess modality among MUST, MUST_NOT, SHOULD, MAY. Since it's a grant, it's a permission to Purchaser, not a duty. The Seller is giving permission, not being required to do something. The action is GRANT. The object is license to use Licensed Trademarks. Obligor: Seller. Obligee: Purchaser Licensees? The clause says \"to the Purchaser Licensees\". So obligee alias: \"Purchaser Licensees\". Temporal: \"Effective as of the Initial Closing Date\". That's a timing phrase. Condition: none.\n\nWe need to include leading clause if any. The sentence: \"(i) License Grant. Effective as of the Initial Closing Date, the Seller hereby grants (and will cause each other Seller Party to grant, following each applicable Closing Date, to the Purchaser Licensees) a perpetual (unless terminated in accordance with Section 4.2(ii)(c)), fully paid-up, royalty-free, worldwide, non-transferable (except as set forth herein), non-exclusive license to use any and all Licensed Trademarks in the Business (including with respect to the Purchaser Licensed Activities), including with respect to all Derivative Works and natural evolutions of such Business, in a manner that is the same or substantially similar to the manner in which the Seller Entities have used the Licensed Trademarks in the Business.\"\n\nWe need to capture the whole clause as span_text. Must include leading \"Effective as of the Initial Closing Date,\" because it's temporal. Also include the parenthetical \"(and will cause each other Seller Party to grant, following each applicable Closing Date, to the Purchaser Licensees)\" maybe part of the grant. The object is \"a perpetual ... license to use any and all Licensed Trademarks in the Business ...\". The object_raw_text must be literal substring. Could be \"a perpetual (unless terminated in accordance with Section 4.2(ii)(c)), fully paid-up, royalty-free, worldwide, non-transferable (except as set forth herein), non-exclusive license to use any and all Licensed Trademarks in the Business (including with respect to the Purchaser Licensed Activities), including with respect to all Derivative Works and natural evolutions of such Business\". That's long but okay.\n\nAction: GRANT.\n\nModality: Since it's \"hereby grants\", maybe it's a present grant, not a future duty. Could be considered \"MUST\" because it's a promise. But the language \"hereby grants\" is a present grant, not a \"shall\". The instruction says guess modality. I'd choose \"MUST\" as it's a mandatory grant. Could also be \"MAY\" but that's permission. The seller is granting, not being allowed. So \"MUST\".\n\nNow produce JSON.\n\nCheck fields: span_text must be exact substring. Must include everything exactly as in segment, preserving punctuation and spaces. Let's copy exactly from after \"(i) License Grant.\" The segment includes line breaks? It's a single line. We'll copy exactly:\n\n\"Effective as of the Initial Closing Date, the Seller hereby grants (and will cause each other Seller Party to grant, following each applicable Closing Date, to the Purchaser Licensees) a perpetual (unless terminated in accordance with Section 4.2(ii)(c)), fully paid-up, royalty-free, worldwide, non-transferable (except as set forth herein), non-exclusive license to use any and all Licensed Trademarks in the Business (including with respect to the Purchaser Licensed Activities), including with respect to all Derivative Works and natural evolutions of such Business, in a manner that is the same or substantially similar to the manner in which the Seller Entities have used the Licensed Trademarks in the Business.\"\n\nMake sure to include trailing period.\n\nObligor_alias: \"Seller\". Obligee_alias: \"Purchaser Licensees\". Must be literal substring; \"Purchaser Licensees\" appears inside parentheses after \"to the\". Yes.\n\nObject_raw_text: we need a literal phrase naming the object. Could be \"a perpetual (unless terminated in accordance with Section 4.2(ii)(c)), fully paid-up, royalty-free, worldwide, non-transferable (except as set forth herein), non-exclusive license to use any and all Licensed Trademarks in the Business (including with respect to the Purchaser Licensed Activities), including with respect to all Derivative Works and natural evolutions of such Business\". That's exact substring.\n\nTemporal_raw: \"Effective as of the Initial Closing Date\". Must be literal substring of span_text. Yes.\n\nCondition_raws: none.\n\nObject_class: maybe \"license\". Use \"license\". Lowercase snake_case.\n\nConfidence: we need to include confidence field? The example includes confidence. The spec didn't mention confidence explicitly but examples have it. The required shape includes fields listed earlier, not confidence. Actually spec: \"For each candidate obligation you find, extract: ...\". It didn't mention confidence. But examples include confidence. Probably optional? Safer to include confidence as a numeric. But spec didn't require it; downstream may ignore extra fields? Might cause mismatch. Better to follow spec strictly: only fields listed. The example includes confidence but not required. The instruction: \"Respond with a single JSON object of exactly this shape (illustrative values shown, always return real data or an empty list): {\"obligations\": [{... \"confidence\": 0.9}]}\". So confidence is part of shape. So include confidence.\n\nSet confidence 0.9.\n\nNow produce JSON compact.\n\n"
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.047256922,
+          "prompt_tokens": 1553,
+          "prompt_time": 0.008005247,
+          "completion_tokens": 1601,
+          "completion_time": 1.9897676130000002,
+          "total_tokens": 3154,
+          "total_time": 1.99777286,
+          "prompt_tokens_details": {
+            "cached_tokens": 1280
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 1301
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_aa6c5e9d8f",
+        "x_groq": {
+          "id": "req_01mb9hgs49e60rsk6zg277bar3",
+          "seed": 1313140727
+        },
+        "service_tier": "on_demand"
+      }
+    }
+  ]
+}

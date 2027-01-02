@@ -1,0 +1,94 @@
+{
+  "segment_id": "C14-044",
+  "run": 3,
+  "recorded_at": "2027-01-01T21:34:54+00:00",
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_version": "v3",
+  "segment_sha256": "99d29dff0e8d9b22df7eb7dae62d88162f155a2e8622fc1c3a665cad163a8067",
+  "guideline_version": "v0.41",
+  "responses": [
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-8f45abfe-ea07-46ae-ad51-b7f0eeb3334d",
+        "object": "chat.completion",
+        "created": 1798839233,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"obligations\":[{\"span_text\":\"NICE may, at its discretion, reschedule delivery of units of Products for which a PO has already been issued, by shortening the Due Date, without any implication.\",\"modality\":\"MAY\",\"obligor_alias\":\"NICE\",\"obligee_alias\":\"\",\"action\":\"RESCHEDULE\",\"object_class\":\"product_delivery\",\"object_raw_text\":\"delivery of units of Products for which a PO has already been issued, by shortening the Due Date\",\"temporal_raw\":null,\"condition_raws\":[],\"confidence\":0.9},{\"span_text\":\"Contractor will perform its best reasonable commercial efforts to complete such rescheduled Products at the new requested Due Date.\",\"modality\":\"MUST\",\"obligor_alias\":\"Contractor\",\"obligee_alias\":\"\",\"action\":\"PERFORM\",\"object_class\":\"commercial_efforts\",\"object_raw_text\":\"its best reasonable commercial efforts to complete such rescheduled Products\",\"temporal_raw\":null,\"condition_raws\":[],\"confidence\":0.9},{\"span_text\":\"All such rescheduling shall be performed by sending Contractor a written request for rescheduling.\",\"modality\":\"MUST\",\"obligor_alias\":\"NICE\",\"obligee_alias\":\"Contractor\",\"action\":\"SEND\",\"object_class\":\"written_request\",\"object_raw_text\":\"a written request for rescheduling\",\"temporal_raw\":null,\"condition_raws\":[],\"confidence\":0.9}]}",
+              "reasoning": "We need to extract obligations. Let's read segment:\n\n\"3.6. RESCHEDULING OF RELEASED ORDERS. NICE may, at its discretion, reschedule delivery of units of Products for which a PO has already been issued, by shortening the Due Date, without any implication. In this respect, Contractor is aware that by the last three weeks of every calendar Quarter, a high level of flexibility is required to meet NICE' end of Quarter requirements. Contractor will perform its best reasonable commercial efforts to complete such rescheduled Products at the new requested Due Date. All such rescheduling shall be performed by sending Contractor a written request for rescheduling.\"\n\nIdentify obligations: sentences with duty, prohibition, permission, expectation.\n\nFirst sentence: \"NICE may, at its discretion, reschedule delivery of units of Products for which a PO has already been issued, by shortening the Due Date, without any implication.\" This is a permission (MAY) for NICE to reschedule. Obligor: NICE, obligee? Not explicit; maybe no obligee. Could be no obligee. But we need obligee_alias field; if none, maybe empty string? In example they left obligee empty string. So we can set obligee_alias: \"\".\n\nAction: RESCHEDULE. Object: \"delivery of units of Products for which a PO has already been issued, by shortening the Due Date\". object_class maybe \"product_delivery\". object_raw_text: that phrase.\n\nTemporal_raw: none.\n\nCondition_raws: none.\n\nSecond sentence: \"In this respect, Contractor is aware that by the last three weeks of every calendar Quarter, a high level of flexibility is required to meet NICE' end of Quarter requirements.\" This is not an obligation; it's awareness.\n\nThird: \"Contractor will perform its best reasonable commercial efforts to complete such rescheduled Products at the new requested Due Date.\" This is an obligation: \"will perform ... efforts to complete\". Modality: MUST? \"will\" indicates expectation, maybe SHOULD? Usually \"will\" is a commitment, could be MUST. But we need to map to one of MUST, MUST_NOT, SHOULD, MAY. \"will perform\" is a duty, likely MUST. We'll set modality \"MUST\". Obligor: Contractor. Obligee: maybe none. Action: PERFORM (or COMPLETE). The governing verb maybe \"PERFORM\". Object: \"its best reasonable commercial efforts to complete such rescheduled Products\". object_class maybe \"commercial_efforts\". object_raw_text that phrase.\n\nTemporal_raw: none.\n\nCondition_raws: none.\n\nFourth: \"All such rescheduling shall be performed by sending Contractor a written request for rescheduling.\" This is an obligation on who? \"All such rescheduling shall be performed by sending Contractor a written request for rescheduling.\" The subject is \"All such rescheduling\". The agent is implied: maybe NICE? Actually earlier NICE may reschedule. This clause says rescheduling shall be performed by sending Contractor a written request for rescheduling. So the party performing is sending a request to Contractor. Likely NICE must send Contractor a written request. So obligor: NICE. Obligee: Contractor. Action: SEND. Object: \"a written request for rescheduling\". object_class: \"written_request\". Temporal_raw: none. Condition: none.\n\nBut the phrase \"All such rescheduling shall be performed by sending Contractor a written request for rescheduling.\" The verb \"shall be performed by sending Contractor a written request\". The action could be \"SEND\". We'll capture.\n\nNow ensure span_text includes any leading clause for temporal/condition. No temporal.\n\nMake sure each field is literal substring of span_text.\n\nFirst candidate span_text: \"NICE may, at its discretion, reschedule delivery of units of Products for which a PO has already been issued, by shortening the Due Date, without any implication.\"\n\nCheck object_raw_text: \"delivery of units of Products for which a PO has already been issued, by shortening the Due Date\". That's substring.\n\nSecond candidate span_text: \"Contractor will perform its best reasonable commercial efforts to complete such rescheduled Products at the new requested Due Date.\"\n\nobject_raw_text: \"its best reasonable commercial efforts to complete such rescheduled Products\". That's substring.\n\nThird candidate span_text: \"All such rescheduling shall be performed by sending Contractor a written request for rescheduling.\"\n\nobject_raw_text: \"a written request for rescheduling\". substring.\n\nObligee for first: none, set \"\".\n\nObligee for second: none, \"\".\n\nObligee for third: \"Contractor\". Obligor: \"NICE\". Ensure \"Contractor\" appears in span_text: yes.\n\nNow produce JSON with obligations list.\n\nAdd confidence maybe 0.9 each.\n\nCheck modality mapping: first is MAY, second is MUST, third is MUST.\n\nAction uppercase: RESCHEDULE, PERFORM, SEND.\n\nObject_class: choose appropriate snake_case.\n\nNow produce final JSON compact."
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.052566392,
+          "prompt_tokens": 1524,
+          "prompt_time": 0.035688807,
+          "completion_tokens": 1294,
+          "completion_time": 1.540419785,
+          "total_tokens": 2818,
+          "total_time": 1.576108592,
+          "completion_tokens_details": {
+            "reasoning_tokens": 1001
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_2247b7f56b",
+        "x_groq": {
+          "id": "req_01mb9jrsgwew381jtav7j4nmx4",
+          "seed": 489560867
+        },
+        "service_tier": "on_demand"
+      }
+    },
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-c77cfc68-92bc-4459-941c-2bdb8fcedca1",
+        "object": "chat.completion",
+        "created": 1798839292,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"repairs\":[{\"index\":0,\"action\":\"PROVIDE\"},{\"index\":1,\"action\":\"ENSURE\"}]}",
+              "reasoning": "We need to produce JSON repairs for each candidate where we can correct the specified field(s). For index 0, need to replace action with a valid verb from list that best matches \"reschedule delivery\". The closest verb? Possibly \"PROVIDE\" (provide delivery) or \"REPORT\". Reschedule is about changing schedule, not in list. Could map to \"PROVIDE\" (provide delivery) but the action is about rescheduling, maybe \"EXECUTE\"? Not great. Could also \"ENSURE\"? Hmm. The instruction: choose verb closest in meaning. Reschedule delivery: the action is to \"RESCHEDULE\". Among list, maybe \"PROVIDE\" (since delivering is providing). But the clause is about NICE may reschedule delivery. The action could be \"PROVIDE\" (delivery of units). However the clause is about the act of rescheduling, not delivering. Could be \"EXECUTE\" (execute rescheduling). Not ideal. Could be \"COMPLY\"? No. \"TERMINATE\"? No. \"NEGOTIATE\"? No. \"PROCESS\"? maybe process rescheduling request. I'd choose \"PROVIDE\" as it's about delivery. But the clause is about rescheduling, not providing. Another possibility \"ENSURE\" (ensure delivery). Hmm.\n\nWe must also ensure modality is correct? Already \"MAY\" is allowed (must be one of MUST, MUST_NOT, SHOULD, MAY). It's already correct.\n\nWe only need to correct action field. So output for index 0 with action set to a valid verb.\n\nFor index 1, action \"PERFORM\" not in list. The clause: \"Contractor will perform its best reasonable commercial efforts to complete such rescheduled Products at the new requested Due Date.\" The action could be \"COMPLY\" (perform efforts to comply). Or \"ENSURE\" (ensure completion). Or \"PROVIDE\" (provide efforts). The best maybe \"COMPLY\" (they will comply with efforts). Or \"EXECUTE\". I'd choose \"COMPLY\" as they will perform efforts to complete. But \"COMPLY\" is about obeying obligations. Could be \"ENSURE\". The clause says they will perform efforts to complete. So the action is \"ENSURE\" (ensure completion). Choose \"ENSURE\".\n\nThus produce JSON:\n\n{\n \"repairs\": [\n   {\"index\":0,\"action\":\"PROVIDE\"},\n   {\"index\":1,\"action\":\"ENSURE\"}\n ]\n}\n\nCheck format: need fields only those corrected. So include only action field.\n\nMake sure JSON compact.\n\n"
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.051376115,
+          "prompt_tokens": 2202,
+          "prompt_time": 0.033011185,
+          "completion_tokens": 556,
+          "completion_time": 0.805117393,
+          "total_tokens": 2758,
+          "total_time": 0.838128578,
+          "prompt_tokens_details": {
+            "cached_tokens": 1024
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 522
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_28a29178df",
+        "x_groq": {
+          "id": "req_01mb9jtm3ze6rrq5a3c228mbah",
+          "seed": 369701637
+        },
+        "service_tier": "on_demand"
+      }
+    }
+  ]
+}

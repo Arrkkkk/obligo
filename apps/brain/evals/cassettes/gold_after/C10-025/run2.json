@@ -1,0 +1,91 @@
+{
+  "segment_id": "C10-025",
+  "run": 2,
+  "recorded_at": "2027-01-02T08:11:01+00:00",
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_version": "v3",
+  "segment_sha256": "ddb713fb0ff59fe940f52e77614bee2552aad25db367343cfdccefbef8c37ed8",
+  "guideline_version": "v0.65",
+  "responses": [
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-920f95f3-5dc2-4b0b-b9d2-e73be5fccf54",
+        "object": "chat.completion",
+        "created": 1798877425,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"obligations\":[{\"span_text\":\"If such party elects to challenge the disclosure, no confidential information shall be disclosed during the pendency of such challenge.\",\"modality\":\"MUST_NOT\",\"obligor_alias\":\"such party\",\"obligee_alias\":\"\",\"action\":\"DISLOSE\",\"object_class\":\"confidential_information\",\"object_raw_text\":\"confidential information\",\"temporal_raw\":\"during the pendency of such challenge\",\"condition_raws\":[\"If such party elects to challenge the disclosure\"],\"confidence\":0.9}]}",
+              "reasoning": "We need to parse the segment:\n\n\"(b) as may be required by law, court order or any governmental or regulatory authority; provided, however, that the other\u00a0party\u00a0reserves the right to challenge such disclosure under applicable law. If such party elects to challenge the disclosure, no confidential information shall be disclosed during the pendency of such challenge.\"\n\nWe need to find obligations. Let's read.\n\nFirst part: \"(b) as may be required by law, court order or any governmental or regulatory authority; provided, however, that the other party reserves the right to challenge such disclosure under applicable law.\"\n\nThis seems not an obligation but a clause about disclosure may be required. Not a duty.\n\nSecond sentence: \"If such party elects to challenge the disclosure, no confidential information shall be disclosed during the pendency of such challenge.\"\n\nThis is a prohibition: \"no confidential information shall be disclosed\". Obligor? The party that would disclose? The clause says \"no confidential information shall be disclosed\". Who is the subject? Implicitly the party that would disclose (the party subject to the clause). The preceding \"If such party elects to challenge the disclosure\" refers to \"such party\" (the other party). So the obligor is \"such party\". The obligee? Not explicit; maybe the other party? Actually \"no confidential information shall be disclosed\" - the obligation is to not disclose to anyone. The obligee may be unspecified; could be the other party? The clause is about confidentiality; the party must not disclose confidential information to anyone. The obligee could be the other party (the one receiving confidentiality). But the text does not name a party. The instruction says obligee_alias must be exactly as appears in span_text. There's no explicit obligee. So we may leave empty string? In example they left empty string for obligee_alias when none. So we can set obligee_alias to \"\".\n\nNow we need to capture span_text: Must include leading clause if conditional. The sentence starts with \"If such party elects to challenge the disclosure, no confidential information shall be disclosed during the pendency of such challenge.\"\n\nThus span_text should be that entire sentence.\n\nNow modality: It's a prohibition: \"shall not be disclosed\". So modality = MUST_NOT.\n\nObligor_alias: \"such party\". Must be exactly as appears. In text: \"such party\". Yes.\n\nObligee_alias: none, so \"\".\n\nAction: governing verb: \"DISLOSE\" (or \"DISCLOSE\"? Actually \"shall be disclosed\" is passive. The verb is \"DISLOSE\". Upper case: \"DISLOSE\". Could also be \"DISCLOSE\". The text uses \"disclosed\". The verb root is \"DISLOSE\". We'll use \"DISLOSE\".\n\nObject_class: something like \"confidential_information\". Lowercase snake case.\n\nobject_raw_text: \"confidential information\". Must be literal substring. In text: \"confidential information\". Yes.\n\ntemporal_raw: \"during the pendency of such challenge\". Must be literal substring. Yes.\n\ncondition_raws: list of condition phrases: The leading \"If such party elects to challenge the disclosure\". That's a conditional phrase. Must be literal substring. Include \"If such party elects to challenge the disclosure\". Yes.\n\nCheck that temporal_raw is substring of span_text: yes.\n\nNow produce JSON with confidence maybe 0.9.\n\nMake sure JSON compact, no extra spaces? It's okay.\n\nReturn {\"obligations\": [ { ... } ] }\n\nLet's craft.\n\n"
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.303241285,
+          "prompt_tokens": 1472,
+          "prompt_time": 0.035019862,
+          "completion_tokens": 834,
+          "completion_time": 1.071559745,
+          "total_tokens": 2306,
+          "total_time": 1.106579607,
+          "completion_tokens_details": {
+            "reasoning_tokens": 718
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_8ac3539e6c",
+        "x_groq": {
+          "id": "req_01mbaq6avqe4etw59f15mb2k4x",
+          "seed": 925512362
+        },
+        "service_tier": "on_demand"
+      }
+    },
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-7ec3a11d-08ca-4137-937e-61d28a04c8e1",
+        "object": "chat.completion",
+        "created": 1798877460,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"repairs\":[{\"index\":0,\"action\":\"DISCLOSE\"}]}",
+              "reasoning": "We need to output repairs JSON. Only one candidate index 0, field to correct is action. The correct action must be from list. The clause: \"no confidential information shall be disclosed\". The verb is \"disclosed\". The correct action is DISCLOSE (present tense). So we replace action with DISCLOSE. Also note modality is already MUST_NOT, correct. object_class is fine. temporal_raw is provided; no need to correct. So output:\n\n{\n \"repairs\": [\n   {\"index\":0, \"action\":\"DISCLOSE\"}\n ]\n}\n\nMake sure JSON compact, no extra fields."
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.049309508,
+          "prompt_tokens": 1773,
+          "prompt_time": 0.040920169,
+          "completion_tokens": 146,
+          "completion_time": 0.210311625,
+          "total_tokens": 1919,
+          "total_time": 0.251231794,
+          "completion_tokens_details": {
+            "reasoning_tokens": 122
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_0308783bbe",
+        "x_groq": {
+          "id": "req_01mbaq7dnbeewr5etw4gpetv67",
+          "seed": 862462174
+        },
+        "service_tier": "on_demand"
+      }
+    }
+  ]
+}

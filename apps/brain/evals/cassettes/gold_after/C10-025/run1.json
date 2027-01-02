@@ -1,0 +1,91 @@
+{
+  "segment_id": "C10-025",
+  "run": 1,
+  "recorded_at": "2027-01-02T08:07:50+00:00",
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_version": "v3",
+  "segment_sha256": "ddb713fb0ff59fe940f52e77614bee2552aad25db367343cfdccefbef8c37ed8",
+  "guideline_version": "v0.65",
+  "responses": [
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-f9f3f9ba-f0c3-431f-8ea7-680d439ae072",
+        "object": "chat.completion",
+        "created": 1798877234,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"obligations\":[{\"span_text\":\"If such party elects to challenge the disclosure, no confidential information shall be disclosed during the pendency of such challenge.\",\"modality\":\"MUST_NOT\",\"obligor_alias\":\"such party\",\"obligee_alias\":\"\",\"action\":\"DISLOSE\",\"object_class\":\"confidential_information\",\"object_raw_text\":\"confidential information\",\"temporal_raw\":\"during the pendency of such challenge\",\"condition_raws\":[\"If such party elects to challenge the disclosure\"],\"confidence\":0.9}]}",
+              "reasoning": "We need to extract obligations. The segment:\n\n\"(b) as may be required by law, court order or any governmental or regulatory authority; provided, however, that the other\u00a0party\u00a0reserves the right to challenge such disclosure under applicable law. If such party elects to challenge the disclosure, no confidential information shall be disclosed during the pendency of such challenge.\"\n\nWe need to find sentences that impose duty, prohibition, permission, expectation.\n\nFirst clause: \"(b) as may be required by law, court order or any governmental or regulatory authority; provided, however, that the other party reserves the right to challenge such disclosure under applicable law.\"\n\nThis seems not an obligation but a statement about \"as may be required\". Not a duty.\n\nSecond sentence: \"If such party elects to challenge the disclosure, no confidential information shall be disclosed during the pendency of such challenge.\"\n\nThis is a prohibition: \"no confidential information shall be disclosed\". Obligor? The party that would disclose? The clause says \"no confidential information shall be disclosed\". Who is the obligor? The party that might disclose, presumably the party that is subject to the clause. The phrase \"such party\" refers to the party that elects to challenge the disclosure. So the obligor is \"such party\". The obligee? Not explicit; maybe the other party? The clause is about not disclosing confidential information to anyone. Could be to the other party. But we need to extract exactly as appears: \"such party\". Obligee alias maybe blank? The clause doesn't specify a recipient. Could be \"the other party\". But not in the same sentence. The sentence: \"If such party elects to challenge the disclosure, no confidential information shall be disclosed during the pendency of such challenge.\"\n\nThe prohibition is on \"no confidential information shall be disclosed\". The obligor is the party that would disclose, which is \"such party\". The obligee is not mentioned. Could leave empty string? The spec expects obligee_alias: the party the obligation is owed to, exactly as appears within span_text. If none, maybe empty string. In example they left obligee_alias empty when none. So we can set obligee_alias to \"\".\n\nAction: \"DISLOSE\" (verb). Object_class: \"confidential_information\". object_raw_text: \"confidential information\". Temporal_raw: \"during the pendency of such challenge\". Condition_raws: list includes \"If such party elects to challenge the disclosure\". Must be literal substring. Yes.\n\nNow need to include leading clause? The condition is an \"If\" clause at start of sentence. The span_text must include that leading clause. So span_text should be the whole sentence: \"If such party elects to challenge the disclosure, no confidential information shall be disclosed during the pendency of such challenge.\"\n\nCheck that temporal_raw is substring: \"during the pendency of such challenge\" appears exactly. Yes.\n\nCondition_raws: \"If such party elects to challenge the disclosure\". That's substring.\n\nNow modality: MUST_NOT (prohibition). Use \"MUST_NOT\". The spec says modality must be one of exactly: MUST, MUST_NOT, SHOULD, MAY. So use MUST_NOT.\n\nObligor_alias: \"such party\". Must be exactly as appears. In sentence it's \"such party\". Yes.\n\nObligee_alias: none, set \"\".\n\nAction: \"DISLOSE\". Uppercase.\n\nobject_class: \"confidential_information\". object_raw_text: \"confidential information\". Must be literal substring: yes.\n\nTemporal_raw: \"during the pendency of such challenge\". Good.\n\nCondition_raws: [\"If such party elects to challenge the disclosure\"].\n\nConfidence: we need to include confidence field? The example includes confidence. The spec didn't mention confidence explicitly but examples have it. The shape described earlier: {\"obligations\": [{\"span_text\":..., \"modality\":..., ... ,\"confidence\": 0.9}]} So we should include confidence. Provide a numeric value, maybe 0.9.\n\nNow produce JSON with compact formatting.\n\nCheck no extra whitespace. Provide {\"obligations\":[{...}]}.\n\nLet's craft.\n\n"
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.280693549,
+          "prompt_tokens": 1470,
+          "prompt_time": 0.036838748,
+          "completion_tokens": 964,
+          "completion_time": 1.208452202,
+          "total_tokens": 2434,
+          "total_time": 1.24529095,
+          "completion_tokens_details": {
+            "reasoning_tokens": 848
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_f5a72866e5",
+        "x_groq": {
+          "id": "req_01mbaq0g2pebktty0smr3ye0rr",
+          "seed": 346760265
+        },
+        "service_tier": "on_demand"
+      }
+    },
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-2438807a-9e51-4b9d-bd2f-8f5e2d6e6b33",
+        "object": "chat.completion",
+        "created": 1798877269,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"repairs\":[{\"index\":0,\"action\":\"DISCLOSE\"}]}",
+              "reasoning": "We need to produce repairs JSON. Only one candidate, index 0, field to correct: action. The correct action must be from list. The clause: \"no confidential information shall be disclosed\". The verb is \"disclosed\". The correct action is DISCLOSE (present tense). So we replace action with DISCLOSE. Also note modality is already MUST_NOT, correct. object_class is fine. temporal_raw is provided; no need to correct. So output:\n\n{\n \"repairs\": [\n   {\"index\":0, \"action\":\"DISCLOSE\"}\n ]\n}\n\nMake sure JSON compact, no extra fields."
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.317946934,
+          "prompt_tokens": 1765,
+          "prompt_time": 0.048499773,
+          "completion_tokens": 147,
+          "completion_time": 0.200118384,
+          "total_tokens": 1912,
+          "total_time": 0.248618157,
+          "completion_tokens_details": {
+            "reasoning_tokens": 123
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_af78941f80",
+        "x_groq": {
+          "id": "req_01mbaq1jw3ebjbdw5679zz4bgn",
+          "seed": 888107089
+        },
+        "service_tier": "on_demand"
+      }
+    }
+  ]
+}

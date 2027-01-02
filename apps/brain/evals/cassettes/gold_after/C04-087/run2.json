@@ -1,0 +1,51 @@
+{
+  "segment_id": "C04-087",
+  "run": 2,
+  "recorded_at": "2027-01-01T20:54:55+00:00",
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_version": "v3",
+  "segment_sha256": "50bec0117521c311a1d9b9aa30020c251326c5bf622f31cb2536e5655c5c9bf3",
+  "guideline_version": "v0.28",
+  "responses": [
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-bea9f2fc-cd44-4782-9a83-086c4444fe75",
+        "object": "chat.completion",
+        "created": 1798836894,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"obligations\":[{\"span_text\":\"(a) Each quantity of Miltenyi Product(s) ordered by Bellicum in a particular Purchase Order pursuant to this Agreement shall be delivered FCA (Incoterms 2010) Miltenyi's Facility by delivery 20 Miltenyi Biotec-Bellicum Supply Agreement (Execution Copy, March 27, 2019) of the shipped goods to Bellicum's designated carrier or freight forwarder, in adequate packaging and ready for loading, on the Delivery Date (\\\"Delivery\\\").\",\"modality\":\"MUST\",\"obligor_alias\":\"Miltenyi\",\"obligee_alias\":\"Bellicum\",\"action\":\"DELIVER\",\"object_class\":\"shipped_goods\",\"object_raw_text\":\"the shipped goods\",\"temporal_raw\":\"on the Delivery Date\",\"condition_raws\":[],\"confidence\":0.9}]}",
+              "reasoning": "We need to extract obligations. The segment:\n\n\"(a) Each quantity ... shall be delivered FCA (Incoterms 2010) Miltenyi's Facility by delivery 20 Miltenyi Biotec-Bellicum Supply Agreement (Execution Copy, March 27, 2019) of the shipped goods ...\"\n\nThe text seems garbled. Let's read carefully:\n\n\"(a) Each quantity of Miltenyi Product(s) ordered by Bellicum in a particular Purchase Order pursuant to this Agreement shall be delivered FCA (Incoterms 2010) Miltenyi's Facility by delivery 20 Miltenyi Biotec-Bellicum Supply Agreement (Execution Copy, March 27, 2019) of the shipped goods to Bellicum's designated carrier or freight forwarder, in adequate packaging and ready for loading, on the Delivery Date (\"Delivery\").\"\n\nWe need to identify obligations: \"Each quantity ... shall be delivered ... on the Delivery Date\". The obligor is likely Miltenyi (the seller) but the clause says \"Each quantity ... ordered by Bellicum ... shall be delivered ...\". The subject is \"Each quantity ... shall be delivered\". The party delivering is presumably Miltenyi (the supplier). However the clause does not explicitly name Miltenyi as obligor; but \"Each quantity ... shall be delivered ...\". The phrase \"by delivery 20 Miltenyi Biotec-Bellicum Supply Agreement...\" seems corrupted. But we can still extract.\n\nWe need span_text: must include the whole clause. Should we include leading \"(a)\"? Probably yes as part of clause. The clause includes the condition \"by delivery 20 Miltenyi Biotec-Bellicum Supply Agreement (Execution Copy, March 27, 2019)\". That's weird. Might be a reference. The temporal phrase: \"on the Delivery Date (\"Delivery\")\". So temporal_raw = \"on the Delivery Date\". Condition_raws: maybe none. There's no \"if\". So empty list.\n\nModality: \"shall be delivered\" => MUST.\n\nObligor_alias: The party who owes the obligation. The clause doesn't explicitly name Miltenyi, but we can infer. However we must use literal substring from span_text. The only party names present: \"Miltenyi Product(s)\", \"Bellicum\", \"Miltenyi's Facility\". The phrase \"Each quantity ... ordered by Bellicum ... shall be delivered ...\". The deliverer is not named, but could be Miltenyi. Since we need a literal substring, we could use \"Miltenyi\" as obligor_alias, but \"Miltenyi\" appears in \"Miltenyi Product(s)\" and \"Miltenyi's Facility\". That's okay. Use \"Miltenyi\". Obligee_alias: \"Bellicum\". Action: DELIVER. Object_class: maybe \"miltenyi_product\". object_raw_text: \"Each quantity of Miltenyi Product(s)\". Or maybe \"the shipped goods\". The clause says \"of the shipped goods to Bellicum's designated carrier\". The object is \"the shipped goods\". Let's pick \"the shipped goods\". Must be literal substring. Yes appears: \"the shipped goods\". Good.\n\nTemporal_raw: \"on the Delivery Date\". That appears exactly.\n\nNow construct JSON.\n\nConfidence maybe 0.9.\n\nCheck span_text includes all needed substrings: includes \"on the Delivery Date\". Yes. Include \"Miltenyi\" and \"Bellicum\". Yes.\n\nLet's write span_text exactly as in segment, including leading \"(a)\". Ensure verbatim.\n\nSegment text line:\n\n\"(a) Each quantity of Miltenyi Product(s) ordered by Bellicum in a particular Purchase Order pursuant to this Agreement shall be delivered FCA (Incoterms 2010) Miltenyi's Facility by delivery 20 Miltenyi Biotec-Bellicum Supply Agreement (Execution Copy, March 27, 2019) of the shipped goods to Bellicum's designated carrier or freight forwarder, in adequate packaging and ready for loading, on the Delivery Date (\"Delivery\").\"\n\nWe need to copy exactly. Ensure spaces and punctuation match. There's a space after \"(a)\". We'll copy.\n\nNow produce JSON."
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.053421543,
+          "prompt_tokens": 1509,
+          "prompt_time": 0.034212184,
+          "completion_tokens": 1053,
+          "completion_time": 1.275174535,
+          "total_tokens": 2562,
+          "total_time": 1.309386719,
+          "completion_tokens_details": {
+            "reasoning_tokens": 866
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_ba02ea2b16",
+        "x_groq": {
+          "id": "req_01mb9ghdj2e8qrbp0617p02w2t",
+          "seed": 533651996
+        },
+        "service_tier": "on_demand"
+      }
+    }
+  ]
+}

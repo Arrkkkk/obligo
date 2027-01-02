@@ -1,0 +1,94 @@
+{
+  "segment_id": "E01-042",
+  "run": 3,
+  "recorded_at": "2026-12-08T17:58:59+00:00",
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_version": "v3",
+  "segment_sha256": "c0aebfa983b5ea54c519483facc267fed90a5939bcf106c9ec9c41e92d7b70ec",
+  "guideline_version": "v0.62",
+  "responses": [
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-c861bc2e-0b82-430f-9d2d-30f242206a16",
+        "object": "chat.completion",
+        "created": 1796752683,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"obligations\":[{\"span_text\":\"Neither this Agreement nor any of the rights, interests or obligations under this Agreement shall be assigned, in whole or in part, by operation of law or otherwise by either Party without the prior written consent of the other Party.\",\"modality\":\"MUST_NOT\",\"obligor_alias\":\"either Party\",\"obligee_alias\":\"the other Party\",\"action\":\"ASSIGN\",\"object_class\":\"assignment\",\"object_raw_text\":\"this Agreement nor any of the rights, interests or obligations under this Agreement\",\"temporal_raw\":null,\"condition_raws\":[],\"confidence\":0.95},{\"span_text\":\"either Party may assign this Agreement without consent in connection with (a) a merger transaction in which such Party is not the surviving entity and the surviving entity acquires or assumes all or substantially all of such Party\u2019s assets or (b) the sale of all or substantially all of such Party\u2019s assets\",\"modality\":\"MAY\",\"obligor_alias\":\"either Party\",\"obligee_alias\":\"\",\"action\":\"ASSIGN\",\"object_class\":\"agreement\",\"object_raw_text\":\"this Agreement\",\"temporal_raw\":null,\"condition_raws\":[],\"confidence\":0.95},{\"span_text\":\"the assignee expressly assumes in writing all of the obligations of the assigning Party under this Agreement\",\"modality\":\"MUST\",\"obligor_alias\":\"the assignee\",\"obligee_alias\":\"the assigning Party\",\"action\":\"ASSUME\",\"object_class\":\"obligations\",\"object_raw_text\":\"all of the obligations of the assigning Party under this Agreement\",\"temporal_raw\":null,\"condition_raws\":[],\"confidence\":0.95}]}",
+              "reasoning": "We need to extract obligations. Let's read segment.\n\n\"SECTION 8.08. Assignability. Neither this Agreement nor any of the rights, interests or obligations under this Agreement shall be assigned, in whole or in part, by operation of law or otherwise by either Party without the prior written consent of the other Party. Any purported assignment without such consent shall be void. Subject to the preceding sentences, this Agreement will be binding upon, inure to the benefit of, and be enforceable ... Notwithstanding the foregoing, either Party may assign this Agreement without consent in connection with (a) a merger transaction ...; provided, however, that the assignee expressly assumes in writing all of the obligations of the assigning Party under this Agreement, and the assigning Party provides written notice and evidence of such assignment and assumption to the non-assigning Party. No assignment permitted by this Section 8.08 shall release the assigning Party from liability for the full performance of its obligations under this Agreement. Nothing in this Section 8.08 shall affect or impair a Service Provider\u2019s ability to delegate any or all of its obligations under this Agreement to one or more members of its Group or Sub-Contractors pursuant to Section 2.01(e).\"\n\nWe need obligations: sentences that impose duty, prohibition, permission, expectation.\n\nIdentify:\n\n1. \"Neither this Agreement nor any of the rights, interests or obligations under this Agreement shall be assigned, in whole or in part, by operation of law or otherwise by either Party without the prior written consent of the other Party.\"\n\nObligation: Party must not assign without consent. Modality: MUST_NOT (prohibition). Obligor: \"either Party\". Obligee: \"the other Party\". Action: ASSIGN (or maybe \"ASSIGN\"? The verb is \"shall be assigned\". That's a prohibition on assigning. Could treat as \"ASSIGN\". object: \"this Agreement nor any of the rights, interests or obligations under this Agreement\". object_class maybe \"assignment\". object_raw_text: \"this Agreement nor any of the rights, interests or obligations under this Agreement\". temporal_raw: none. condition_raws: none.\n\nBut need to include leading clause? The sentence starts with \"Neither this Agreement nor any of the rights, interests or obligations under this Agreement shall be assigned...\". That's fine.\n\n2. \"Any purported assignment without such consent shall be void.\" This is a statement of consequence, not an obligation? It imposes that such assignment is void, but not a duty. Might be considered a prohibition? It's more a rule. Could be considered an obligation that parties must not assign without consent because it would be void. But we already captured that. Might skip.\n\n3. \"Notwithstanding the foregoing, either Party may assign this Agreement without consent in connection with (a) ...; provided, however, that the assignee expressly assumes in writing all of the obligations of the assigning Party under this Agreement, and the assigning Party provides written notice and evidence of such assignment and assumption to the non-assigning Party.\"\n\nThis contains permission (may assign) with conditions. So obligation: The assignee must assume obligations, and assigning Party must provide notice and evidence. Also permission: either Party may assign without consent in connection with certain events. So we have two obligations:\n\na) Permission: \"either Party may assign this Agreement without consent in connection with (a) ... or (b) ...\". Modality: MAY. Obligor: \"either Party\". Obligee: maybe none? Usually permission doesn't have obligee. But we can leave empty string? The schema expects obligee_alias string; could be \"\" if none. But we need literal substring. The sentence includes \"either Party may assign this Agreement without consent\". No obligee. So we could set obligee_alias to \"\".\n\nAction: ASSIGN. object_class: \"agreement\". object_raw_text: \"this Agreement\". temporal_raw: none. condition_raws: maybe \"in connection with (a) a merger transaction ... or (b) the sale of all or substantially all of such Party\u2019s assets\". That's a condition phrase. It starts with \"in connection with\". Not an \"if\". The rule says condition_raws are literal \"if\"-type conditional phrases. This is not \"if\". So maybe we leave condition_raws empty.\n\nb) Obligation: \"the assignee expressly assumes in writing all of the obligations of the assigning Party under this Agreement\". This is a duty on assignee. Modality: MUST. Obligor: \"the assignee\". Obligee: \"the assigning Party\". Action: ASSUME. object_class: \"obligations\". object_raw_text: \"all of the obligations of the assigning Party under this Agreement\". temporal_raw: none. condition_raws: none (though preceded by \"provided, however, that\").\n\nBut \"provided, however, that\" is a condition phrase, but not \"if\". Might still be considered condition. The spec says condition_raws are literal \"if\"-type conditional phrases. So we shouldn't include unless it's \"if\". So empty.\n\nc) Obligation: \"the assigning Party provides written notice and evidence of such assignment and assumption to the non-assigning Party.\" Modality: MUST. Obligor: \"the assigning Party\". Obligee: \"the non-assigning Party\". Action: PROVIDE. object_class: \"notice_and_evidence\". object_raw_text: \"written notice and evidence of such assignment and assumption\". temporal_raw: none. condition_raws: none.\n\n4. \"No assignment permitted by this Section 8.08 shall release the assigning Party from liability for the full performance of its obligations under this Agreement.\" This is a prohibition? It says assignment shall not release liability. That's a rule, not an obligation. Could be considered an obligation that assigning Party remains liable. Might be captured as \"assigning Party shall not be released\". That's a prohibition on release. Could be \"MUST_NOT\" with action RELEASE. Obligor: \"the assigning Party\". Obligee: maybe none. object_raw_text: \"the assigning Party from liability for the full performance of its obligations under this Agreement\". Might be okay.\n\nBut maybe we skip as it's more a statement of effect.\n\n5. \"Nothing in this Section 8.08 shall affect or impair a Service Provider\u2019s ability to delegate any or all of its obligations under this Agreement to one or more members of its Group or Sub-Contractors pursuant to Section 2.01(e).\" This is a permission (shall not affect ability). Not an obligation.\n\nThus we have obligations: 1, 3b, 3c, maybe 3a (permission). Also maybe 4.\n\nLet's include 1, 3b, 3c, and 3a as permission.\n\nNow need to ensure fields are literal substrings.\n\nLet's capture each span_text exactly as in segment.\n\nSegment text includes line breaks? It's a single paragraph. We'll copy exact substring.\n\n1. Span: \"Neither this Agreement nor any of the rights, interests or obligations under this Agreement shall be assigned, in whole or in part, by operation of law or otherwise by either Party without the prior written consent of the other Party.\"\n\nCheck: includes period at end.\n\nmodality: MUST_NOT (since \"shall be assigned ... without consent\" is prohibition). The verb \"shall be assigned\". Action: ASSIGN.\n\nobligor_alias: \"either Party\". Must be exactly as appears. In span, phrase \"by either Party\". So \"either Party\". Good.\n\nobligee_alias: \"the other Party\". Appear as \"the other Party\". Good.\n\nobject_raw_text: \"this Agreement nor any of the rights, interests or obligations under this Agreement\". Must be literal substring. In span, phrase \"this Agreement nor any of the rights, interests or obligations under this Agreement\". Yes.\n\ntemporal_raw: null.\n\ncondition_raws: [].\n\n2. Permission: \"either Party may assign this Agreement without consent in connection with (a) a merger transaction in which such Party is not the surviving entity and the surviving entity acquires or assumes all or substantially all of such Party\u2019s assets or (b) the sale of all or substantially all of such Party\u2019s assets; provided, however, that the assignee expressly assumes in writing all of the obligations of the assigning Party under this Agreement, and the assigning Party provides written notice and evidence of such assignment and assumption to the non-assigning Party.\"\n\nBut that's a long sentence containing both permission and obligations. Might need separate spans for each obligation. The permission part ends before the semicolon? Actually the sentence: \"Notwithstanding the foregoing, either Party may assign this Agreement without consent in connection with (a) ... or (b) ...; provided, however, that the assignee ... and the assigning Party provides ...\". So we could split into three obligations: permission (may assign), duty of assignee, duty of assigning Party. But the span_text must be exact substring. For each, we can take the relevant clause.\n\nPermission span: \"either Party may assign this Agreement without consent in connection with (a) a merger transaction in which such Party is not the surviving entity and the surviving entity acquires or assumes all or substantially all of such Party\u2019s assets or (b) the sale of all or substantially all of such Party\u2019s assets\". Include preceding \"Notwithstanding the foregoing, \" maybe not needed but could include for completeness. The leading clause \"Notwithstanding the foregoing,\" is a temporal/condition? It's a clause but not required. The rule says if leading clause establishes timing/conditions, include. Here it's not needed. So span_text can be \"either Party may assign this Agreement without consent in connection with (a) a merger transaction in which such Party is not the surviving entity and the surviving entity acquires or assumes all or substantially all of such Party\u2019s assets or (b) the sale of all or substantially all of such Party\u2019s assets\". Ensure exact punctuation: there is a period after assets? In original: \"... assets; provided, however, that ...\" So the clause ends before semicolon. So we include up to \"assets\". The original includes a semicolon after assets. So we stop before semicolon. So span ends with \"assets\". No period. We'll include as is.\n\nmodality: MAY.\n\nobligor_alias: \"either Party\". obligee_alias: \"\" (none). action: ASSIGN. object_class: \"agreement\". object_raw_text: \"this Agreement\". temporal_raw: null. condition_raws: [].\n\n3. Assignee assumes obligations: span: \"the assignee expressly assumes in writing all of the obligations of the assigning Party under this Agreement\". This appears after \"provided, however, that\". Include maybe leading \"the assignee\". That's fine.\n\nmodality: MUST. obligor_alias: \"the assignee\". obligee_alias: \"the assigning Party\". action: ASSUME. object_class: \"obligations\". object_raw_text: \"all of the obligations of the assigning Party under this Agreement\". temporal_raw: null. condition_raws: [].\n\n4. Assigning Party provides notice: span: \"the assigning Party provides written notice and evidence of such assignment and assumption to the non-assigning Party\". Modality: MUST. obligor_alias: \"the assigning Party\". obligee_alias: \"the non-assigning Party\". action: PROVIDE. object_class: \"notice_and_evidence\". object_raw_text: \"written notice and evidence of such assignment and assumption\". temporal_raw: null. condition_raws: [].\n\n5. Prohibition about release: \"No assignment permitted by this Section 8.08 shall release the assigning Party from liability for the full performance of its obligations under this Agreement\". This is a prohibition: must not release. Modality: MUST_NOT. obligor_alias: \"the assigning Party\". Actually the subject is \"No assignment ... shall release the assigning Party\". The party performing release is \"assignment\". But the obligation is on \"assignment\"? It's tricky. Could treat obligor as \"assignment\". But not a party. Might skip.\n\nBetter to include as obligation: \"No assignment permitted by this Section 8.08 shall release the assigning Party from liability for the full performance of its obligations under this Agreement.\" The party that must not release is \"assignment\". Not a party. Might not fit schema. Could skip.\n\nThus we have 4 obligations.\n\nNow need confidence values. Provide maybe 0.95 each.\n\nConstruct JSON.\n\nCheck each field literal substrings.\n\nFor object_raw_text in 1: ensure exact substring. In span, phrase \"this Agreement nor any of the rights, interests or obligations under this Agreement\". Yes.\n\nFor object_raw_text in 3: \"all of the obligations of the assigning Party under this Agreement\". Yes.\n\nFor object_raw_text in 4: \"written notice and evidence of such assignment and assumption\". Yes.\n\nNow produce JSON compact.\n\n"
+            },
+            "logprobs": null,
+            "finish_reason": "length"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.160072638,
+          "prompt_tokens": 1694,
+          "prompt_time": 0.090405975,
+          "completion_tokens": 3072,
+          "completion_time": 6.473862904,
+          "total_tokens": 4766,
+          "total_time": 6.564268879,
+          "completion_tokens_details": {
+            "reasoning_tokens": 2647
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_69334c0be3",
+        "x_groq": {
+          "id": "req_01m9bcw623e5vt4kk8w839jyq7",
+          "seed": 995884151
+        },
+        "service_tier": "on_demand"
+      }
+    },
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-dee4f5fe-e098-4e27-9e07-22ccae4e88ca",
+        "object": "chat.completion",
+        "created": 1796752737,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"repairs\":[{\"index\":0,\"action\":\"COMPLY\"}]}",
+              "reasoning": "We have one candidate with failure: action field not in allowed list. Need to replace with appropriate verb from list that matches \"assume\". The clause: \"the assignee expressly assumes in writing all of the obligations of the assigning Party under this Agreement\". The verb \"assumes\" meaning \"takes on\" obligations. Closest verb in list? Possibly \"ASSIGN\" is about transferring rights, not assuming. \"COMPLY\" maybe? \"ASSUME\" could map to \"COMPLY\" or \"MAINTAIN\"? \"ASSUME\" obligations = \"COMPLY\" with them? Or \"RET AIN\"? Not. \"ASSUME\" could be \"ASSIGN\"? No. \"ASSUME\" is like \"take on\". The list includes \"ASSIGN\" (transfer), \"TRANSFER\". \"COMPLY\" is to follow obligations. The assignee must \"assume\" obligations, i.e., they must \"COMPLY\" with them. So action = COMPLY.\n\nCheck modality: MUST is fine.\n\nobject_class: currently \"obligations\". Must be lower_snake_case, okay \"obligations\" is fine.\n\nWe only need to correct action field. Provide JSON with index 0, action \"COMPLY\". No other fields.\n\nReturn {\"repairs\": [{\"index\":0,\"action\":\"COMPLY\"}]}\n\nMake sure JSON compact."
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.156220539,
+          "prompt_tokens": 1981,
+          "prompt_time": 0.057091168,
+          "completion_tokens": 302,
+          "completion_time": 0.632122449,
+          "total_tokens": 2283,
+          "total_time": 0.689213617,
+          "prompt_tokens_details": {
+            "cached_tokens": 1024
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 278
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_a655021f7d",
+        "x_groq": {
+          "id": "req_01m9bcy0n3etnaf1dvzq5105b0",
+          "seed": 1934349324
+        },
+        "service_tier": "on_demand"
+      }
+    }
+  ]
+}

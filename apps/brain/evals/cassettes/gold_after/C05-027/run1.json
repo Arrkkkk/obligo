@@ -1,0 +1,97 @@
+{
+  "segment_id": "C05-027",
+  "run": 1,
+  "recorded_at": "2027-01-01T21:19:10+00:00",
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_version": "v3",
+  "segment_sha256": "6f854c001b6b372775267323f0d544dbef961a53cf51ba72323637e2e43a87de",
+  "guideline_version": "v0.41",
+  "responses": [
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-9233b06b-d487-4718-87fb-020e4821240e",
+        "object": "chat.completion",
+        "created": 1798838314,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"obligations\":[{\"span_text\":\"Life Technologies shall keep Biocept fully informed as to all discoveries and technical developments (including, without limitations, any inventions) made by Life Technologies during the Term related to the Assay or Tests.\",\"modality\":\"MUST\",\"obligor_alias\":\"Life Technologies\",\"obligee_alias\":\"Biocept\",\"action\":\"KEEP\",\"object_class\":\"discoveries_and_technical_developments\",\"object_raw_text\":\"all discoveries and technical developments (including, without limitations, any inventions)\",\"temporal_raw\":\"during the Term\",\"condition_raws\":[],\"confidence\":0.95}]}",
+              "reasoning": "We need to extract obligations. The segment: \"(f) Technical Developments. Life Technologies shall keep Biocept fully informed as to all discoveries and technical developments (including, without limitations, any inventions) made by Life Technologies during the Term related to the Assay or Tests.\"\n\nWe need to identify obligation: \"Life Technologies shall keep Biocept fully informed as to all discoveries and technical developments (including, without limitations, any inventions) made by Life Technologies during the Term related to the Assay or Tests.\"\n\nModality: \"shall\" => MUST.\n\nObligor_alias: \"Life Technologies\". Obligee_alias: \"Biocept\". Action: \"KEEP INFORMED\"? The governing verb is \"keep\". Could be \"KEEP INFORMED\". Usually action is verb like \"KEEP\". We'll use KEEP.\n\nObject_class: maybe \"discoveries_and_technical_developments\". object_raw_text: \"all discoveries and technical developments (including, without limitations, any inventions)\". Temporal_raw: \"during the Term\". Condition_raws: none.\n\nCheck that temporal_raw is substring of span_text. Yes \"during the Term\". Must be exact case: In text it's \"during the Term\". Actually text: \"made by Life Technologies during the Term related to the Assay or Tests.\" So phrase \"during the Term\". Include that.\n\nSpan_text must include leading clause if any. The clause starts with \"(f) Technical Developments. Life Technologies shall keep Biocept fully informed as to all discoveries and technical developments (including, without limitations, any inventions) made by Life Technologies during the Term related to the Assay or Tests.\"\n\nWe need to include the whole sentence. The period after \"Tests.\" is end. So span_text is that entire sentence. Should we include the preceding \"(f) Technical Developments.\"? That's a heading, not part of the obligation sentence. The obligation starts after that. The clause \"Life Technologies shall keep Biocept fully informed as to all discoveries and technical developments (including, without limitations, any inventions) made by Life Technologies during the Term related to the Assay or Tests.\" That's the span.\n\nMake sure object_raw_text is substring: \"all discoveries and technical developments (including, without limitations, any inventions)\". Yes.\n\nTemporal_raw: \"during the Term\". Must match case: \"during the Term\". In text it's \"during the Term\". Good.\n\nCondition_raws: none.\n\nConfidence: we need to include confidence field? The example includes confidence. The spec didn't explicitly require confidence but examples have it. The shape described earlier: {\"obligations\": [{\"span_text\":..., \"modality\":..., \"obligor_alias\":..., \"obligee_alias\":..., \"action\":..., \"object_class\":..., \"object_raw_text\":..., \"temporal_raw\":..., \"condition_raws\": [], \"confidence\": 0.9}]}. So include confidence with a value, maybe 0.95.\n\nReturn JSON compact.\n\nThus output."
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.04732781,
+          "prompt_tokens": 1452,
+          "prompt_time": 0.005004702,
+          "completion_tokens": 736,
+          "completion_time": 0.965082266,
+          "total_tokens": 2188,
+          "total_time": 0.970086968,
+          "prompt_tokens_details": {
+            "cached_tokens": 1280
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 602
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_aa6c5e9d8f",
+        "x_groq": {
+          "id": "req_01mb9hwr71e3gtqy2wwb96y3wm",
+          "seed": 593571116
+        },
+        "service_tier": "on_demand"
+      }
+    },
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-f89fbd7e-0bdb-4864-ac7b-84564c27e0e9",
+        "object": "chat.completion",
+        "created": 1798838349,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"repairs\":[{\"index\":0,\"action\":\"NOTIFY\"}]}",
+              "reasoning": "We need to produce repairs JSON. Only one candidate index 0, need to correct action field. Must choose from allowed list, closest verb to \"keep ... fully informed\". The clause: \"Life Technologies shall keep Biocept fully informed as to all discoveries...\" The action is essentially \"inform\" or \"notify\". The allowed list includes NOTIFY, REPORT, PROVIDE, etc. \"keep ... fully informed\" is akin to \"notify\" or \"provide information\". Choose NOTIFY as best. So action: NOTIFY.\n\nOther fields remain unchanged; we only include corrected fields. So output:\n\n{\n \"repairs\": [\n   {\"index\":0, \"action\":\"NOTIFY\"}\n ]\n}\n\nCheck JSON format: compact, no extra spaces? It's okay.\n\nReturn exactly that."
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.052121014,
+          "prompt_tokens": 1769,
+          "prompt_time": 0.021104585,
+          "completion_tokens": 182,
+          "completion_time": 0.270582622,
+          "total_tokens": 1951,
+          "total_time": 0.291687207,
+          "prompt_tokens_details": {
+            "cached_tokens": 1024
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 158
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_28a29178df",
+        "x_groq": {
+          "id": "req_01mb9hxv0dea0shwjp2mbjh2ts",
+          "seed": 1873432698
+        },
+        "service_tier": "on_demand"
+      }
+    }
+  ]
+}

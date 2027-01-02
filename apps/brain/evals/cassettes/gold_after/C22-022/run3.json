@@ -1,0 +1,54 @@
+{
+  "segment_id": "C22-022",
+  "run": 3,
+  "recorded_at": "2027-01-01T21:13:03+00:00",
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_version": "v3",
+  "segment_sha256": "8cd1209681ee49b2f2159fd1bb8d860e46a8665d9c25e26803fa54b2da98e0a8",
+  "guideline_version": "v0.38",
+  "responses": [
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-3c1c9cbc-c319-4898-bae8-7f58eb18c72c",
+        "object": "chat.completion",
+        "created": 1798837982,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"obligations\":[{\"span_text\":\"Effective as of the Initial Closing Date, the Seller hereby grants (and will cause each other Seller Party to grant, following each applicable Closing Date, to the Purchaser Licensees) a perpetual (unless terminated in accordance with Section 4.2(ii)(c)), fully paid-up, royalty-free, worldwide, non-transferable (except as set forth herein), non-exclusive license to use any and all Licensed Trademarks in the Business (including with respect to the Purchaser Licensed Activities), including with respect to all Derivative Works and natural evolutions of such Business, in a manner that is the same or substantially similar to the manner in which the Seller Entities have used the Licensed Trademarks in the Business.\",\"modality\":\"MUST\",\"obligor_alias\":\"the Seller\",\"obligee_alias\":\"the Purchaser Licensees\",\"action\":\"GRANT\",\"object_class\":\"license\",\"object_raw_text\":\"a perpetual (unless terminated in accordance with Section 4.2(ii)(c)), fully paid-up, royalty-free, worldwide, non-transferable (except as set forth herein), non-exclusive license to use any and all Licensed Trademarks in the Business (including with respect to the Purchaser Licensed Activities), including with respect to all Derivative Works and natural evolutions of such Business\",\"temporal_raw\":\"Effective as of the Initial Closing Date\",\"condition_raws\":[],\"confidence\":0.9}]}",
+              "reasoning": "We need to extract obligations. The segment is a license grant clause. It says \"Effective as of the Initial Closing Date, the Seller hereby grants ... a perpetual ... license to use any and all Licensed Trademarks...\" This is an obligation? It's a grant, which is a promise to give license. That's an obligation: Seller must grant license. The modality: \"hereby grants\" is present tense, but it's a grant, which is a promise. Usually \"shall grant\". Here it's \"grants\". Could be considered a \"MUST\". We'll treat as MUST.\n\nWe need span_text: must include leading clause \"Effective as of the Initial Closing Date,\" because it's a temporal clause. So span_text should be the whole sentence: \"Effective as of the Initial Closing Date, the Seller hereby grants (and will cause each other Seller Party to grant, following each applicable Closing Date, to the Purchaser Licensees) a perpetual (unless terminated in accordance with Section 4.2(ii)(c)), fully paid-up, royalty-free, worldwide, non-transferable (except as set forth herein), non-exclusive license to use any and all Licensed Trademarks in the Business (including with respect to the Purchaser Licensed Activities), including with respect to all Derivative Works and natural evolutions of such Business, in a manner that is the same or substantially similar to the manner in which the Seller Entities have used the Licensed Trademarks in the Business.\"\n\nWe need to capture object_raw_text: the object is \"a perpetual ... license to use any and all Licensed Trademarks in the Business ...\" The object class maybe \"licensed_trademarks_license\". We'll set object_class: \"license\". object_raw_text: the phrase \"a perpetual (unless terminated in accordance with Section 4.2(ii)(c)), fully paid-up, royalty-free, worldwide, non-transferable (except as set forth herein), non-exclusive license to use any and all Licensed Trademarks in the Business (including with respect to the Purchaser Licensed Activities), including with respect to all Derivative Works and natural evolutions of such Business\". That's long but must be verbatim substring.\n\nTemporal_raw: \"Effective as of the Initial Closing Date\". That's literal substring.\n\nCondition_raws: maybe none. There's a parenthetical \"(unless terminated in accordance with Section 4.2(ii)(c))\" which is a condition but not an \"if\". It's \"unless\". The rule says condition_raws are \"if\"-type conditional phrases. So we ignore.\n\nObligor_alias: \"the Seller\". Must be exactly as appears. In span_text it's \"the Seller\". Obligee_alias: \"the Purchaser Licensees\"? Actually the grant is to \"the Purchaser Licensees\". The phrase \"to the Purchaser Licensees\" appears inside parentheses. The grant is to the Purchaser Licensees. So obligee_alias: \"the Purchaser Licensees\". Must be exact substring.\n\nAction: \"GRANT\". Uppercase.\n\nModality: \"MUST\". Confidence maybe 0.9.\n\nCheck that all substrings are present in span_text.\n\nWe need to ensure span_text includes the entire clause. It ends with period? The segment ends with a period after \"Business.\" So include that period.\n\nNow produce JSON.\n\n"
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.046997484,
+          "prompt_tokens": 1557,
+          "prompt_time": 0.007564866,
+          "completion_tokens": 970,
+          "completion_time": 1.156493323,
+          "total_tokens": 2527,
+          "total_time": 1.164058189,
+          "prompt_tokens_details": {
+            "cached_tokens": 1280
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 668
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_aa6c5e9d8f",
+        "x_groq": {
+          "id": "req_01mb9hjkqxe5prfvaj4c7ttdw9",
+          "seed": 1578378394
+        },
+        "service_tier": "on_demand"
+      }
+    }
+  ]
+}

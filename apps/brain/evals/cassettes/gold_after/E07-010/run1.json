@@ -1,0 +1,91 @@
+{
+  "segment_id": "E07-010",
+  "run": 1,
+  "recorded_at": "2027-01-01T20:54:19+00:00",
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_version": "v3",
+  "segment_sha256": "96fceeae0df7b7ce7fad0b2540c6869bebe3bb3517e660989b8f14d2784c6526",
+  "guideline_version": "v0.28",
+  "responses": [
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-205c5a04-b9cc-41d3-904b-58db9ab0827a",
+        "object": "chat.completion",
+        "created": 1798836800,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"obligations\":[{\"span_text\":\"As requested by Client, and upon reasonable notice and approval by TIBCO, TIBCO shall maintain personnel at any of the Covered Sites.\",\"modality\":\"MUST\",\"obligor_alias\":\"TIBCO\",\"obligee_alias\":\"Client\",\"action\":\"MAINTAIN\",\"object_class\":\"personnel\",\"object_raw_text\":\"personnel\",\"temporal_raw\":null,\"condition_raws\":[],\"confidence\":0.9},{\"span_text\":\"On-site personnel will perform ongoing system administration, monitoring, reconfiguration and tuning, problem diagnosis, and resolution, and interfacing with Client personnel on production system issues, to the extent possible during normal business hours.\",\"modality\":\"MUST\",\"obligor_alias\":\"On-site personnel\",\"obligee_alias\":\"\",\"action\":\"PERFORM\",\"object_class\":\"system_administration\",\"object_raw_text\":\"system administration, monitoring, reconfiguration and tuning, problem diagnosis, and resolution, and interfacing with Client personnel on production system issues\",\"temporal_raw\":\"during normal business hours\",\"condition_raws\":[],\"confidence\":0.9},{\"span_text\":\"These personnel shall also be responsible for the installation of new TIBCO software releases on the production system and the distribution of documentation updates.\",\"modality\":\"MUST\",\"obligor_alias\":\"These personnel\",\"obligee_alias\":\"\",\"action\":\"INSTALL\",\"object_class\":\"software_release_installation\",\"object_raw_text\":\"the installation of new TIBCO software releases on the production system\",\"temporal_raw\":null,\"condition_raws\":[],\"confidence\":0.9}]}",
+              "reasoning": "We need to extract obligations. Read segment:\n\n\"As requested by Client, and upon reasonable notice and approval by TIBCO, TIBCO shall maintain personnel at any of the Covered Sites. On-site personnel will perform ongoing -------------------------------------------------------------------------------- 98-9-14 TIBCO Maintenance Agreement Page 3 CONFIDENTIAL INFORMATION system administration, monitoring, reconfiguration and tuning, problem diagnosis, and resolution, and interfacing with Client personnel on production system issues, to the extent possible during normal business hours. These personnel shall also be responsible for the installation of new TIBCO software releases on the production system and the distribution of documentation updates.\"\n\nWe need to identify obligations.\n\nFirst sentence: \"As requested by Client, and upon reasonable notice and approval by TIBCO, TIBCO shall maintain personnel at any of the Covered Sites.\"\n\nObligation: TIBCO shall maintain personnel at any of the Covered Sites. Modality MUST (shall). Obligor_alias \"TIBCO\". Obligee_alias \"Client\"? The clause says \"As requested by Client\". The obligation is to Client, but not explicit \"to Client\". Usually the obligee is the party receiving the benefit. Here it's \"as requested by Client\". Could treat obligee as \"Client\". Must be literal substring of span_text. \"Client\" appears. So obligee_alias \"Client\". Action \"MAINTAIN\". object_class maybe \"personnel\". object_raw_text \"personnel\". temporal_raw none. condition_raws: there is leading clause \"As requested by Client, and upon reasonable notice and approval by TIBCO\". That's a condition phrase? It's not an \"if\". It's \"as requested by\". Not an \"if\". Condition_raws list maybe empty. But we could include \"upon reasonable notice and approval by TIBCO\" as condition? It's not \"if\". The rule says condition_raws are literal \"if\"-type conditional phrases. So none.\n\nSecond sentence: \"On-site personnel will perform ongoing ... system administration, monitoring, reconfiguration and tuning, problem diagnosis, and resolution, and interfacing with Client personnel on production system issues, to the extent possible during normal business hours.\"\n\nObligation: On-site personnel will perform ongoing system administration, monitoring, reconfiguration and tuning, problem diagnosis, and resolution, and interfacing with Client personnel on production system issues, to the extent possible during normal business hours.\n\nModality: \"will\" indicates expectation, maybe SHOULD? But \"will\" is a future statement of fact, could be considered MUST? Usually \"shall\" is mandatory, \"will\" is indicative of future but could be considered obligation. The guidelines: modality must be one of MUST, MUST_NOT, SHOULD, MAY. \"will\" is not in list. We need to map. Likely SHOULD? But \"will perform\" is a commitment, maybe MUST. However \"shall\" is used for mandatory. \"will\" could be considered a promise, maybe MUST. I'd choose MUST.\n\nObligor_alias: \"On-site personnel\". Obligee_alias: maybe none? It says \"interfacing with Client personnel\". The obligation is to perform tasks, not necessarily to a party. Could leave empty string? In example they left obligee empty when none. So obligee_alias \"\".\n\nAction: \"PERFORM\". object_class: maybe \"system_administration\" or \"system_administration_and_related\". But we need a short snake_case label. Could be \"system_administration\". object_raw_text: the phrase \"system administration, monitoring, reconfiguration and tuning, problem diagnosis, and resolution, and interfacing with Client personnel on production system issues\". That's long. Must be literal substring. Could choose the whole phrase after \"perform ongoing\". The phrase includes \"system administration, monitoring, reconfiguration and tuning, problem diagnosis, and resolution, and interfacing with Client personnel on production system issues\". That's the object. We'll include that.\n\nTemporal_raw: \"during normal business hours\". It's in the sentence: \"to the extent possible during normal business hours\". The phrase \"during normal business hours\" is literal substring. So temporal_raw = \"during normal business hours\". Condition_raws empty.\n\nThird sentence: \"These personnel shall also be responsible for the installation of new TIBCO software releases on the production system and the distribution of documentation updates.\"\n\nObligation: \"These personnel shall also be responsible for the installation of new TIBCO software releases on the production system and the distribution of documentation updates.\"\n\nModality: \"shall\" => MUST.\n\nObligor_alias: \"These personnel\". Obligee_alias: maybe none. Action: \"BE RESPONSIBLE FOR\"? The governing verb maybe \"INSTALL\" and \"DISTRIBUTE\". But we need one action. Could pick \"INSTALL\". object_class: \"software_release_installation\". object_raw_text: \"the installation of new TIBCO software releases on the production system\". Temporal none. Condition none.\n\nBut the clause includes also \"and the distribution of documentation updates\". Could treat as two obligations, but we can capture combined. Might be okay.\n\nWe need confidence values. Provide maybe 0.9 each.\n\nNow ensure span_text includes any leading clause for temporal or condition. For first obligation, no temporal. Condition none. Span_text: \"As requested by Client, and upon reasonable notice and approval by TIBCO, TIBCO shall maintain personnel at any of the Covered Sites.\"\n\nMake sure includes leading clause. Good.\n\nSecond obligation span_text: \"On-site personnel will perform ongoing system administration, monitoring, reconfiguration and tuning, problem diagnosis, and resolution, and interfacing with Client personnel on production system issues, to the extent possible during normal business hours.\"\n\nMake sure includes \"to the extent possible during normal business hours\". Good.\n\nThird obligation span_text: \"These personnel shall also be responsible for the installation of new TIBCO software releases on the production system and the distribution of documentation updates.\"\n\nNow produce JSON.\n\nCheck each field literal substrings.\n\nFirst: obligor \"TIBCO\" appears. obligee \"Client\" appears. object_raw_text \"personnel\". Yes.\n\nSecond: obligor \"On-site personnel\". object_raw_text phrase exactly as in span_text. Must match exactly. Let's copy exactly: \"system administration, monitoring, reconfiguration and tuning, problem diagnosis, and resolution, and interfacing with Client personnel on production system issues\". Ensure same punctuation. In span_text there is \"system administration, monitoring, reconfiguration and tuning, problem diagnosis, and resolution, and interfacing with Client personnel on production system issues\". Yes.\n\nTemporal_raw \"during normal business hours\". In span_text it's \"during normal business hours\". Good.\n\nThird: obligor \"These personnel\". object_raw_text \"the installation of new TIBCO software releases on the production system\". Yes.\n\nNow produce JSON array.\n\n"
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.305836443,
+          "prompt_tokens": 1522,
+          "prompt_time": 0.037101926,
+          "completion_tokens": 1716,
+          "completion_time": 2.064817261,
+          "total_tokens": 3238,
+          "total_time": 2.101919187,
+          "completion_tokens_details": {
+            "reasoning_tokens": 1386
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_8ac3539e6c",
+        "x_groq": {
+          "id": "req_01mb9geg5veftrh5jpdwemdxjp",
+          "seed": 324265059
+        },
+        "service_tier": "on_demand"
+      }
+    },
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-b9e69fb5-b7a3-41a3-a686-2407ba8f2fc7",
+        "object": "chat.completion",
+        "created": 1798836858,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"repairs\":[{\"index\":0,\"action\":\"EXECUTE\"}]}",
+              "reasoning": "We need to produce JSON repairs. There's one candidate index 0, with field to correct: action. Need to map \"installation of new TIBCO software releases\" to one of allowed actions. Closest verb: \"INSTALL\" not allowed. Could map to \"PROVIDE\" maybe? Or \"DELIVER\"? Installation is a kind of \"PROVIDE\"? Or \"EXECUTE\"? Could be \"EXECUTE\" (to execute installation). Or \"MAINTAIN\"? Not exactly. The list includes \"PROCURE\", \"PROVIDE\", \"EXECUTE\". Installation is performing an action, maybe \"EXECUTE\". The instruction: choose verb closest in meaning to clause's governing verb. Clause says \"shall also be responsible for the installation\". So the governing verb is \"install\". Among allowed verbs, \"EXECUTE\" is about performing something. \"PROVIDE\" is about giving. \"DELIVER\" is about delivering. \"MAINTAIN\" is about upkeep. I'd pick \"EXECUTE\". So action: \"EXECUTE\". Modality is already correct (MUST). No other fields to correct. So output JSON with index 0, action \"EXECUTE\". No other fields. Ensure format: {\"repairs\": [{\"index\":0,\"action\":\"EXECUTE\"}]}. No extra spaces? Compact JSON."
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.050280754,
+          "prompt_tokens": 1827,
+          "prompt_time": 0.049323296,
+          "completion_tokens": 295,
+          "completion_time": 0.418660458,
+          "total_tokens": 2122,
+          "total_time": 0.467983754,
+          "completion_tokens_details": {
+            "reasoning_tokens": 271
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_28a29178df",
+        "x_groq": {
+          "id": "req_01mb9ggas2edzv26tw4e08jrg4",
+          "seed": 497689168
+        },
+        "service_tier": "on_demand"
+      }
+    }
+  ]
+}

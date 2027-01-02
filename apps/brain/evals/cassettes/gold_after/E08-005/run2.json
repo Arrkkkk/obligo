@@ -1,0 +1,54 @@
+{
+  "segment_id": "E08-005",
+  "run": 2,
+  "recorded_at": "2026-12-25T16:40:25+00:00",
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_version": "v3",
+  "segment_sha256": "880dc9f402858f3e729912378f778e7b7043c1a8a02eec22f7bf96d6a6f01064",
+  "guideline_version": "v0.41",
+  "responses": [
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-ec2422da-574c-4670-a401-b7380470b102",
+        "object": "chat.completion",
+        "created": 1798216824,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"obligations\":[{\"span_text\":\"It shall ensure that the DC is clean and maintains certification from all applicable regulators.\",\"modality\":\"MUST\",\"obligor_alias\":\"It\",\"obligee_alias\":\"\",\"action\":\"ENSURE\",\"object_class\":\"dc_certification\",\"object_raw_text\":\"the DC is clean and maintains certification from all applicable regulators\",\"temporal_raw\":null,\"condition_raws\":[],\"confidence\":0.9},{\"span_text\":\"NFI shall ensure that the DC and its operation are in compliance with all applicable Federal, State, or Local laws.\",\"modality\":\"MUST\",\"obligor_alias\":\"NFI\",\"obligee_alias\":\"\",\"action\":\"ENSURE\",\"object_class\":\"dc_compliance\",\"object_raw_text\":\"the DC and its operation are in compliance with all applicable Federal, State, or Local laws\",\"temporal_raw\":null,\"condition_raws\":[],\"confidence\":0.9}]}",
+              "reasoning": "We need to extract obligations. Segment:\n\n\"It shall ensure that the DC is clean and maintains certification from all applicable regulators. NFI shall ensure that the DC and its operation are in compliance with all applicable Federal, State, or Local laws.\"\n\nWe have two sentences.\n\nFirst: \"It shall ensure that the DC is clean and maintains certification from all applicable regulators.\"\n\nObligation: \"It shall ensure that the DC is clean and maintains certification from all applicable regulators.\"\n\nModality: \"shall\" indicates MUST? Usually \"shall\" = MUST. So modality MUST.\n\nObligor_alias: \"It\". That's weird but literal. Obligee_alias? Not mentioned. Could be none. The sentence doesn't specify a party receiving. So obligee_alias empty string.\n\nAction: \"ENSURE\". The governing verb is \"ensure\". Upper case ENSURE.\n\nObject_class: maybe \"dc_cleanliness_and_certification\". But we need short snake_case. Could be \"dc_certification\". We'll pick \"dc_certification\". object_raw_text: phrase naming object: \"the DC is clean and maintains certification from all applicable regulators\". That's the object phrase? The object of ensure is the clause \"that the DC is clean and maintains certification from all applicable regulators\". So object_raw_text should be that clause? Must be literal substring. So we can use \"the DC is clean and maintains certification from all applicable regulators\". That is substring.\n\nTemporal_raw: none.\n\nCondition_raws: none.\n\nSecond sentence: \"NFI shall ensure that the DC and its operation are in compliance with all applicable Federal, State, or Local laws.\"\n\nObligation: whole sentence.\n\nObligor_alias: \"NFI\". Obligee_alias: none.\n\nAction: ENSURE.\n\nObject_raw_text: \"the DC and its operation are in compliance with all applicable Federal, State, or Local laws\". That's substring.\n\nTemporal_raw: none.\n\nCondition_raws: none.\n\nNow produce JSON with two obligations.\n\nNeed confidence field? The spec example includes confidence. Not required? The shape includes confidence in example but not mandated. The instruction says respond with JSON object of exactly this shape (illustrative values shown). It includes confidence field. Probably we need to include confidence for each. Not required but safe to include. Provide confidence 0.9 each.\n\nMake sure fields: span_text, modality, obligor_alias, obligee_alias, action, object_class, object_raw_text, temporal_raw, condition_raws, confidence.\n\nNow ensure span_text includes full sentence with period? Should include exactly as in segment, including trailing period. The segment sentences have periods. So span_text: \"It shall ensure that the DC is clean and maintains certification from all applicable regulators.\" Include period.\n\nSecond: \"NFI shall ensure that the DC and its operation are in compliance with all applicable Federal, State, or Local laws.\"\n\nNow object_class: choose \"dc_certification\" for first, \"dc_compliance\" for second.\n\nNow produce JSON compact.\n\n"
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.070137761,
+          "prompt_tokens": 1449,
+          "prompt_time": 0.006667857,
+          "completion_tokens": 801,
+          "completion_time": 1.052973153,
+          "total_tokens": 2250,
+          "total_time": 1.05964101,
+          "prompt_tokens_details": {
+            "cached_tokens": 1280
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 605
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_6334eaf895",
+        "x_groq": {
+          "id": "req_01maq16cm9ejjtx2yvbv0dyh7q",
+          "seed": 66780658
+        },
+        "service_tier": "on_demand"
+      }
+    }
+  ]
+}

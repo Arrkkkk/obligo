@@ -1,0 +1,54 @@
+{
+  "segment_id": "C13-041",
+  "run": 1,
+  "recorded_at": "2027-01-01T21:21:22+00:00",
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_version": "v3",
+  "segment_sha256": "b940f5d55b11acd886bf3f107b63e40c7f2ea0dcc2f52c3848c88372f926a29e",
+  "guideline_version": "v0.41",
+  "responses": [
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-cb294be1-51ba-46d4-97ba-40dcf28151ca",
+        "object": "chat.completion",
+        "created": 1798838481,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"obligations\":[{\"span_text\":\"(b) Either party shall have the right to terminate this Agreement effective upon written notice to the other party in the event the non-notifying party becomes insolvent or makes an assignment for the benefit of creditors, or in the event bankruptcy or insolvency proceedings are instituted against the non-notifying party or on the non-notifying party's behalf.\",\"modality\":\"MAY\",\"obligor_alias\":\"Either party\",\"obligee_alias\":\"the other party\",\"action\":\"TERMINATE\",\"object_class\":\"agreement\",\"object_raw_text\":\"this Agreement\",\"temporal_raw\":\"effective upon written notice\",\"condition_raws\":[\"in the event the non-notifying party becomes insolvent or makes an assignment for the benefit of creditors\",\"in the event bankruptcy or insolvency proceedings are instituted against the non-notifying party or on the non-notifying party's behalf\"],\"confidence\":0.95}]}",
+              "reasoning": "We need to extract obligations. The segment: \"(b) Either party shall have the right to terminate this Agreement effective upon written notice to the other party in the event the non-notifying party becomes insolvent or makes an assignment for the benefit of creditors, or in the event bankruptcy or insolvency proceedings are instituted against the non-notifying party or on the non-notifying party's behalf.\"\n\nWe need to identify obligations: This is a permission: \"Either party shall have the right to terminate...\" That's a MAY? Actually \"shall have the right to\" indicates permission, not mandatory. Modality likely \"MAY\". Obligor: \"Either party\". Obligee: \"the other party\". Action: TERMINATE. Object_class: maybe \"agreement\". object_raw_text: \"this Agreement\". Temporal_raw: maybe \"effective upon written notice\". That's a timing phrase. Condition_raws: there are conditional phrases: \"in the event the non-notifying party becomes insolvent or makes an assignment for the benefit of creditors\", \"in the event bankruptcy or insolvency proceedings are instituted against the non-notifying party or on the non-notifying party's behalf\". These are \"if\"-type conditions but phrased \"in the event\". Should be included as condition_raws. Must be literal substrings.\n\nWe need span_text includes the whole clause. Must include leading clause? The clause starts with \"(b)\". Should we include that? It's part of text. Probably include entire sentence. So span_text = \"(b) Either party shall have the right to terminate this Agreement effective upon written notice to the other party in the event the non-notifying party becomes insolvent or makes an assignment for the benefit of creditors, or in the event bankruptcy and insolvency proceedings are instituted against the non-notifying party or on the non-notifying party's behalf.\"\n\nCheck exact text: Let's copy exactly from segment.\n\nSegment text:\n\n\"(b) Either party shall have the right to terminate this Agreement effective upon written notice to the other party in the event the non-notifying party becomes insolvent or makes an assignment for the benefit of creditors, or in the event bankruptcy or insolvency proceedings are instituted against the non-notifying party or on the non-notifying party's behalf.\"\n\nNote there is \"bankruptcy or insolvency proceedings\". Ensure exact.\n\nNow fields:\n\nmodality: \"MAY\" (since permission). Could also be \"SHALL\" but it's a right, not must. Use MAY.\n\nobligor_alias: \"Either party\"\n\nobligee_alias: \"the other party\"\n\naction: \"TERMINATE\"\n\nobject_class: maybe \"agreement\". Use \"agreement\". object_raw_text: \"this Agreement\"\n\ntemporal_raw: \"effective upon written notice\". That's literal substring. Yes appears.\n\ncondition_raws: two strings:\n\n1. \"in the event the non-notifying party becomes insolvent or makes an assignment for the benefit of creditors\"\n2. \"in the event bankruptcy or insolvency proceedings are instituted against the non-notifying party or on the non-notifying party's behalf\"\n\nMake sure they match exactly substrings. Need to include exact wording.\n\nCheck first condition substring: In text: \"... in the event the non-notifying party becomes insolvent or makes an assignment for the benefit of creditors, ...\". So condition_raw = \"in the event the non-notifying party becomes insolvent or makes an assignment for the benefit of creditors\". Good.\n\nSecond: \"... or in the event bankruptcy or insolvency proceedings are instituted against the non-notifying party or on the non-notifying party's behalf.\" So condition_raw = \"in the event bankruptcy or insolvency proceedings are instituted against the non-notifying party or on the non-notifying party's behalf\". Good.\n\nNow confidence: we need to include confidence field. Provide a numeric like 0.95.\n\nNow produce JSON with obligations list.\n\nCheck JSON formatting: compact, no extra spaces? It's okay.\n\nMake sure all strings are properly escaped. No newlines.\n\nLet's craft.\n\n"
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.047484488,
+          "prompt_tokens": 1481,
+          "prompt_time": 0.005531891,
+          "completion_tokens": 1010,
+          "completion_time": 1.194343175,
+          "total_tokens": 2491,
+          "total_time": 1.199875066,
+          "prompt_tokens_details": {
+            "cached_tokens": 1280
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 814
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_aa6c5e9d8f",
+        "x_groq": {
+          "id": "req_01mb9j1v6ge4q9qhcvwdg6qq09",
+          "seed": 437174834
+        },
+        "service_tier": "on_demand"
+      }
+    }
+  ]
+}

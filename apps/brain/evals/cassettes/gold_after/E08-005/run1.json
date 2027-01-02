@@ -1,0 +1,54 @@
+{
+  "segment_id": "E08-005",
+  "run": 1,
+  "recorded_at": "2026-12-25T16:34:51+00:00",
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_version": "v3",
+  "segment_sha256": "880dc9f402858f3e729912378f778e7b7043c1a8a02eec22f7bf96d6a6f01064",
+  "guideline_version": "v0.41",
+  "responses": [
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-fcb9c8da-19de-4be5-b200-d161af73314d",
+        "object": "chat.completion",
+        "created": 1798216490,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"obligations\":[{\"span_text\":\"It shall ensure that the DC is clean and maintains certification from all applicable regulators.\",\"modality\":\"MUST\",\"obligor_alias\":\"It\",\"obligee_alias\":\"\",\"action\":\"ENSURE\",\"object_class\":\"dc_cleanliness_and_certification\",\"object_raw_text\":\"the DC is clean and maintains certification from all applicable regulators\",\"temporal_raw\":null,\"condition_raws\":[],\"confidence\":0.9},{\"span_text\":\"NFI shall ensure that the DC and its operation are in compliance with all applicable Federal, State, or Local laws.\",\"modality\":\"MUST\",\"obligor_alias\":\"NFI\",\"obligee_alias\":\"\",\"action\":\"ENSURE\",\"object_class\":\"dc_compliance\",\"object_raw_text\":\"the DC and its operation are in compliance with all applicable Federal, State, or Local laws\",\"temporal_raw\":null,\"condition_raws\":[],\"confidence\":0.9}]}",
+              "reasoning": "We need to extract obligations. Segment:\n\n\"It shall ensure that the DC is clean and maintains certification from all applicable regulators. NFI shall ensure that the DC and its operation are in compliance with all applicable Federal, State, or Local laws.\"\n\nWe have two sentences.\n\nFirst: \"It shall ensure that the DC is clean and maintains certification from all applicable regulators.\"\n\nObligation: \"It shall ensure that the DC is clean and maintains certification from all applicable regulators.\"\n\nModality: \"MUST\"? The phrase \"shall\" indicates MUST. So modality MUST.\n\nObligor_alias: \"It\". That's weird but literal. Obligee_alias? Not mentioned. Could be none. The sentence doesn't specify a party receiving. So obligee_alias empty string.\n\nAction: \"ENSURE\". Object: maybe \"the DC is clean and maintains certification from all applicable regulators\". object_class: maybe \"dc_cleanliness_and_certification\". object_raw_text: the phrase after ensure? The object is \"that the DC is clean and maintains certification from all applicable regulators\". Should include \"that\". But object_raw_text must be literal substring of span_text. Could be \"the DC is clean and maintains certification from all applicable regulators\". The phrase \"that\" is part of clause but object maybe the clause. We'll set object_raw_text as \"the DC is clean and maintains certification from all applicable regulators\". That's substring.\n\nTemporal_raw: none.\n\nCondition_raws: none.\n\nSecond sentence: \"NFI shall ensure that the DC and its operation are in compliance with all applicable Federal, State, or Local laws.\"\n\nObligation: whole sentence.\n\nObligor_alias: \"NFI\". Obligee_alias: none.\n\nAction: \"ENSURE\". object_raw_text: \"the DC and its operation are in compliance with all applicable Federal, State, or Local laws\". object_class: \"dc_compliance\". temporal_raw null. condition none.\n\nNow produce JSON with two obligations.\n\nNeed confidence field? The spec includes confidence in example but not required? The shape includes confidence. The instruction says respond with JSON object of exactly this shape (illustrative values shown). It includes confidence field. Should we include confidence? Probably required. Provide confidence numeric like 0.9.\n\nWe'll include confidence 0.9 for each.\n\nCheck that all fields are literal substrings.\n\nSpan_text includes full sentence with period? Should include period? The example includes period. We'll include exactly as in segment, including trailing period.\n\nFirst span_text: \"It shall ensure that the DC is clean and maintains certification from all applicable regulators.\"\n\nSecond: \"NFI shall ensure that the DC and its operation are in compliance with all applicable Federal, State, or Local laws.\"\n\nMake sure object_raw_text substrings exist.\n\nTemporal_raw null.\n\nCondition_raws [].\n\nNow produce JSON compact."
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.086785464,
+          "prompt_tokens": 1447,
+          "prompt_time": 0.00495573,
+          "completion_tokens": 769,
+          "completion_time": 0.940354699,
+          "total_tokens": 2216,
+          "total_time": 0.945310429,
+          "prompt_tokens_details": {
+            "cached_tokens": 1280
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 570
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_0be54467ae",
+        "x_groq": {
+          "id": "req_01maq0w6pcev0t6y5947htehbp",
+          "seed": 2125977742
+        },
+        "service_tier": "on_demand"
+      }
+    }
+  ]
+}

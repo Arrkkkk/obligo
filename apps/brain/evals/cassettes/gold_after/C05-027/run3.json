@@ -1,0 +1,97 @@
+{
+  "segment_id": "C05-027",
+  "run": 3,
+  "recorded_at": "2027-01-01T21:31:06+00:00",
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_version": "v3",
+  "segment_sha256": "6f854c001b6b372775267323f0d544dbef961a53cf51ba72323637e2e43a87de",
+  "guideline_version": "v0.41",
+  "responses": [
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-98bb2e85-8c87-42e8-bfae-163af9429c1e",
+        "object": "chat.completion",
+        "created": 1798839030,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"obligations\":[{\"span_text\":\"Life Technologies shall keep Biocept fully informed as to all discoveries and technical developments (including, without limitations, any inventions) made by Life Technologies during the Term related to the Assay or Tests.\",\"modality\":\"MUST\",\"obligor_alias\":\"Life Technologies\",\"obligee_alias\":\"Biocept\",\"action\":\"KEEP\",\"object_class\":\"discoveries_and_technical_developments\",\"object_raw_text\":\"all discoveries and technical developments (including, without limitations, any inventions)\",\"temporal_raw\":\"during the Term\",\"condition_raws\":[],\"confidence\":0.95}]}",
+              "reasoning": "We need to extract obligations. The segment: \"(f) Technical Developments. Life Technologies shall keep Biocept fully informed as to all discoveries and technical developments (including, without limitations, any inventions) made by Life Technologies during the Term related to the Assay or Tests.\"\n\nWe need to identify obligation: \"Life Technologies shall keep Biocept fully informed as to all discoveries and technical developments (including, without limitations, any inventions) made by Life Technologies during the Term related to the Assay or Tests.\"\n\nModality: \"shall\" => MUST.\n\nObligor_alias: \"Life Technologies\". Obligee_alias: \"Biocept\". Action: \"KEEP INFORMED\"? The governing verb is \"keep\". Could be \"KEEP INFORMED\". Usually action is verb like \"KEEP\". We'll use KEEP.\n\nObject_class: maybe \"discoveries_and_technical_developments\". object_raw_text: \"all discoveries and technical developments (including, without limitations, any inventions)\". Temporal_raw: \"during the Term\". Condition_raws: none.\n\nCheck that temporal_raw is substring of span_text. Yes \"during the Term\". Must be exact case: In text it's \"during the Term\". Actually text: \"made by Life Technologies during the Term related to the Assay or Tests.\" So phrase \"during the Term\". Include that.\n\nSpan_text must include leading clause if any. Here the clause is the whole sentence. It starts with \"Life Technologies shall keep Biocept fully informed as to all discoveries and technical developments (including, without limitations, any inventions) made by Life Technologies during the Term related to the Assay or Tests.\"\n\nMake sure we include period? The segment ends with period. We'll include period.\n\nNow produce JSON with confidence maybe 0.95.\n\nCheck fields: span_text verbatim. Must copy exactly. Let's copy:\n\n\"Life Technologies shall keep Biocept fully informed as to all discoveries and technical developments (including, without limitations, any inventions) made by Life Technologies during the Term related to the Assay or Tests.\"\n\nMake sure punctuation matches: original: \"Life Technologies shall keep Biocept fully informed as to all discoveries and technical developments (including, without limitations, any inventions) made by Life Technologies during the Term related to the Assay or Tests.\"\n\nYes.\n\nobject_raw_text: \"all discoveries and technical developments (including, without limitations, any inventions)\". Must be substring. Yes.\n\ntemporal_raw: \"during the Term\". Must match case. In text it's \"during the Term\". Good.\n\nNow produce JSON."
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.05002089,
+          "prompt_tokens": 1454,
+          "prompt_time": 0.00549218,
+          "completion_tokens": 646,
+          "completion_time": 0.787504553,
+          "total_tokens": 2100,
+          "total_time": 0.792996733,
+          "prompt_tokens_details": {
+            "cached_tokens": 1280
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 512
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_aa6c5e9d8f",
+        "x_groq": {
+          "id": "req_01mb9jjkqzefragp23z3qx1z60",
+          "seed": 1538251944
+        },
+        "service_tier": "on_demand"
+      }
+    },
+    {
+      "status_code": 200,
+      "json": {
+        "id": "chatcmpl-a504a832-0c07-4f25-ace7-ab3b995072ee",
+        "object": "chat.completion",
+        "created": 1798839065,
+        "model": "openai/gpt-oss-120b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"repairs\":[{\"index\":0,\"action\":\"NOTIFY\"}]}",
+              "reasoning": "We need to produce JSON repairs for index 0, correcting action field. Must choose an action from list that best matches \"keep ... fully informed\". The clause: \"Life Technologies shall keep Biocept fully informed as to all discoveries and technical developments ...\". The appropriate action is \"NOTIFY\" or \"PROVIDE\" or \"REPORT\". \"keep ... fully informed\" is akin to \"notify\" or \"inform\". Among list, NOTIFY is appropriate. So set action: \"NOTIFY\". No other fields need correction. The output JSON: {\"repairs\": [{\"index\":0,\"action\":\"NOTIFY\"}]}. Ensure compact JSON, no extra spaces? It's okay. No other fields."
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "queue_time": 0.0519712,
+          "prompt_tokens": 1765,
+          "prompt_time": 0.0200383,
+          "completion_tokens": 167,
+          "completion_time": 0.254657538,
+          "total_tokens": 1932,
+          "total_time": 0.274695838,
+          "prompt_tokens_details": {
+            "cached_tokens": 1024
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 143
+          }
+        },
+        "usage_breakdown": null,
+        "system_fingerprint": "fp_28a29178df",
+        "x_groq": {
+          "id": "req_01mb9jkph7enw80kfxd11w4kk3",
+          "seed": 17425181
+        },
+        "service_tier": "on_demand"
+      }
+    }
+  ]
+}
