@@ -1152,3 +1152,9 @@ Rulings 1-3 (reviewer, 2027-01-01). (1) The gold after-change settings are accep
   - The ledger file is kept byte-unchanged; the real session 8 figures are in the pre-registration amendment.
   - **Freeze-pass item (recorded, not changed):** the recorder has no database connection retry.
   - No outcome.
+
+- **2027-01-02 — gold after-change make-up approval recorded.**
+  - Token: `MAKEUP_TOKEN: G-MAKEUP-20270102`, one line, appended to `apps/brain/evals/recordings/gold_after/PREREGISTRATION.md`. It covers sessions 9 and 10 only: 8 runs, cap 24.
+  - Make-up build: commit `5e7f5d1`, CI run 53286020699 green (967 passed, 16 skipped).
+  - Approval commit: the commit that adds this note; its CI run id is reported to the reviewer.
+  - No call was made; no outcome.

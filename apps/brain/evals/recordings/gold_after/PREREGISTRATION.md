@@ -136,3 +136,12 @@ APPROVAL_TOKEN: G-AFTER-20270102
   - The true pass spend is about 122-123 of 234, against 88 in the ledger.
 - **Recorder change made for these sessions:** a session that raises while live now still writes its ledger entry, with `halted` set to the exception class name only, and then re-raises.
 - **Unrecorded segments.** An item whose segment stays unrecorded in this root after the make-up sessions is cassette-unscoreable in this root.
+
+## Make-up approval (2027-01-02)
+
+- **Scope:** make-up sessions 9 and 10 only (see the 2027-01-02 amendment above): 8 runs, make-up cap 24, inside pass cap 234.
+- **Execution:** by the reviewer in his own terminal, one session at a time, with a paste-back check between them.
+- **No resume** (per session); no outcome-conditioned stopping.
+- **Coverage:** this approval covers these two sessions only. The token below is fresh; `B8-BASELINE-20261231`, `B8-AFTER-20270101` and `G-AFTER-20270102` are never reused. It is not a secret; it only makes an accidental live start impossible.
+
+MAKEUP_TOKEN: G-MAKEUP-20270102

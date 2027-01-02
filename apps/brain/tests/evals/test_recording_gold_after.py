@@ -475,3 +475,14 @@ def test_session_entry_fields_unchanged(rr, tmp_path):
     assert list(got["sessions"]["session2-attempt1"]) == [
         "guideline_version", "recording_calls", "catalogue_calls_charged", "invocations",
         "isolated", "halted"]
+
+
+def test_preregistration_has_exactly_the_makeup_token_line(rr):
+    # 2027-01-02: the make-up approval commit adds exactly one fresh MAKEUP_TOKEN line.
+    text = (REC / "PREREGISTRATION.md").read_text()
+    lines = [ln for ln in text.splitlines() if ln.startswith("MAKEUP_TOKEN")]
+    assert lines == ["MAKEUP_TOKEN: G-MAKEUP-20270102"]
+    tok = rr.read_makeup_token(REC / "PREREGISTRATION.md")
+    assert tok == "G-MAKEUP-20270102" and tok != "PENDING"
+    assert tok not in ("B8-BASELINE-20261231", "B8-AFTER-20270101", "G-AFTER-20270102")
+    assert rr.read_approval_token(REC / "PREREGISTRATION.md") == "G-AFTER-20270102"
