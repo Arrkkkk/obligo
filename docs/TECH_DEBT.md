@@ -1158,3 +1158,18 @@ Rulings 1-3 (reviewer, 2027-01-01). (1) The gold after-change settings are accep
   - Make-up build: commit `5e7f5d1`, CI run 53286020699 green (967 passed, 16 skipped).
   - Approval commit: the commit that adds this note; its CI run id is reported to the reviewer.
   - No call was made; no outcome.
+
+- **2027-01-02 — gold after-change sessions 8-10 annotated; three gaps accepted.** The details are in `apps/brain/evals/recordings/gold_after/PREREGISTRATION.md` ("Session 8-10 outcome annotations").
+  - 75 of 78 target runs are recorded; run 3 of `C14-040`, `C14-080` and `C20-005` is absent, by reviewer ruling: no top-up and no further live session.
+  - The real spend is about 141-142 of 234 (approximate).
+  - Items (1), (2) and (5) are fix-only-if-a-top-up-or-rerun-is-approved. Items (3) and (4) are open.
+  - (1) The recorder drops the 429 details:
+    - `record.py:59-63`: `RateLimited` carries only the retry-after value.
+    - `record.py:202-207`: the details of discarded attempts are not kept.
+    - `run_recording.py:692`: the print line lacks the outcome detail.
+    - `run_recording.py:488-494`: the ledger lacks per-run FAILED detail.
+  - (2) The printed `calls=` on a FAILED line excludes that run's charged calls.
+  - (3) OPEN: the TPM-gate "no rate-limit header observed" halt exits without a ledger entry.
+  - (4) OPEN: the recorder has no database connection retry (session 8: `OperationalError`, then `ProgrammingError`).
+  - (5) The gold_after ledger understates spend by session 8's unledgered calls (about 34-35).
+- **2027-01-02 — CI note.** The hash-pin commit `1ecab07` (`tests/evals/test_batch08_after_pins.py`) was CI-dispatched by the reviewer from the GitHub UI after a gh 403 rate limit. ci-brain run 53157800513 on `1ecab07` concluded success.

@@ -145,3 +145,28 @@ APPROVAL_TOKEN: G-AFTER-20270102
 - **Coverage:** this approval covers these two sessions only. The token below is fresh; `B8-BASELINE-20261231`, `B8-AFTER-20270101` and `G-AFTER-20270102` are never reused. It is not a secret; it only makes an accidental live start impossible.
 
 MAKEUP_TOKEN: G-MAKEUP-20270102
+
+## Session 8-10 outcome annotations (2027-01-02)
+
+Append-only. No earlier text is changed.
+
+- **Session 8 (stamp `v0.68`):**
+  - Stopped on a database connection fault (`OperationalError`, then `ProgrammingError`) at the start of `C06-018` run 3, before any model call.
+  - 19 runs recorded: runs 1 and 2 of the 8 segments, plus run 3 of `C04-017`, `C04-045` and `C04-063`. About 34 calls by per-run counts.
+  - No ledger entry was written. The ledger file is kept byte-unchanged by ruling, so its `pass_calls_used` (107) understates the real spend.
+- **Session 9 (make-up, stamp `v0.28`):** `C17-021` runs 1 to 3 recorded, 4 calls, no HTTP 400 this time. This closes the session 1 isolation (HTTP 400 on `C17-021` run 1).
+- **Session 10 (make-up, stamp `v0.68`, sub-cap 15):**
+  - Run 3 of `C06-018` and `C17-006` recorded (calls 2 and 1).
+  - Run 3 of `C14-040` and of `C14-080` FAILED after 3 attempts each.
+  - HARD HALT at 15/15 calls, so run 3 of `C20-005` was never attempted.
+  - Ledger entry: `recording_calls` 15, `invocations` 2, `isolated` empty, `halted` set to the budget message.
+- **Read-only code diagnosis (2027-01-02):**
+  - A FAILED line can only come from 3 consecutive HTTP 429 refusals: `apps/brain/evals/harness/record.py` has `MAX_ATTEMPTS_PER_RUN` at line 45, the attempt loop at lines 199-216 and FAILED at lines 204-207. So the 7 discarded attempts (3 + 3 + 1) were 429s.
+  - Discarded attempts' calls are charged (`record.py:157-161`). The printed `calls=` on a FAILED line is 0 by default (`record.py:110, 205`). 12 of the 15 calls went on discarded attempts.
+  - Which limit was hit, and the retry-after values, are not recoverable because they are not stored.
+  - The `"flag"` policy cannot produce a FAILED line; it can only add repair calls.
+- **Spend (approximate):** the real pass spend is about 141 to 142 of the 234 cap (ledger 107 plus session 8's unledgered 34 or 35). The cap was not exceeded.
+- **RULING (reviewer, 2027-01-02):**
+  - The three remaining gaps are accepted and disclosed. There is no top-up pass, and no further live session is approved.
+  - The gold after-change root holds 75 of the 78 target runs. Run 3 of `C14-040`, `C14-080` and `C20-005` is absent, so those three segments score on 2 runs.
+  - The separate, existing `C04-144` gap (run 1 only, from the old gold root) stands as recorded in §4 and is not repeated here.
