@@ -85,6 +85,41 @@ EXPECTED_SEGMENTS = (
 )
 EXPECTED_RUNS = 3
 
+# 2027-01-02: make-up sessions, selected by ABSENCE only (pre-registration amendment).
+# Explicit (segment, run) lists, recorded in this order; inside the 78 pre-registered
+# runs, so the pass cap stays PASS_CAP. Separately gated by the MAKEUP_TOKEN line.
+MAKEUP_SESSIONS: dict[int, tuple[str, int, list[tuple[str, int]]]] = {
+    9: ("v0.28", 9, [("C17-021", 1), ("C17-021", 2), ("C17-021", 3)]),
+    10: ("v0.68", 15, [("C06-018", 3), ("C14-040", 3), ("C14-080", 3), ("C17-006", 3),
+                       ("C20-005", 3)]),
+}
+MAKEUP_CAP = 24
+
+
+def assert_makeup_scope(makeup=MAKEUP_SESSIONS, sessions=SESSIONS) -> None:
+    """Make-up scope is exactly 8 runs, sub-caps summing to MAKEUP_CAP, each run at
+    its segment's main-session stamp and inside the pre-registered runs."""
+    stamp = {seg: ver for ver, _, ss in sessions for seg in ss}
+    pairs = [pr for _, _, prs in makeup.values() for pr in prs]
+    if sorted(makeup) != [9, 10] or len(pairs) != 8 or len(set(pairs)) != 8:
+        raise SystemExit(f"REFUSING: make-up scope must be sessions 9, 10 with 8 runs, got {makeup}")
+    if sum(sub for _, sub, _ in makeup.values()) != MAKEUP_CAP:
+        raise SystemExit(f"REFUSING: make-up sub-caps must sum to {MAKEUP_CAP}")
+    for ver, _, prs in makeup.values():
+        for seg, run in prs:
+            if seg not in EXPECTED_SEGMENTS or not 1 <= run <= EXPECTED_RUNS or stamp[seg] != ver:
+                raise SystemExit(f"REFUSING: make-up run {seg} run{run} at {ver} is out of scope")
+
+
+def session_spec(n: int, sessions=SESSIONS, makeup=MAKEUP_SESSIONS):
+    """(guideline_version, sub_cap, segments, [(segment, run), ...]) in recording order.
+    Sessions 1-8: run-by-run over their segments, exactly as before."""
+    if n in makeup:
+        ver, sub, pairs = makeup[n]
+        return ver, sub, list(dict.fromkeys(seg for seg, _ in pairs)), list(pairs)
+    ver, sub, segs = sessions[n - 1]
+    return ver, sub, list(segs), [(seg, run) for run in range(1, RUNS + 1) for seg in segs]
+
 
 def assert_scope(sessions=SESSIONS, runs: int = RUNS) -> None:
     segs = [s for _, _, ss in sessions for s in ss]
@@ -159,8 +194,25 @@ def read_approval_token(prereg: pathlib.Path = PREREG) -> str:
     return hits[0]
 
 
-def live_gate(live: bool, token: str | None, prereg: pathlib.Path = PREREG) -> bool:
-    """True only for an explicitly requested live run with the pre-registered token."""
+_MAKEUP_LINE = re.compile(r"^MAKEUP_TOKEN: (\S+)\s*$", re.M)
+
+
+def read_makeup_token(prereg: pathlib.Path = PREREG) -> str:
+    """2027-01-02: the make-up sessions' own token line; never the APPROVAL_TOKEN line."""
+    hits = _MAKEUP_LINE.findall(prereg.read_text())
+    if len(hits) != 1:
+        raise SystemExit(f"REFUSING: expected exactly one MAKEUP_TOKEN line in {prereg}, "
+                         f"found {len(hits)}")
+    if hits[0] == "PENDING":
+        raise SystemExit("REFUSING LIVE: the MAKEUP_TOKEN line is PENDING")
+    return hits[0]
+
+
+def live_gate(live: bool, token: str | None, prereg: pathlib.Path = PREREG,
+              session: int | None = None) -> bool:
+    """True only for an explicitly requested live run with the pre-registered token.
+    Sessions 1-8 match the APPROVAL_TOKEN line only; make-up sessions the MAKEUP_TOKEN
+    line only."""
     if not live:
         if token is not None:
             raise SystemExit("REFUSING: --approval-token given without --live")
@@ -169,7 +221,9 @@ def live_gate(live: bool, token: str | None, prereg: pathlib.Path = PREREG) -> b
         raise SystemExit("REFUSING LIVE: --live requires --approval-token")
     if token == "PENDING":   # 2026-12-31: belt and braces; PENDING is never a token
         raise SystemExit("REFUSING LIVE: PENDING is not an approval token")
-    if token != read_approval_token(prereg):
+    want = (read_makeup_token(prereg) if session in MAKEUP_SESSIONS
+            else read_approval_token(prereg))
+    if token != want:
         raise SystemExit("REFUSING LIVE: --approval-token does not match PREREGISTRATION.md")
     return True
 
@@ -241,6 +295,23 @@ def plan(sessions=SESSIONS, ledger_path: pathlib.Path = SPEND_FILE) -> list[dict
             "est_first_call_prompt_tokens": {s: round(a + b * len(text[s])) for s in ss},
             "calls_min": runs * min(cpr), "calls_mean": runs * mean, "calls_max": runs * max(cpr),
             "sub_cap": sub,
+            "effective_cap_now": effective_cap(sub, prior_spend_this_session(n, ledger_path),
+                                               spent),
+        })
+    return rows
+
+
+def plan_makeup(cpr: list[int], makeup=MAKEUP_SESSIONS,
+                ledger_path: pathlib.Path = SPEND_FILE) -> list[dict]:
+    """Plan rows for the make-up sessions; `cpr` is calls per run from the gold basis."""
+    spent = load_spend(ledger_path)
+    mean = statistics.mean(cpr)
+    rows = []
+    for n, (ver, sub, pairs) in sorted(makeup.items()):
+        rows.append({
+            "session": n, "version": ver, "pairs": list(pairs), "runs": len(pairs),
+            "calls_min": len(pairs) * min(cpr), "calls_mean": len(pairs) * mean,
+            "calls_max": len(pairs) * max(cpr), "sub_cap": sub,
             "effective_cap_now": effective_cap(sub, prior_spend_this_session(n, ledger_path),
                                                spent),
         })
@@ -367,6 +438,78 @@ def guard_no_resume(segs: list[str], n: int, root: pathlib.Path | None = None,
                          f"in root, {n_inv} ledger invocation(s), {used} call(s) used")
 
 
+def guard_makeup_preconditions(n: int, root: pathlib.Path | None = None,
+                               makeup=MAKEUP_SESSIONS) -> None:
+    """2027-01-02: a make-up session starts only from the exact state it was
+    pre-registered against. Session 9: no directory for its segment. Session 10:
+    runs before the make-up run present, the make-up run absent."""
+    root = ROOT_GOLD_AFTER if root is None else root
+    _, _, pairs = makeup[n]
+    first: dict[str, int] = {}
+    for seg, run in pairs:
+        first[seg] = min(run, first.get(seg, run))
+    bad = []
+    for seg, run in first.items():
+        if run == 1:
+            if (root / seg).exists():
+                bad.append(f"{seg}: directory exists")
+            continue
+        have = {p.name for p in (root / seg).glob("run*.json")}
+        want = {f"run{k}.json" for k in range(1, run)}
+        if have != want:
+            bad.append(f"{seg}: holds {sorted(have)}, expected {sorted(want)}")
+    if bad:
+        raise SystemExit(f"REFUSING LIVE: session {n} preconditions do not hold: {bad}")
+
+
+def guard_makeup_no_resume(n: int, root: pathlib.Path | None = None,
+                           ledger_path: pathlib.Path | None = None,
+                           makeup=MAKEUP_SESSIONS) -> None:
+    """Per-session no-resume for a make-up session: refuses on its own (segment, run)
+    cassettes, or on a ledger entry or spend under its own `session{n}-` prefix."""
+    root = ROOT_GOLD_AFTER if root is None else root
+    path = SPEND_FILE if ledger_path is None else ledger_path
+    led = load_ledger(path)
+    _, _, pairs = makeup[n]
+    n_cas = sum((root / seg / f"run{run}.json").exists() for seg, run in pairs)
+    n_inv = len([k for k in led["sessions"] if k.startswith(f"session{n}-")])
+    used = prior_spend_this_session(n, path)
+    if n_cas or n_inv or used > 0:
+        raise SystemExit(f"REFUSING LIVE (no resume): session {n}: {n_cas} cassette(s) "
+                         f"in root, {n_inv} ledger invocation(s), {used} call(s) used")
+
+
+def write_session_entry(n: int, ver: str, spent: int, used: int, invocations: int,
+                        dead: dict, halted: str | None,
+                        path: pathlib.Path | None = None) -> int:
+    """Writes this session's ledger entry (the same fields as before); returns the
+    new pass total."""
+    path = SPEND_FILE if path is None else path
+    led = load_ledger(path)
+    attempt = 1 + sum(1 for k in led["sessions"] if k.startswith(f"session{n}-attempt"))
+    save_spend(spent + used, {f"session{n}-attempt{attempt}": {
+        "guideline_version": ver, "recording_calls": used,
+        "catalogue_calls_charged": 0,
+        "invocations": invocations,
+        "isolated": dead, "halted": halted}}, path)
+    return spent + used
+
+
+def run_then_record_ledger(body, progress, n: int, ver: str, spent: int, live: bool,
+                           path: pathlib.Path | None = None):
+    """2027-01-02: runs `body()`. If it raises while live, this session's ledger
+    entry is still written (calls and invocations so far; `halted` is the exception
+    CLASS NAME only, no message), then the exception is re-raised."""
+    try:
+        return body()
+    except BaseException as exc:
+        if live:
+            used, invocations, dead = progress()
+            write_session_entry(n, ver, spent, used, invocations, dead,
+                                type(exc).__name__, path)
+        raise
+
+
 _HEADER = ("segment_id", "run", "model_id", "prompt_version", "segment_sha256",
            "guideline_version")
 
@@ -452,9 +595,11 @@ def record_session(n: int, live: bool) -> int:
     from obligo_brain.prompts import registry as prompt_registry
 
     old = _batch0506()
-    ver, sub_cap, segs = SESSIONS[n - 1]
+    ver, sub_cap, segs, pairs = session_spec(n)
+    makeup = n in MAKEUP_SESSIONS
     assert_scope()
     assert_disjoint()
+    assert_makeup_scope()
     verify_stamps()
     segments = old.pool_segments()
     items = load_items()
@@ -470,12 +615,18 @@ def record_session(n: int, live: bool) -> int:
         guard_root()
         guard_after_root_no_mock()
         guard_foreign_cassettes(segs, ver)
-        guard_no_resume(segs, n)
+        if makeup:
+            guard_makeup_preconditions(n)
+            guard_makeup_no_resume(n)
+        else:
+            guard_no_resume(segs, n)
         spent, prior = load_spend(), prior_spend_this_session(n)
     else:
         spent, prior = 0, 0
     effective = effective_cap(sub_cap, prior, spent)
-    print(f"session {n}: guideline {ver}, {len(segs)} segments x {RUNS} runs; sub-cap {sub_cap} "
+    shape = (f"make-up, {len(pairs)} runs {pairs}" if makeup
+             else f"{len(segs)} segments x {RUNS} runs")
+    print(f"session {n}: guideline {ver}, {shape}; sub-cap {sub_cap} "
           f"- {prior} = {sub_cap - prior}; pass cap {PASS_CAP} - {spent} = {PASS_CAP - spent} "
           f"-> EFFECTIVE CAP {effective}  [{'LIVE' if live else 'MOCK PIPELINE, no provider'}]")
     if effective <= 0:
@@ -494,25 +645,29 @@ def record_session(n: int, live: bool) -> int:
 
     halted = None
     dead: dict[str, str] = dict(KNOWN_FATAL)
-    with fixtures.document_fixtures(per_doc) as fx:
-        def invoke(segment_id: str, chat_model):
-            from obligo_brain.graphs.pipeline import run_pipeline
-            from obligo_brain.platform.tenancy.context import TenantContext
-            f = fx[doc_of(segment_id)]
-            TenantContext.set(UUID(str(f.org_id)))
-            try:
-                return run_pipeline(str(f.segment_uuids[segment_id]), str(f.org_id),
-                                    chat_model=chat_model, unmapped_temporal_policy=POLICY)
-            finally:
-                TenantContext.clear()
+    state: dict = {"session": None}
 
-        session = record.RecordingSession(
-            budget=budget, window=window, invoke=invoke, transport_factory=transport_factory,
-            model_id=MODEL_ID, prompt_version=PROMPT_VERSION, guideline_version=ver, root=root,
-        )
-        checked_tpm = False
-        for run in range(1, RUNS + 1):
-            for seg in segs:
+    def body():
+        nonlocal halted
+        with fixtures.document_fixtures(per_doc) as fx:
+            def invoke(segment_id: str, chat_model):
+                from obligo_brain.graphs.pipeline import run_pipeline
+                from obligo_brain.platform.tenancy.context import TenantContext
+                f = fx[doc_of(segment_id)]
+                TenantContext.set(UUID(str(f.org_id)))
+                try:
+                    return run_pipeline(str(f.segment_uuids[segment_id]), str(f.org_id),
+                                        chat_model=chat_model, unmapped_temporal_policy=POLICY)
+                finally:
+                    TenantContext.clear()
+
+            session = record.RecordingSession(
+                budget=budget, window=window, invoke=invoke, transport_factory=transport_factory,
+                model_id=MODEL_ID, prompt_version=PROMPT_VERSION, guideline_version=ver, root=root,
+            )
+            state["session"] = session
+            checked_tpm = False
+            for seg, run in pairs:          # run-by-run order, as the nested loop was
                 if seg in dead:
                     continue
                 try:
@@ -522,13 +677,13 @@ def record_session(n: int, live: bool) -> int:
                     print(f"  *** HARD HALT: {exc}")
                     break
                 except httpx.HTTPStatusError as exc:
-                    body = ""
+                    body_ = ""
                     try:
-                        body = exc.response.text[:800]
+                        body_ = exc.response.text[:800]
                     except Exception:
                         pass
-                    print(f"  *** FATAL {exc.response.status_code} on {seg} run{run}: {body}")
-                    dead[seg] = f"HTTP {exc.response.status_code} run{run}: {body[:200]}"
+                    print(f"  *** FATAL {exc.response.status_code} on {seg} run{run}: {body_}")
+                    dead[seg] = f"HTTP {exc.response.status_code} run{run}: {body_[:200]}"
                     if len(dead) >= MAX_FATAL_SEGMENTS:
                         halted = f"{len(dead)} segments failed fatally ({sorted(dead)})"
                         print(f"  *** HARD HALT: {halted}")
@@ -538,20 +693,22 @@ def record_session(n: int, live: bool) -> int:
                 if not checked_tpm and out.status == "RECORDED":
                     old.assert_tpm_or_halt(window)
                     checked_tpm = True
-            if halted:
-                break
+
+    def progress():
+        sess = state["session"]
+        inv = 0 if sess is None else len([o for o in sess.outcomes if o.status == "RECORDED"])
+        return budget.used, inv, dead
+
+    run_then_record_ledger(body, progress, n, ver, spent, live)
+    session = state["session"]
 
     print(f"\n=== {session.summary()} ===")
     if not window.ceiling_observations and budget.used > 0:
         raise SystemExit("HALT: calls made but no rate-limit header observed; TPM unmeasured.")
     if live:
-        led = load_ledger()
-        attempt = 1 + sum(1 for k in led["sessions"] if k.startswith(f"session{n}-attempt"))
-        save_spend(spent + budget.used, {f"session{n}-attempt{attempt}": {
-            "guideline_version": ver, "recording_calls": budget.used,
-            "catalogue_calls_charged": 0,
-            "invocations": len([o for o in session.outcomes if o.status == "RECORDED"]),
-            "isolated": dead, "halted": halted}})
+        write_session_entry(n, ver, spent, budget.used,
+                            len([o for o in session.outcomes if o.status == "RECORDED"]),
+                            dead, halted)
         print(f"pass spend: {spent + budget.used}/{PASS_CAP} calls")
     else:
         print(f"mock cassettes written to {root} (NOT a committed root)")
@@ -565,7 +722,8 @@ def record_session(n: int, live: bool) -> int:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--session", type=int, choices=range(1, len(SESSIONS) + 1),
+    ap.add_argument("--session", type=int,
+                    choices=range(1, len(SESSIONS) + len(MAKEUP_SESSIONS) + 1),
                     help="session number; omit for the plan of all sessions")
     mode = ap.add_mutually_exclusive_group()
     mode.add_argument("--mock-pipeline", action="store_true",
@@ -577,9 +735,10 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--approval-token", default=None)
     args = ap.parse_args(argv)
 
-    live = live_gate(args.live, args.approval_token)
+    live = live_gate(args.live, args.approval_token, session=args.session)
     assert_scope()
     assert_disjoint()
+    assert_makeup_scope()
     if args.copy_unaffected:
         if args.session is not None:
             raise SystemExit("REFUSING: --copy-unaffected takes no --session")
@@ -606,6 +765,19 @@ def main(argv: list[str] | None = None) -> int:
           f"{sum(r['calls_mean'] for r in rows):.0f}/{sum(r['calls_max'] for r in rows)}; "
           f"sub-caps sum {sum(r['sub_cap'] for r in rows)}; pass cap {PASS_CAP} binds; "
           f"spent so far {load_spend()}  [PLAN ONLY -- no call, no write]")
+    cpr, _ = recorded_basis()
+    mrows = plan_makeup(cpr)
+    for r in mrows:
+        if args.session is not None and r["session"] != args.session:
+            continue
+        print(f"session {r['session']}  {r['version']}  make-up runs {r['runs']}  calls "
+              f"{r['calls_min']}/{r['calls_mean']:.0f}/{r['calls_max']} (min/mean/max)  "
+              f"sub-cap {r['sub_cap']}  effective cap now {r['effective_cap_now']}")
+        for seg, run in r["pairs"]:
+            print(f"    {seg}  run{run}")
+    print(f"MAKE-UP runs {sum(r['runs'] for r in mrows)}; sub-caps sum "
+          f"{sum(r['sub_cap'] for r in mrows)} (cap {MAKEUP_CAP}); inside pass cap {PASS_CAP}  "
+          f"[PLAN ONLY -- no call, no write]")
     return 0
 
 

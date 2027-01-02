@@ -323,3 +323,155 @@ def test_no_resume_session1_refused_after_own_ledger_entry(rr, tmp_path):
     _write_ledger(rr, led, {"session1-attempt1": {"recording_calls": 5, "invocations": 1}}, 5)
     with pytest.raises(SystemExit, match="session 1: 0 cassette.*5 call"):
         rr.guard_no_resume(rr.SESSIONS[0][2], 1, root=root, ledger_path=led)
+
+
+# 2027-01-02: make-up sessions 9 and 10 (offline, tmp_path only; no recorder run).
+FIVE = ["C06-018", "C14-040", "C14-080", "C17-006", "C20-005"]
+
+
+def test_makeup_scope_constants(rr):
+    assert rr.MAKEUP_SESSIONS == {
+        9: ("v0.28", 9, [("C17-021", 1), ("C17-021", 2), ("C17-021", 3)]),
+        10: ("v0.68", 15, [(s, 3) for s in FIVE]),
+    }
+    assert rr.MAKEUP_CAP == 24 and rr.PASS_CAP == 234
+    rr.assert_makeup_scope()
+    rr.assert_scope()
+    assert rr.session_spec(9)[3] == [("C17-021", 1), ("C17-021", 2), ("C17-021", 3)]
+    assert rr.session_spec(10)[2] == FIVE
+    ver, sub, segs, pairs = rr.session_spec(1)
+    assert (ver, sub, segs) == rr.SESSIONS[0]
+    assert pairs == [(s, r) for r in (1, 2, 3) for s in rr.SESSIONS[0][2]]
+
+
+def test_makeup_scope_refuses_out_of_scope(rr):
+    bad = dict(rr.MAKEUP_SESSIONS)
+    bad[10] = ("v0.28", 15, bad[10][2])
+    with pytest.raises(SystemExit, match="out of scope"):
+        rr.assert_makeup_scope(bad)
+    with pytest.raises(SystemExit, match="8 runs"):
+        rr.assert_makeup_scope({9: rr.MAKEUP_SESSIONS[9]})
+
+
+def _runs(root, seg, ns):
+    (root / seg).mkdir(parents=True, exist_ok=True)
+    for k in ns:
+        (root / seg / f"run{k}.json").write_text("{}")
+
+
+def test_makeup_preconditions_pass(rr, tmp_path):
+    root = tmp_path / "root"
+    for s in FIVE:
+        _runs(root, s, (1, 2))
+    rr.guard_makeup_preconditions(9, root=root)
+    rr.guard_makeup_preconditions(10, root=root)
+
+
+def test_makeup_preconditions_refusals(rr, tmp_path):
+    root = tmp_path / "root"
+    (root / "C17-021").mkdir(parents=True)
+    with pytest.raises(SystemExit, match="C17-021: directory exists"):
+        rr.guard_makeup_preconditions(9, root=root)
+    for s in FIVE:
+        _runs(root, s, (1, 2))
+    (root / "C20-005" / "run2.json").unlink()
+    with pytest.raises(SystemExit, match="C20-005: holds"):
+        rr.guard_makeup_preconditions(10, root=root)
+    _runs(root, "C20-005", (2, 3))
+    with pytest.raises(SystemExit, match="C20-005: holds"):
+        rr.guard_makeup_preconditions(10, root=root)
+
+
+def test_makeup_no_resume_own_cassettes(rr, tmp_path):
+    root, led = tmp_path / "root", tmp_path / "_spend_gold_after.json"
+    for s in FIVE:
+        _runs(root, s, (1, 2))
+    rr.guard_makeup_no_resume(10, root=root, ledger_path=led)
+    _runs(root, "C14-080", (3,))
+    with pytest.raises(SystemExit, match="session 10: 1 cassette"):
+        rr.guard_makeup_no_resume(10, root=root, ledger_path=led)
+    _runs(root, "C17-021", (2,))
+    with pytest.raises(SystemExit, match="session 9: 1 cassette"):
+        rr.guard_makeup_no_resume(9, root=root, ledger_path=led)
+
+
+def test_makeup_no_resume_own_ledger(rr, tmp_path):
+    root, led = tmp_path / "root", tmp_path / "_spend_gold_after.json"
+    root.mkdir()
+    _write_ledger(rr, led, {"session1-attempt1": {"recording_calls": 20},
+                            "session8-attempt1": {"recording_calls": 30}}, 50)
+    rr.guard_makeup_no_resume(9, root=root, ledger_path=led)
+    rr.guard_makeup_no_resume(10, root=root, ledger_path=led)
+    _write_ledger(rr, led, {"session10-attempt1": {"recording_calls": 0}}, 0)
+    with pytest.raises(SystemExit, match="session 10: 0 cassette.*1 ledger"):
+        rr.guard_makeup_no_resume(10, root=root, ledger_path=led)
+    rr.guard_no_resume(rr.SESSIONS[0][2], 1, root=root, ledger_path=led)   # session1- != session10-
+
+
+def test_makeup_token_gate(rr, tmp_path):
+    pre = tmp_path / "PREREGISTRATION.md"
+    pre.write_text("APPROVAL_TOKEN: main-abc\n")
+    with pytest.raises(SystemExit, match="found 0"):
+        rr.live_gate(True, "main-abc", pre, session=9)
+    pre.write_text("APPROVAL_TOKEN: main-abc\nMAKEUP_TOKEN: PENDING\n")
+    with pytest.raises(SystemExit, match="PENDING"):
+        rr.live_gate(True, "PENDING", pre, session=10)
+    with pytest.raises(SystemExit, match="PENDING"):
+        rr.live_gate(True, "x", pre, session=10)
+    pre.write_text("APPROVAL_TOKEN: main-abc\nMAKEUP_TOKEN: mk-1\nMAKEUP_TOKEN: mk-2\n")
+    with pytest.raises(SystemExit, match="found 2"):
+        rr.live_gate(True, "mk-1", pre, session=9)
+    pre.write_text("APPROVAL_TOKEN: main-abc\nMAKEUP_TOKEN: mk-1\n")
+    assert rr.live_gate(True, "mk-1", pre, session=9) is True
+    assert rr.live_gate(True, "mk-1", pre, session=10) is True
+    assert rr.live_gate(True, "main-abc", pre, session=1) is True
+    assert rr.live_gate(True, "main-abc", pre) is True
+    with pytest.raises(SystemExit, match="does not match"):
+        rr.live_gate(True, "main-abc", pre, session=9)
+    with pytest.raises(SystemExit, match="does not match"):
+        rr.live_gate(True, "mk-1", pre, session=8)
+
+
+def test_exception_path_writes_ledger_and_reraises(rr, tmp_path):
+    led = tmp_path / "_spend_gold_after.json"
+    _write_ledger(rr, led, {"session1-attempt1": {"recording_calls": 20}}, 88)
+
+    class FakeConnectionFault(Exception):
+        pass
+
+    def body():
+        raise FakeConnectionFault("secret-looking message that must not be stored")
+
+    with pytest.raises(FakeConnectionFault):
+        rr.run_then_record_ledger(body, lambda: (7, 3, {}), 8, "v0.68", 88, True, led)
+    got = json.loads(led.read_text())
+    assert got["pass_calls_used"] == 95
+    e = got["sessions"]["session8-attempt1"]
+    assert e["halted"] == "FakeConnectionFault"
+    assert (e["recording_calls"], e["invocations"]) == (7, 3)
+    assert "secret" not in led.read_text()
+
+
+def test_exception_path_not_live_writes_nothing(rr, tmp_path):
+    led = tmp_path / "_spend_gold_after.json"
+
+    def body():
+        raise RuntimeError("x")
+
+    with pytest.raises(RuntimeError):
+        rr.run_then_record_ledger(body, lambda: (1, 1, {}), 9, "v0.28", 0, False, led)
+    assert not led.exists()
+    assert rr.run_then_record_ledger(lambda: "ok", lambda: (0, 0, {}), 9, "v0.28", 0, True,
+                                     led) == "ok"
+    assert not led.exists()
+
+
+def test_session_entry_fields_unchanged(rr, tmp_path):
+    led = tmp_path / "_spend_gold_after.json"
+    assert rr.write_session_entry(2, "v0.38", 10, 4, 3, {}, None, led) == 14
+    rr.write_session_entry(2, "v0.38", 14, 0, 0, {}, "X", led)
+    got = json.loads(led.read_text())
+    assert list(got["sessions"]) == ["session2-attempt1", "session2-attempt2"]
+    assert list(got["sessions"]["session2-attempt1"]) == [
+        "guideline_version", "recording_calls", "catalogue_calls_charged", "invocations",
+        "isolated", "halted"]

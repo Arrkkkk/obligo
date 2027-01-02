@@ -1141,3 +1141,14 @@ Rulings 1-3 (reviewer, 2027-01-01). (1) The gold after-change settings are accep
 - **2027-01-02 — gold after-change recorder: no-resume guard made per session.** Preflight (read-only) found that `guard_no_resume` in `apps/brain/evals/recordings/gold_after/run_recording.py` counted every ledger session and the pass-wide spend, so any live start of session 2-8 would have been refused once session 1 had run. Fixed to refuse only on session N's own segment cassettes or its own `sessionN-*` ledger entry/spend; +4 offline tests in `tests/evals/test_recording_gold_after.py`; clarification appended to `recordings/gold_after/PREREGISTRATION.md`. Made before any live call; no outcome. Commit id: recorded in the approval note that follows.
 
 - **2027-01-02 — gold after-change approval recorded.** Token `G-AFTER-20270102` appended to `apps/brain/evals/recordings/gold_after/PREREGISTRATION.md` (one line), covering all 8 sessions (78 runs, cap 234). Guard fix: commit `b0de8d4`, CI run 53191394433 green (957 passed, 16 skipped). Approval commit: the commit adding this note; its CI run id is reported to the reviewer. No call made; no outcome.
+
+- **2027-01-02 — gold after-change pass: 8 missing runs; make-up sessions 9 and 10 built.**
+  - **Defects seen during sessions 1-8:**
+    - (1) The provider returned HTTP 400 on `C17-021` run 1 (session 1); the segment was isolated, and the ledger entry was written.
+    - (2) A database connection fault crashed session 8 at the start of `C06-018` run 3, before any model call.
+    - (3) Ledger-on-exception: that crash left no session 8 ledger entry, so the ledger shows 88 calls against about 122-123 actually spent.
+  - **Fixed in the recorder:** an exception while live now writes the session's ledger entry (`halted` = exception class name only) and re-raises.
+  - **Make-up scope:** `C17-021` runs 1-3 at `v0.28`, sub-cap 9; `C06-018`, `C14-040`, `C14-080`, `C17-006` and `C20-005` run 3 at `v0.68`, sub-cap 15. Cap 24, inside pass cap 234. Gated by a separate `MAKEUP_TOKEN` line, which is not yet added.
+  - The ledger file is kept byte-unchanged; the real session 8 figures are in the pre-registration amendment.
+  - **Freeze-pass item (recorded, not changed):** the recorder has no database connection retry.
+  - No outcome.

@@ -113,3 +113,26 @@ As in the template: the last green CI figure plus tests added minus tests remove
 - **Scope:** this approval covers this pass only. The token below is fresh; `B8-BASELINE-20261231` and `B8-AFTER-20270101` are consumed and never reused. It is not a secret; it only makes an accidental live start impossible.
 
 APPROVAL_TOKEN: G-AFTER-20270102
+
+## Amendment (2027-01-02): make-up sessions 9 and 10
+
+- **Why.** Sessions 1-8 were recorded live by the reviewer. 8 of the 78 pre-registered runs are missing:
+  - Session 1: `C17-021` has no runs. The provider returned HTTP 400 on its run 1, and the segment was isolated in the session 1 ledger entry.
+  - Session 8: the session crashed on a database connection fault before its ledger entry was written. Run 3 is missing for `C06-018`, `C14-040`, `C14-080`, `C17-006` and `C20-005`; runs 1 and 2 exist for all five, and `C04-063` has runs 1-3.
+- **Scope, selected by absence only (never by any result):**
+  - Session 9: stamp `v0.28`, `C17-021` runs 1, 2 and 3, sub-cap 9.
+  - Session 10: stamp `v0.68`, `C06-018`, `C14-040`, `C14-080`, `C17-006` and `C20-005`, run 3 only, sub-cap 15.
+  - Make-up cap 24 (9 + 15). These 8 runs are inside the 78 pre-registered runs, so the pass cap stays 234 and the effective-cap rule is unchanged.
+- **Preconditions (refused otherwise):**
+  - Session 9: no `C17-021` directory in the root.
+  - Session 10: run1 and run2 present and run3 absent for each of its five segments.
+- **No resume, per session.** A make-up session is refused if any of its own (segment, run) cassettes exists, or if the ledger has an entry or spend under its own `sessionN-` prefix.
+- **No outcome-conditioned stopping.** The reviewer runs the make-up sessions in his own terminal, one at a time, with a paste-back check between them.
+- **Approval.** Given later, under a separate `MAKEUP_TOKEN` line with its own fresh value, in a later commit. The main pass's single `APPROVAL_TOKEN` line is not valid for sessions 9 and 10, and the make-up line is not valid for sessions 1-8.
+- **Ledger kept as written.** `_spend_gold_after.json` stays byte-unchanged, as the recorder wrote it, and is hash-pinned later. It shows `pass_calls_used` 88 and has no session 8 entry. The actual session 8 figures are recorded here instead:
+  - 19 runs recorded.
+  - The crash came at the start of `C06-018` run 3, before any model call.
+  - About 34 calls by per-run counts; 35 agent-run rows were removed at teardown.
+  - The true pass spend is about 122-123 of 234, against 88 in the ledger.
+- **Recorder change made for these sessions:** a session that raises while live now still writes its ledger entry, with `halted` set to the exception class name only, and then re-raises.
+- **Unrecorded segments.** An item whose segment stays unrecorded in this root after the make-up sessions is cassette-unscoreable in this root.
